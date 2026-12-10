@@ -65,7 +65,7 @@
     "description": "Review and install the selected design and framework skills and configure the five MCPs.",
     "estimate_points": 3,
     "dependencies": [],
-    "evidence": "See docs/setup/ENVIRONMENT-STATUS.md."
+    "evidence": "All six skills discovered. Context7 and Playwright handshakes verified. Cloud OAuth pending."
   },
   {
     "id": "SD-005",
@@ -94,14 +94,14 @@
     "title": "Scaffold Angular and NestJS",
     "user_story": "As a developer I want a running stack",
     "acceptance_criteria": "Pinned dependencies; health endpoint; strict TypeScript; routing",
-    "status": "En cours",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-006",
     "description": "Boot a routed Angular shell and exercise the Nest health route over HTTP.",
     "estimate_points": 3,
     "dependencies": [],
-    "evidence": "Exact package versions selected; see DEVELOPMENT-STATUS.md for build evidence."
+    "evidence": "e09620d: strict Angular/Nest builds, router, lockfiles and live health endpoint."
   },
   {
     "id": "SD-007",
@@ -111,7 +111,7 @@
     "title": "Add PostgreSQL Prisma migrations and seed",
     "user_story": "As a professor I want reproducible demo data",
     "acceptance_criteria": "Migrations and fictional data; no credentials required",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-007",
@@ -120,7 +120,7 @@
     "dependencies": [
       "SD-006"
     ],
-    "evidence": ""
+    "evidence": "PostgreSQL 17.12 answered locally; migration and seed each ran twice; one zirconia service after both runs."
   },
   {
     "id": "SD-008",
@@ -130,7 +130,7 @@
     "title": "Docker Compose local environment",
     "user_story": "As a professor I want one command",
     "acceptance_criteria": "docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-008",
@@ -140,7 +140,7 @@
       "SD-006",
       "SD-007"
     ],
-    "evidence": ""
+    "evidence": "Six-service Compose manifest and Dockerfiles prepared; static configuration validated. Docker/WSL unavailable for a clean launch."
   },
   {
     "id": "SD-009",
@@ -150,7 +150,7 @@
     "title": "Set up Swagger and API conventions",
     "user_story": "As an API consumer I want documentation",
     "acceptance_criteria": "All initial endpoints have DTOs, params, codes; /swagger works",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-009",
@@ -159,7 +159,7 @@
     "dependencies": [
       "SD-006"
     ],
-    "evidence": ""
+    "evidence": "HTTP contract checks executed. Swagger UI executed the PostgreSQL readiness endpoint and returned 200; screenshot in README."
   },
   {
     "id": "SD-010",
@@ -169,7 +169,7 @@
     "title": "Create FR/EN shell and design tokens",
     "user_story": "As a visitor I want language choice",
     "acceptance_criteria": "Language persists; responsive shell; keyboard accessible",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-010",
@@ -179,7 +179,7 @@
       "SD-006",
       "SD-002"
     ],
-    "evidence": ""
+    "evidence": "Angular component/service tests and three Playwright widths passed. French/English switching survives reload."
   },
   {
     "id": "SD-011",
@@ -189,7 +189,7 @@
     "title": "Build landing and about pages",
     "user_story": "As a visitor I want to understand lab expertise",
     "acceptance_criteria": "Approved logo, emerald hero, factual bilingual copy, mobile and desktop",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-011",
@@ -198,7 +198,7 @@
     "dependencies": [
       "SD-010"
     ],
-    "evidence": ""
+    "evidence": "2080fe3: bilingual laboratory and technology sections, navigation and footer. Standalone about page pending."
   },
   {
     "id": "SD-012",
@@ -659,7 +659,7 @@
     "title": "Unit tests for component and service",
     "user_story": "As a professor I want Angular tests",
     "acceptance_criteria": "Actual executed test output; meaningful cases",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-035",
@@ -668,7 +668,7 @@
     "dependencies": [
       "SD-006"
     ],
-    "evidence": ""
+    "evidence": "Two Angular test files, three passing tests covering LanguageSwitch and LanguageService."
   },
   {
     "id": "SD-036",
@@ -737,7 +737,7 @@
     "title": "Configure development Neon and Vercel preview",
     "user_story": "As a developer I want a preview",
     "acceptance_criteria": "Approved cloud resources only; synthetic data; storage and email adapters",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-039",
@@ -746,7 +746,7 @@
     "dependencies": [
       "SD-008"
     ],
-    "evidence": ""
+    "evidence": "Neon development branch linked with verified expiry and SELECT 1. Vercel CLI read one team. Cloud deployment awaits approval."
   },
   {
     "id": "SD-040",

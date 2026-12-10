@@ -36,7 +36,9 @@ Open [Swagger UI](http://127.0.0.1:5000/swagger) and expand the health operation
 
 ## Local and production infrastructure
 
-SD-007 introduces Prisma/PostgreSQL. SD-008 packages the frontend with Nginx and adds the API, PostgreSQL, MinIO and Mailpit to Docker Compose. The target demo command is `docker compose up --build` with the application on 4200, API on 5000 and Mailpit on 8025. Cloud services and the planned domain `selmidental.space` are pending owner configuration.
+Prisma uses `DATABASE_URL` for PostgreSQL. On the development PC, PostgreSQL 17.12 runs on loopback port 5433 and the API uses an ignored `backend/.env.local`. The initial migration creates the bilingual service catalog. Run `npm run db:migrate` and `npm run db:seed` inside `backend` after the build. The demo seed accepts only a local database and `APP_MODE=local`. [Database readiness](http://127.0.0.1:5000/api/v1/health/ready)
+
+The Docker entry point is `docker compose up --build`. Compose generates local credentials, starts PostgreSQL, applies migrations, seeds the catalog, serves Angular through Nginx and starts MinIO and Mailpit. Stop other processes using ports 4200 and 5000 before starting Compose. The manifest has passed static checks. A clean container launch remains pending on a Docker host. [Compose definition](docker-compose.yml)
 
 ## Documentation
 

@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-035, SD-036, SD-037, SD-038, SD-039, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-012, SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-006
-- **En revue** · —
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-011, SD-039
+- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -54,7 +54,7 @@ Review and install the selected design and framework skills and configure the fi
 
 Acceptance: Review sources and hooks; verify skills and MCP list; no production access.
 Dependencies: None.
-Evidence: See docs/setup/ENVIRONMENT-STATUS.md.
+Evidence: All six skills discovered. Context7 and Playwright handshakes verified. Cloud OAuth pending.
 
 ### SD-005 — Validate UML and data model
 
@@ -70,7 +70,7 @@ Evidence: See docs/architecture/diagrams.md; lab review pending.
 
 ### SD-006 — Scaffold Angular and NestJS
 
-Sprint 1 | P0 | Foundation | En cours | 3 points
+Sprint 1 | P0 | Foundation | En revue | 3 points
 
 As a developer I want a running stack.
 
@@ -78,11 +78,11 @@ Boot a routed Angular shell and exercise the Nest health route over HTTP.
 
 Acceptance: Pinned dependencies; health endpoint; strict TypeScript; routing.
 Dependencies: None.
-Evidence: Exact package versions selected; see DEVELOPMENT-STATUS.md for build evidence.
+Evidence: e09620d: strict Angular/Nest builds, router, lockfiles and live health endpoint.
 
 ### SD-007 — Add PostgreSQL Prisma migrations and seed
 
-Sprint 1 | P0 | Foundation | Backlog | 3 points
+Sprint 1 | P0 | Foundation | En revue | 3 points
 
 As a professor I want reproducible demo data.
 
@@ -90,10 +90,11 @@ Introduce persistent tables, migrations and repeatable demo fixtures.
 
 Acceptance: Migrations and fictional data; no credentials required.
 Dependencies: SD-006.
+Evidence: PostgreSQL 17.12 answered locally; migration and seed each ran twice; one zirconia service after both runs.
 
 ### SD-008 — Docker Compose local environment
 
-Sprint 1 | P0 | Foundation | Backlog | 5 points
+Sprint 1 | P0 | Foundation | En cours | 5 points
 
 As a professor I want one command.
 
@@ -101,10 +102,11 @@ Compose the local database, storage, mail catcher, API and web server.
 
 Acceptance: docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit.
 Dependencies: SD-006, SD-007.
+Evidence: Six-service Compose manifest and Dockerfiles prepared; static configuration validated. Docker/WSL unavailable for a clean launch.
 
 ### SD-009 — Set up Swagger and API conventions
 
-Sprint 1 | P0 | Foundation | Backlog | 2 points
+Sprint 1 | P0 | Foundation | En revue | 2 points
 
 As an API consumer I want documentation.
 
@@ -112,10 +114,11 @@ Expose the versioned API through a documented OpenAPI contract.
 
 Acceptance: All initial endpoints have DTOs, params, codes; /swagger works.
 Dependencies: SD-006.
+Evidence: HTTP contract checks executed. Swagger UI executed the PostgreSQL readiness endpoint and returned 200; screenshot in README.
 
 ### SD-010 — Create FR/EN shell and design tokens
 
-Sprint 1 | P0 | Foundation | Backlog | 3 points
+Sprint 1 | P0 | Foundation | En revue | 3 points
 
 As a visitor I want language choice.
 
@@ -123,10 +126,11 @@ Expose persistent French and English navigation using shared brand tokens.
 
 Acceptance: Language persists; responsive shell; keyboard accessible.
 Dependencies: SD-006, SD-002.
+Evidence: Angular component/service tests and three Playwright widths passed. French/English switching survives reload.
 
 ### SD-011 — Build landing and about pages
 
-Sprint 2 | P0 | Marketing | Backlog | 5 points
+Sprint 2 | P0 | Marketing | En cours | 5 points
 
 As a visitor I want to understand lab expertise.
 
@@ -134,6 +138,7 @@ Present the laboratory, workflow and approved photography in both languages.
 
 Acceptance: Approved logo, emerald hero, factual bilingual copy, mobile and desktop.
 Dependencies: SD-010.
+Evidence: 2080fe3: bilingual laboratory and technology sections, navigation and footer. Standalone about page pending.
 
 ### SD-012 — Implement services CRUD
 
@@ -390,7 +395,7 @@ Dependencies: SD-027, SD-030.
 
 ### SD-035 — Unit tests for component and service
 
-Sprint 8 | P0 | Quality | Backlog | 3 points
+Sprint 8 | P0 | Quality | En revue | 3 points
 
 As a professor I want Angular tests.
 
@@ -398,6 +403,7 @@ Exercise component behavior and injected services in isolation.
 
 Acceptance: Actual executed test output; meaningful cases.
 Dependencies: SD-006.
+Evidence: Two Angular test files, three passing tests covering LanguageSwitch and LanguageService.
 
 ### SD-036 — API authorization and booking concurrency tests
 
@@ -434,7 +440,7 @@ Dependencies: SD-008, SD-009.
 
 ### SD-039 — Configure development Neon and Vercel preview
 
-Sprint 8 | P1 | Deploy | Backlog | 3 points
+Sprint 8 | P1 | Deploy | En cours | 3 points
 
 As a developer I want a preview.
 
@@ -442,6 +448,7 @@ Inspect approved development infrastructure and verify compatibility before prev
 
 Acceptance: Approved cloud resources only; synthetic data; storage and email adapters.
 Dependencies: SD-008.
+Evidence: Neon development branch linked with verified expiry and SELECT 1. Vercel CLI read one team. Cloud deployment awaits approval.
 
 ### SD-040 — Complete README and requirement traceability
 
