@@ -23,6 +23,18 @@ test('unversioned routes are absent', async () => {
   assert.equal((await fetch(origin + '/health')).status, 404);
 });
 
+test('readiness returns 503 when no database URL is configured', async () => {
+  const previous = process.env.DATABASE_URL;
+  try {
+    delete process.env.DATABASE_URL;
+    const response = await fetch(origin + '/api/v1/health/ready');
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).message, 'Database unavailable');
+  } finally {
+    if (previous !== undefined) process.env.DATABASE_URL = previous;
+  }
+});
+
 test('the published OpenAPI contract describes the actual health result', async () => {
   const response = await fetch(origin + '/swagger-json');
   assert.equal(response.status, 200);

@@ -14,6 +14,7 @@ uploads/
 .neon
 .neon/
 .tools/
+backend/src/generated/prisma/
 .agents/
 .codex/
 playwright-report/
