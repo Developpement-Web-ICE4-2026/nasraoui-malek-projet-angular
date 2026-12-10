@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@neon/config": "1.14.19",
+    "@neon/env": "2.1.22"
+  },
+  "name": "selmidental-neon-config",
+  "private": true
+}

@@ -9,3 +9,9 @@ GET /services, /services/:id; POST/PATCH/DELETE /services/:id (POST collection);
 
 ## Draft diagrams
 See diagrams.md. Validate with lab before schema freeze.
+
+## Object storage configuration
+
+The Cloudflare account exists. MinIO is the local S3-compatible endpoint. SD-021 will connect the upload module using one S3 client configured from `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` and `STORAGE_FORCE_PATH_STYLE`. Compose clients address MinIO over its internal service name. Browser signatures must use a browser-reachable origin, such as the loopback port in the local demo. Keep the scheme, host and path that were signed.
+
+For R2, use the account's S3 endpoint, region `auto` and credentials scoped to the designated development bucket. Keep upload signing and credentials in NestJS. The browser requests permission for a particular case, uploads an approved file directly and confirms completion. The API rechecks ownership, object size and content before exposing an attachment. Use separate private case and public portfolio namespaces with independent publication approval. Limit browser CORS to the configured frontend origins. No R2 bucket or token has been created by this project. [Cloudflare R2 S3 compatibility](https://developers.cloudflare.com/r2/api/s3/api/)
