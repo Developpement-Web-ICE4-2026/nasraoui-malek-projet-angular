@@ -1,0 +1,46 @@
+[
+  {
+    "id": "milling-machine",
+    "titleFr": "Fraiseuse dentaire",
+    "titleEn": "Dental milling machine",
+    "modelHint": "Yucera YRC-5X (illustration; confirm)",
+    "confirmed": false,
+    "source": "user-supplied reference",
+    "referenceUrl": "https://www.yucera.com/equipment/milling-machine/YRC-5X/",
+    "asset": "brand/equipment/web/milling-machine.webp",
+    "publicUseApproved": false
+  },
+  {
+    "id": "resin-printer-1",
+    "titleFr": "Imprimante 3D résine",
+    "titleEn": "Resin 3D printer",
+    "modelHint": "PioNext DJ89 PLUS (illustration; confirm)",
+    "confirmed": false,
+    "source": "user-supplied reference",
+    "referenceUrl": "https://www.pionext3d.com/product-detail/dj89-plus",
+    "asset": "brand/equipment/web/resin-printer-1.webp",
+    "publicUseApproved": false
+  },
+  {
+    "id": "resin-printer-2",
+    "titleFr": "Imprimante 3D résine",
+    "titleEn": "Resin 3D printer",
+    "modelHint": "Creality HALOT family (exact model unknown)",
+    "confirmed": false,
+    "source": "user-supplied reference",
+    "referenceUrl": "https://www.creality.com/products/halot-mage-pro-3d-printer",
+    "asset": "brand/equipment/web/resin-printer-2.webp",
+    "publicUseApproved": false
+  },
+  {
+    "id": "intraoral-scanner",
+    "titleFr": "Scanner intra-oral",
+    "titleEn": "Intraoral scanner",
+    "modelHint": "Brand/model unconfirmed",
+    "confirmed": false,
+    "source": "user-supplied reference",
+    "referenceUrl": "https://www.medit.com/medit-i700/",
+    "asset": "brand/equipment/web/intraoral-scanner.webp",
+    "publicUseApproved": false
+  }
+]

@@ -1,0 +1,8 @@
+# Agile workflow (individual project)
+Create GitHub Project `Suivi du projet - SelmiDental` with Status fields Backlog, À faire, En cours, En revue, Terminé. Add Sprint (iteration or number), Priority, Deadline, Epic and ID. Link to course repo after invitation. Use backlog CSV/JSON as source to create actual issues after scope approval; CSV is not guaranteed to import directly into GitHub Projects. Use gh CLI/API or MCP where supported, verify scopes, avoid duplicates by SD ID. Assignee student after GitHub username confirmed. Dates are real planned deadlines, not invented past work. No retrospective claims of completed work.
+
+Sprint planning: select P0 items with realistic capacity; define sprint goal and acceptance. Daily work log: actual date, issue, work, blockers, tests. Review: demo and acceptance evidence. Retro: what worked, problems, improvements. Update board at each actual stage. One feature branch and PR per coherent issue, merge after review/test. Commit frequently with conventional messages. Do not alter timestamps or fabricate commits, PRs or issue history. Use actual timestamps even if compressed schedule.
+
+Definition of ready: clear story, acceptance, dependencies, role, priority, estimated effort and data sensitivity reviewed. Definition of done: tests passed, UX reviewed, API documented, secure authorization, docs and traceability updated, student understands code, actual PR linked.
+
+Sprint goals: 0 initiation; 1 stack; 2 public site; 3 auth; 4 portfolio; 5 booking; 6 production; 7 logistics/communication; 8 quality/deploy preview; 9 report and launch review; 10 optional. Validate deadlines with professor; don't invent dates.

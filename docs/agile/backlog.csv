@@ -1,0 +1,45 @@
+﻿id,sprint,priority,epic,title,user_story,acceptance_criteria,status,assignee,deadline,branch
+SD-001,0,P0,Setup,Confirm lab requirements and release boundaries,As a lab owner I want approved scope,"Validate workflow, privacy gates, exact equipment TBD",Backlog,Malek Nasraoui,TBD,feature/sd-001
+SD-002,0,P0,Setup,Prepare brand assets and design system,As a visitor I want consistent branding,"Approve palette, logo, FR/EN and asset rights",Backlog,Malek Nasraoui,TBD,feature/sd-002
+SD-003,0,P0,Setup,Initialize repository and Kanban,As a student I want traceable work,Org invitation verified; five columns; issue template; actual branches and PRs,Backlog,Malek Nasraoui,TBD,feature/sd-003
+SD-004,0,P0,Setup,Install and verify skills and MCPs,As a developer I want reviewed tooling,Review sources and hooks; verify skills and MCP list; no production access,Backlog,Malek Nasraoui,TBD,feature/sd-004
+SD-005,0,P0,Design,Validate UML and data model,As a developer I want a clear architecture,"Use case, sequence, state, class and deployment diagrams reviewed",Backlog,Malek Nasraoui,TBD,feature/sd-005
+SD-006,1,P0,Foundation,Scaffold Angular and NestJS,As a developer I want a running stack,Pinned dependencies; health endpoint; strict TypeScript; routing,Backlog,Malek Nasraoui,TBD,feature/sd-006
+SD-007,1,P0,Foundation,Add PostgreSQL Prisma migrations and seed,As a professor I want reproducible demo data,Migrations and fictional data; no credentials required,Backlog,Malek Nasraoui,TBD,feature/sd-007
+SD-008,1,P0,Foundation,Docker Compose local environment,As a professor I want one command,docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit,Backlog,Malek Nasraoui,TBD,feature/sd-008
+SD-009,1,P0,Foundation,Set up Swagger and API conventions,As an API consumer I want documentation,"All initial endpoints have DTOs, params, codes; /swagger works",Backlog,Malek Nasraoui,TBD,feature/sd-009
+SD-010,1,P0,Foundation,Create FR/EN shell and design tokens,As a visitor I want language choice,Language persists; responsive shell; keyboard accessible,Backlog,Malek Nasraoui,TBD,feature/sd-010
+SD-011,2,P0,Marketing,Build landing and about pages,As a visitor I want to understand lab expertise,"Approved logo, emerald hero, factual bilingual copy, mobile and desktop",Backlog,Malek Nasraoui,TBD,feature/sd-011
+SD-012,2,P0,Marketing,Implement services CRUD,As staff I want to maintain service catalog,"Full API CRUD, validation, forms, reusable service card, @Input/@Output",Backlog,Malek Nasraoui,TBD,feature/sd-012
+SD-013,2,P0,Marketing,Technology showcase and CRUD,As staff I want equipment content,"White-stage assets, unknown models labeled, editable content",Backlog,Malek Nasraoui,TBD,feature/sd-013
+SD-014,2,P0,Marketing,Contact form and acknowledgment,As a dentist I want to contact lab,"Reactive form, server validation, rate limit, Mailpit confirmation",Backlog,Malek Nasraoui,TBD,feature/sd-014
+SD-015,3,P0,Auth,Google identity and local demo login,As a user I want secure login,Server verifies token; demo only local; auth tests,Backlog,Malek Nasraoui,TBD,feature/sd-015
+SD-016,3,P0,Auth,Roles and client verification,As staff I want to approve dentists,"USER default, CLIENT approval, ADMIN-only staff grant; API denies escalation",Backlog,Malek Nasraoui,TBD,feature/sd-016
+SD-017,3,P0,Auth,Guards and interceptors,As a user I want protected routes,Guard redirects; auth/error interceptor; API enforcement,Backlog,Malek Nasraoui,TBD,feature/sd-017
+SD-018,3,P0,Auth,Clinic and profile management,As a client I want correct clinic information,"Authorized update, ownership checked; bilingual form",Backlog,Malek Nasraoui,TBD,feature/sd-018
+SD-019,4,P0,Portfolio,Portfolio CRUD and publish controls,As staff I want to publish approved work,Full CRUD second entity; only published items public; media metadata,Backlog,Malek Nasraoui,TBD,feature/sd-019
+SD-020,4,P0,Portfolio,Implement reusable STL viewer,As a dentist I want to inspect work,"Rotate, zoom, reset, lazy load, error fallback; synthetic sample only",Backlog,Malek Nasraoui,TBD,feature/sd-020
+SD-021,4,P0,Portfolio,Implement object storage adapters,As staff I want safe files,MinIO local; signed upload/download; size and type checks; private/public separation,Backlog,Malek Nasraoui,TBD,feature/sd-021
+SD-022,5,P0,Booking,Manage available appointment slots,As staff I want to configure calendar,Create/edit/remove unoccupied slots; no overlap; timezone display,Backlog,Malek Nasraoui,TBD,feature/sd-022
+SD-023,5,P0,Booking,Request appointment and reserve slot,As a user I want to book a meeting,Reactive form/custom validator; concurrent requests cannot double book,Backlog,Malek Nasraoui,TBD,feature/sd-023
+SD-024,5,P0,Booking,Approve reject cancel or reschedule,As staff I want to manage requests,Atomic slot release/confirm; history; notifications with date/time,Backlog,Malek Nasraoui,TBD,feature/sd-024
+SD-025,5,P0,Booking,Transactional email adapter,As a dentist I want confirmation,Mailpit demo; FR/EN; idempotency; failure logged; no sensitive data,Backlog,Malek Nasraoui,TBD,feature/sd-025
+SD-026,6,P0,Production,Create dental case from physical or digital inputs,As a client I want to submit work,"Unique code, deadline, required fields, own clinic only, attachments private",Backlog,Malek Nasraoui,TBD,feature/sd-026
+SD-027,6,P0,Production,Case status transitions and history,As staff I want to track production,Server validates transitions; rework; history actor/time; no unauthorized changes,Backlog,Malek Nasraoui,TBD,feature/sd-027
+SD-028,6,P0,Production,Dentist portal with case list and detail,As a client I want to track orders,"Route :id, filters with Signals, no cross-client access",Backlog,Malek Nasraoui,TBD,feature/sd-028
+SD-029,6,P0,Production,Staff dashboard and deadline pipe,As staff I want to identify late work,"Actual counts, custom remaining-time pipe, status filters, loading/error states",Backlog,Malek Nasraoui,TBD,feature/sd-029
+SD-030,7,P0,Logistics,Schedule collection and delivery,As staff I want organized transport,Physical vs digital handling; clinic address; scheduled times; statuses,Backlog,Malek Nasraoui,TBD,feature/sd-030
+SD-031,7,P0,Logistics,Confirm pickup and delivery,As staff I want traceable handover,"Timestamps, history, reschedule, no false delivery",Backlog,Malek Nasraoui,TBD,feature/sd-031
+SD-032,7,P1,Communication,Newsletter opt-in and unsubscribe,As a user I want control of marketing,Consent timestamps; unsubscribe; transactional separate,Backlog,Malek Nasraoui,TBD,feature/sd-032
+SD-033,7,P1,Communication,Newsletter draft preview and send,As staff I want announcements,Demo sends only; authorized recipients; duplicate prevention; approval before real send,Backlog,Malek Nasraoui,TBD,feature/sd-033
+SD-034,7,P1,Analytics,Production summary,As staff I want workload visibility,"Real aggregate counts, period filters, no fabricated metrics",Backlog,Malek Nasraoui,TBD,feature/sd-034
+SD-035,8,P0,Quality,Unit tests for component and service,As a professor I want Angular tests,Actual executed test output; meaningful cases,Backlog,Malek Nasraoui,TBD,feature/sd-035
+SD-036,8,P0,Quality,API authorization and booking concurrency tests,As a client I want privacy,"IDOR denial, invalid transition, duplicate slot, error codes",Backlog,Malek Nasraoui,TBD,feature/sd-036
+SD-037,8,P0,Quality,Playwright visual and functional audit,As a user I want accessible UX,"375/768/1440 screenshots, keyboard, FR/EN, loading/errors, anti-slop",Backlog,Malek Nasraoui,TBD,feature/sd-037
+SD-038,8,P0,Quality,Fresh Docker acceptance test,As a professor I want a clean launch,"Clean compose build, demo flows, no external account, Swagger screenshot",Backlog,Malek Nasraoui,TBD,feature/sd-038
+SD-039,8,P1,Deploy,Configure development Neon and Vercel preview,As a developer I want a preview,Approved cloud resources only; synthetic data; storage and email adapters,Backlog,Malek Nasraoui,TBD,feature/sd-039
+SD-040,9,P0,Docs,Complete README and requirement traceability,As a professor I want reproducibility,"Commands, URLs, source attribution, Swagger screenshot, actual evidence",Backlog,Malek Nasraoui,TBD,feature/sd-040
+SD-041,9,P0,Docs,Write French report and presentation,As a student I want clear defense materials,"Explain architecture, diagrams, tradeoffs, tests, results and limitations",Backlog,Malek Nasraoui,TBD,feature/sd-041
+SD-042,9,P0,Docs,Practice individual defense,As a student I want to explain my code,"Demo script, Q&A, identify actual file paths, backup demo",Backlog,Malek Nasraoui,TBD,feature/sd-042
+SD-043,9,P1,Launch,Professional launch readiness,As lab owner I want controlled rollout,"Privacy/legal approval, authorized images, commercial plan, backups, training, explicit go-live approval",Backlog,Malek Nasraoui,TBD,feature/sd-043
+SD-044,10,P2,Future,QR tracking and printable case sheet,As staff I want easier tracking,Optional after MVP; no personal data in QR,Backlog,Malek Nasraoui,TBD,feature/sd-044

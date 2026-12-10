@@ -1,0 +1,2 @@
+# Rapport — plan proposé
+Introduction et contexte; problématique (gestion papier); analyse des besoins et acteurs; cahier des charges; méthodologie Agile et preuves réelles; conception UML/MCD; architecture Angular/NestJS/REST/Swagger/PostgreSQL; fonctionnalités et captures; tests et sécurité; Docker et déploiement; bilan, limites et perspectives; sources. Include real screenshots only. Soutenance: 1 context, 2 objectives, 3 architecture, 4 Angular concepts, 5 live demo, 6 Swagger/Docker, 7 Agile evidence, 8 tests/security, 9 conclusion.
