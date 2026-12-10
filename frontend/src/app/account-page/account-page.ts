@@ -53,6 +53,9 @@ import { LanguageService } from '../locale';
               <button class="secondary-button" type="submit" [disabled]="savingProfile()">{{ locale.copy().saveProfile }}</button>
             </form>
 
+            @if (user.role === 'USER' || user.role === 'CLIENT') {
+              <a class="text-button booking-link" routerLink="/rendez-vous">{{ locale.copy().bookingLink }}</a>
+            }
             @if (user.role === 'STAFF' || user.role === 'ADMIN') {
               <p class="staff-note">{{ locale.copy().staffAccountNote }}</p>
               <a class="text-button" routerLink="/admin/services">{{ locale.copy().openWorkspace }}</a>

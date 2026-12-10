@@ -3,7 +3,9 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { About } from './app/about';
 import { AccountPage } from './app/account-page/account-page';
-import { authGuard, staffGuard } from './app/auth.guard';
+import { AppointmentManagement } from './app/appointment-management/appointment-management';
+import { authGuard, roleGuard, staffGuard } from './app/auth.guard';
+import { BookingPage } from './app/booking-page/booking-page';
 import { authInterceptor, sessionErrorInterceptor } from './app/auth.interceptor';
 import { ServiceDetail } from './app/service-detail';
 import { App } from './app/app';
@@ -20,7 +22,9 @@ bootstrapApplication(App, {
     { path: 'connexion', component: SignIn },
     { path: 'admin/login', redirectTo: 'connexion' },
     { path: 'compte', component: AccountPage, canActivate: [authGuard] },
+    { path: 'rendez-vous', component: BookingPage, canActivate: [roleGuard('USER', 'CLIENT')] },
     { path: 'admin/services', component: ServiceManagement, canActivate: [staffGuard] },
+    { path: 'admin/rendez-vous', component: AppointmentManagement, canActivate: [staffGuard] },
     { path: 'admin/utilisateurs', component: UserManagement, canActivate: [staffGuard] },
     { path: '**', redirectTo: '' },
   ], withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }))],

@@ -404,17 +404,17 @@
     "title": "Manage available appointment slots",
     "user_story": "As staff I want to configure calendar",
     "acceptance_criteria": "Create/edit/remove unoccupied slots; no overlap; timezone display",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-022",
+    "branch": "feature/sd-022-025-booking",
     "description": "Maintain non-overlapping availability windows in the laboratory timezone.",
     "estimate_points": 5,
     "dependencies": [
       "SD-007",
       "SD-016"
     ],
-    "evidence": ""
+    "evidence": "Migration 0003: AvailabilitySlot (timestamptz) with CHECK end>start and a gist exclusion constraint against overlapping windows. Staff-only GET /availability/manage, POST, PUT /:id, DELETE /:id (only free slots: 409 if held/booked; deleting keeps past appointment history via SET NULL), audited. Public GET /availability lists free future slots. Staff page /admin/rendez-vous edits in Tunis time (custom futureLabSlotValidator, LabDatePipe). test/booking.test.mjs: overlap 409 incl. 3 concurrent creations (1 wins), validation 400, 401/403."
   },
   {
     "id": "SD-023",
@@ -424,16 +424,16 @@
     "title": "Request appointment and reserve slot",
     "user_story": "As a user I want to book a meeting",
     "acceptance_criteria": "Reactive form/custom validator; concurrent requests cannot double book",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-023",
+    "branch": "feature/sd-022-025-booking",
     "description": "Reserve a slot atomically and release stale pending reservations.",
     "estimate_points": 5,
     "dependencies": [
       "SD-022"
     ],
-    "evidence": ""
+    "evidence": "POST /appointments (USER/CLIENT) locks the slot row, expires elapsed holds with database time, enforces max 3 open requests and inserts PENDING with holdUntil = min(now+24 h, slot start); partial unique index Appointment_live_slot_key backs it up. Six concurrent requests for one slot: exactly one 201, five 409. Elapsed hold -> EXPIRED with history, slot reusable. /rendez-vous page: slots grouped by Tunis day, reactive form (required + slot-still-offered validator, 10–1000 char reason), own list with cancel. Playwright at 375/768/1440."
   },
   {
     "id": "SD-024",
@@ -443,16 +443,16 @@
     "title": "Approve reject cancel or reschedule",
     "user_story": "As staff I want to manage requests",
     "acceptance_criteria": "Atomic slot release/confirm; history; notifications with date/time",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-024",
+    "branch": "feature/sd-022-025-booking",
     "description": "Record decisions and counterproposals and queue the corresponding notifications.",
     "estimate_points": 5,
     "dependencies": [
       "SD-023"
     ],
-    "evidence": ""
+    "evidence": "PATCH /appointments/:id/decision (ACCEPT, REJECT, RESCHEDULE to a free slot) and PATCH /:id/cancel (owner or staff). Slots locked in ID order then the appointment; occupied target -> 409 and the original is kept (tested). AppointmentEvent history (actor, from/to status, time, internal note) returned by GET /appointments/:id; non-owner gets 403. Each change enqueues a dated notification. Staff UI: accept/reject, reschedule picker, cancel; Playwright accept+reschedule+cancel."
   },
   {
     "id": "SD-025",
@@ -462,16 +462,16 @@
     "title": "Transactional email adapter",
     "user_story": "As a dentist I want confirmation",
     "acceptance_criteria": "Mailpit demo; FR/EN; idempotency; failure logged; no sensitive data",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-025",
+    "branch": "feature/sd-022-025-booking",
     "description": "Deliver localized messages with retryable, uniquely keyed outbox events.",
     "estimate_points": 3,
     "dependencies": [
       "SD-007"
     ],
-    "evidence": ""
+    "evidence": "EmailOutbox with unique eventKey (idempotent enqueue in the same transaction as the booking change), claim-before-send, attempts/lastError, max 5 attempts; GET /outbox and POST /outbox/retry (staff); sent rows never resent. FR/EN templates in Tunis time, no dentist free text in emails. Dependency-free SMTP adapter for Mailpit, enabled only when APP_MODE=local and SMTP_HOST is set. Tested against an in-test SMTP server (delivery, failure on closed port, retry). Real Mailpit delivery NOT verified: Docker unavailable on this host."
   },
   {
     "id": "SD-026",
@@ -688,7 +688,7 @@
       "SD-016",
       "SD-023"
     ],
-    "evidence": ""
+    "evidence": "Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6."
   },
   {
     "id": "SD-037",

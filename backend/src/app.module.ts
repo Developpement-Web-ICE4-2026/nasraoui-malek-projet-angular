@@ -8,9 +8,15 @@ import { SessionGuard } from './auth.guard.js';
 import { GoogleTokenVerifier } from './google-token.verifier.js';
 import { SessionService } from './session.service.js';
 import { UsersController } from './users.controller.js';
+import { AppointmentsController, AvailabilityController, OutboxController } from './booking.controller.js';
+import { BookingService } from './booking.service.js';
+import { MailService } from './mail.service.js';
 
 @Module({
-  controllers: [HealthController, CatalogController, AuthController, UsersController],
-  providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard],
+  controllers: [
+    HealthController, CatalogController, AuthController, UsersController,
+    AvailabilityController, AppointmentsController, OutboxController,
+  ],
+  providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard, MailService, BookingService],
 })
 export class AppModule {}

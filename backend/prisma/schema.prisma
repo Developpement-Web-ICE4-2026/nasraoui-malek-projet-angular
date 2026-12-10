@@ -43,6 +43,7 @@ model User {
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   memberships     ClinicMembership[]
+  appointments    Appointment[]
 
   @@unique([provider, providerSubject])
   @@index([verification])
@@ -80,4 +81,90 @@ model AuditEvent {
   at       DateTime @default(now())
 
   @@index([targetId, at])
+}
+
+enum AppointmentStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELED
+  EXPIRED
+}
+
+enum OutboxStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+}
+
+/// Staff-defined availability. Overlaps are refused by the exclusion constraint
+/// "AvailabilitySlot_no_overlap" added in migration 0003 (not expressible in Prisma).
+model AvailabilitySlot {
+  id           String        @id @default(uuid())
+  startAt      DateTime      @db.Timestamptz(3)
+  endAt        DateTime      @db.Timestamptz(3)
+  createdById  String
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+  appointments Appointment[]
+
+  @@index([startAt])
+}
+
+/// One booking request. The partial unique index "Appointment_live_slot_key" (migration 0003)
+/// allows a single PENDING or ACCEPTED appointment per slot. Times are copied from the slot so
+/// history survives when a free slot is later deleted.
+model Appointment {
+  id         String             @id @default(uuid())
+  userId     String
+  slotId     String?
+  startAt    DateTime           @db.Timestamptz(3)
+  endAt      DateTime           @db.Timestamptz(3)
+  status     AppointmentStatus  @default(PENDING)
+  reason     String
+  holdUntil  DateTime           @db.Timestamptz(3)
+  decidedAt  DateTime?          @db.Timestamptz(3)
+  createdAt  DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime           @updatedAt @db.Timestamptz(3)
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slot       AvailabilitySlot?  @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  events     AppointmentEvent[]
+
+  @@index([userId, createdAt])
+  @@index([status, holdUntil])
+}
+
+/// Attributable history of every appointment change.
+model AppointmentEvent {
+  id            String             @id @default(uuid())
+  appointmentId String
+  actorId       String?
+  action        String
+  fromStatus    AppointmentStatus?
+  toStatus      AppointmentStatus
+  startAt       DateTime           @db.Timestamptz(3)
+  note          String?
+  at            DateTime           @default(now()) @db.Timestamptz(3)
+  appointment   Appointment        @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([appointmentId, at])
+}
+
+/// Transactional mail queue. eventKey makes enqueueing idempotent; the payload holds no
+/// free-text from the dentist (no health data in email).
+model EmailOutbox {
+  id        String       @id @default(uuid())
+  eventKey  String       @unique
+  toEmail   String
+  locale    String
+  template  String
+  payload   Json
+  status    OutboxStatus @default(PENDING)
+  attempts  Int          @default(0)
+  lastError String?
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  sentAt    DateTime?    @db.Timestamptz(3)
+
+  @@index([status, createdAt])
 }

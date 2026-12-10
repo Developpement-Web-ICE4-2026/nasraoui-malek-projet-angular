@@ -155,3 +155,47 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .user-row .service-admin-actions { align-items: center; }
 .account-workspace .text-button { display: inline-flex; align-items: center; margin-top: .5rem; }
 .account-workspace .service-inventory > h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 500; }
+/* Sprint 5 — booking */
+.section-title, .service-editor h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 500; }
+.staff-column { display: grid; gap: 2.5rem; min-width: 0; align-content: start; }
+.form-field textarea { width: 100%; min-height: 7rem; border: 1px solid #62736b; border-radius: 4px; padding: .7rem .8rem; color: var(--forest); background: white; font: inherit; line-height: 1.5; resize: vertical; }
+.form-field textarea[aria-invalid="true"] { border-color: var(--error); }
+.slot-day { margin: 1.25rem 0 0; border: 0; padding: 0; }
+.slot-day legend { margin-bottom: .6rem; padding: 0; font-weight: 600; }
+.slot-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slot-option { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; border: 1px solid #62736b; border-radius: 4px; padding: .45rem .8rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.slot-option:hover { border-color: var(--emerald); }
+.slot-option:has(input:checked) { border-color: var(--emerald); box-shadow: inset 0 0 0 1px var(--emerald); background: #eef6f2; font-weight: 600; }
+.slot-option:has(input:focus-visible) { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.slot-option input { accent-color: var(--emerald); }
+.slot-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; }
+.slot-fields .form-field { margin-block: 1rem; }
+.slot-row h3 { font-variant-numeric: tabular-nums; }
+.slot-holder { margin-left: .6rem; color: #3f5149; font-size: .9rem; }
+.status-badge { display: inline-flex; margin-top: .5rem; padding: .15rem .6rem; border: 1px solid #62736b; border-radius: 999px; color: var(--forest); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.status-badge[data-status="ACCEPTED"], .status-badge[data-state="BOOKED"], .status-badge[data-outbox="SENT"] { border-color: var(--emerald); color: var(--emerald); }
+.status-badge[data-status="PENDING"], .status-badge[data-state="HELD"], .status-badge[data-outbox="PENDING"] { border-color: #8a6100; color: #6e4d00; }
+.status-badge[data-status="REJECTED"], .status-badge[data-outbox="FAILED"] { border-color: var(--error); color: var(--error); }
+.appointment-card { border-top: 1px solid var(--line); padding-block: 1.25rem; overflow-wrap: anywhere; }
+.appointment-card[data-status="CANCELED"], .appointment-card[data-status="EXPIRED"], .appointment-card[data-status="REJECTED"] { opacity: .78; }
+.appointment-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.appointment-head h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.appointment-head h3::first-letter, .slot-day legend::first-letter { text-transform: uppercase; }
+.appointment-actions .text-button { padding-inline: 0; }
+.section-title { margin-bottom: .75rem; }
+.outbox-summary { margin-top: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.appointment-head .status-badge { margin-top: 0; }
+.appointment-time { margin-top: .25rem; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.appointment-card p { margin-top: .4rem; line-height: 1.5; }
+.meta-label { color: #3f5149; font-size: .9rem; font-weight: 600; }
+.appointment-reason { max-width: 60ch; }
+.appointment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .9rem; }
+.reschedule { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.reschedule label { font-weight: 600; font-size: .95rem; }
+.reschedule select { min-height: 44px; max-width: 100%; border: 1px solid #62736b; border-radius: 4px; padding: .4rem .6rem; color: var(--forest); background: white; font: inherit; }
+.outbox-list { margin: 1rem 0; padding: 0; list-style: none; }
+.outbox-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; border-top: 1px solid var(--line); padding-block: .6rem; }
+.outbox-list .status-badge { margin-top: 0; }
+.outbox-when { color: #3f5149; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.outbox-error { flex-basis: 100%; }
+.booking-link { margin-top: 1rem; }

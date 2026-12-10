@@ -2,7 +2,7 @@
 
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
-> Baseline: latest owner-provided development report (10 December 2026). Implementation and test results below are reported by the previous coding agent, not independently re-run for this document. Reconcile with the working tree before starting a new task.
+> Baseline: latest owner-provided development report (10 December 2026), updated after Sprint 5 the same day. Implementation and test results below are reported by the previous coding agent, not independently re-run for this document. Reconcile with the working tree before starting a new task.
 
 ## 1. Project and scope
 
@@ -33,9 +33,9 @@
 
 ## 3. Latest confirmed backlog snapshot
 
-**10 / 44 issues (22.7%) have passed local technical acceptance checks and are `En revue`** (equal-task count, not effort or formal completion).
+**14 / 44 issues (31.8%) have passed local technical acceptance checks and are `En revue`** (equal-task count, not effort or formal completion).
 
-Current milestone: **Sprint 3 — Auth**, started 2026-12-10 at the owner's request before Sprint 2 was finished. SD-016, SD-017, SD-018 in review; SD-015 in progress (Google blocked). Sprint 2 still has SD-013 and SD-014 in `Backlog`.
+Current milestone: **Sprint 5 — Booking**, started 2026-12-10 at the owner's request on branch `feature/sd-022-025-booking` (branched from the unmerged Sprint 3 branch). SD-022–025 in review. Sprint 4 skipped for now (owner: "skip the 3D parts"): SD-019/020/021 stay in `Backlog`. Sprint 3: SD-015 still blocked on Google. Sprint 2: SD-013/014 still in `Backlog`.
 
 | Issue | Work | Latest reported status / evidence |
 |---|---|---|
@@ -57,6 +57,10 @@ Current milestone: **Sprint 3 — Auth**, started 2026-12-10 at the owner's requ
 | SD-016 | Roles and client verification | En revue — USER default, verification request, staff approve/reject → CLIENT, ADMIN-only role changes (no ADMIN grant, no self-change), audit events. |
 | SD-017 | Guards and interceptors | En revue — Angular `roleGuard`, token + 401 session interceptors; API `SessionGuard`/`@Authorize` with 401/403. |
 | SD-018 | Clinic and profile management | En revue — `/compte` page, own-clinic API, membership check on `/clinics/:id` (IDOR test), Tunisian postal/phone validators. |
+| SD-022 | Availability slots | En revue — staff CRUD `/availability`, exclusion constraint (no overlap), only free slots editable/deletable, Tunis-time UI `/admin/rendez-vous`. |
+| SD-023 | Request and reserve slot | En revue — row lock + partial unique index; 6 concurrent requests → 1 wins; 24 h hold (or slot start), lazy expiry, max 3 open per user; page `/rendez-vous`. |
+| SD-024 | Decisions | En revue — accept/reject/reschedule/cancel, slots locked in ID order, rollback on occupied target, `AppointmentEvent` history, 403 for non-owners. |
+| SD-025 | Email adapter | En revue — `EmailOutbox` (unique eventKey, retry, failure visible), FR/EN templates without free text, SMTP adapter local-only. Real Mailpit delivery not verified (no Docker). |
 | SD-035 | Angular component/service unit tests | En revue — required minimum reportedly satisfied. |
 | SD-039 | Neon/Vercel development preview | In progress in earlier backlog — SQL smoke check and CLI auth only, no confirmed preview deployment. |
 
@@ -70,8 +74,8 @@ Other issues: consult `docs/agile/backlog.json`; do not assume completion merely
 | 1 | SD-006–010 | Foundation — 4/5 in review; Docker pending. |
 | 2 | SD-011–014 | Marketing — 2/4 in review; SD-013/014 still open. |
 | 3 | SD-015–018 | Auth — current sprint; 3/4 in review, SD-015 blocked on Google client ID. |
-| 4 | SD-019–021 | Portfolio CRUD, STL viewer, object storage — pending. |
-| 5 | SD-022–025 | Slots, booking, decisions, email adapter — pending. |
+| 4 | SD-019–021 | Portfolio CRUD, STL viewer, object storage — skipped for now at owner's request (3D deferred); pending. |
+| 5 | SD-022–025 | Slots, booking, decisions, email adapter — 4/4 in review (Mailpit runtime pending Docker). |
 | 6 | SD-026–029 | Dental cases, history, dentist portal, deadline pipe/dashboard — pending. |
 | 7 | SD-030–034 | Logistics, newsletter, analytics — pending. |
 | 8 | SD-035–039 | Quality/deployment — unit test task in review, cloud setup partial; remaining acceptance pending. |
@@ -89,6 +93,8 @@ Other issues: consult `docs/agile/backlog.json`; do not assume completion merely
 | Dentist account | `http://127.0.0.1:4200/compte` |
 | Services management | `http://127.0.0.1:4200/admin/services` |
 | Accounts and verification | `http://127.0.0.1:4200/admin/utilisateurs` |
+| Book an appointment (USER/CLIENT) | `http://127.0.0.1:4200/rendez-vous` |
+| Slots, requests, email outbox (staff) | `http://127.0.0.1:4200/admin/rendez-vous` |
 | Swagger | `http://127.0.0.1:5000/swagger` |
 | DB readiness | `http://127.0.0.1:5000/api/v1/health/ready` |
 | PostgreSQL | 17.12, `127.0.0.1:5433`, dedicated application login. |
@@ -97,14 +103,15 @@ Other issues: consult `docs/agile/backlog.json`; do not assume completion merely
 
 Use the current README for startup commands. Servers must be running; these URLs are not evidence they are currently live. Local staff/admin login uses `APP_MODE=local`, `DEMO_STAFF_EMAIL`/`DEMO_STAFF_PASSWORD` and optional `DEMO_ADMIN_EMAIL`/`DEMO_ADMIN_PASSWORD` (12–128 characters) in ignored `backend/.env.local`; anyone can self-register as `USER` at `/connexion` in local mode. Never reuse a Google password or commit secret values. Browser test identity was ephemeral.
 
-### Latest test results (run 2026-12-10, Sprint 3)
+### Latest test results (run 2026-12-10, Sprint 5)
 
 - Angular production build: passed.
-- Frontend `npm test`: 18 tests across 9 files passed.
+- Frontend `npm test`: 25 tests across 11 files passed.
 - Backend `npm test`: 4 HTTP/contract tests passed.
-- Database-backed `npm run test:db` (catalog + auth suites): passed.
-- `npm run e2e`: 15 Chrome Playwright tests passed (`PW_CHANNEL=chrome`, `E2E_WEB_PORT=4220`, `E2E_API_PORT=5120`) at 375/768/1440 px, including registration → clinic → verification → staff approval and admin role grant. Bundled Chromium is not installed; use installed Chrome.
-- Auth screenshots: `docs/screenshots/auth/`.
+- Database-backed `npm run test:db` (catalog + auth + booking suites): 3/3 passed; booking suite also passed 3 consecutive runs.
+- `npm run e2e`: 19 Chrome Playwright tests passed (`PW_CHANNEL=chrome`, `E2E_WEB_PORT=4220`, `E2E_API_PORT=5120`) at 375/768/1440 px, incl. staff publishes slots → dentist books → staff accepts → reschedules → cancels → deletes slots. Bundled Chromium is not installed; use installed Chrome.
+- Screenshots: `docs/screenshots/auth/`, `docs/screenshots/booking/`.
+- Email: tested against an in-test SMTP server only; set `SMTP_HOST`/`SMTP_PORT` in `backend/.env.local` to use a local Mailpit. Without it, outbox rows stay `PENDING`.
 - Migrations and seed each ran twice; second migration found none pending and service count remained one.
 - Reported minimum ivory-on-darkened-hero contrast: 5.02:1.
 - Screenshots: `docs/screenshots/foundation/` (including `laboratory-1440.png` and `staff-1440.png`).
@@ -134,10 +141,12 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 ## 8. Next action
 
-1. Owner review of Sprint 3 on branch `feature/sd-015-018-auth` (sign-in, account, verification, admin roles).
+1. Owner review of Sprint 5 on branch `feature/sd-022-025-booking` (includes Sprint 3 commits) and of Sprint 3 itself.
+1b. Lab to confirm booking assumptions: 24 h hold, 3 open requests per user, staff reschedule = confirmed new time (no dentist acceptance step), durations 15–240 min.
 2. SD-015: once a Google OAuth client ID exists, add the Google Identity Services button and test a real sign-in; then move SD-015 to `En revue`.
 3. Finish Sprint 2: SD-013 (technology CRUD) and SD-014 (contact form, Mailpit/outbox).
-4. Then Sprint 4 (SD-019–021); SD-019 can now use `@Authorize('STAFF','ADMIN')` and the audit table.
+4. Sprint 6 (SD-026–029, dental cases) or, when the owner wants, Sprint 4 without/with the 3D parts (SD-019 portfolio CRUD and SD-021 storage do not require the STL viewer SD-020).
+4b. When Docker is available: verify Mailpit receives the booking emails (SD-025) as part of SD-008/SD-038.
 5. Note: servers from an earlier session were still running on ports 4210 and 5100 (started 21:24); they were left running. Stop them or keep using the `E2E_*_PORT` overrides.
 
 ## 9. Where to read and what to update
@@ -173,12 +182,16 @@ Use the current README for startup commands. Servers must be running; these URLs
 | 2026-12-10 | Users stored in PostgreSQL with `(provider, providerSubject)` as identity; sessions stay in-memory bearer tokens; the role is re-read on each request. | Role changes apply immediately; no token in web storage (D05, SECURITY.md). | SD-015–017, `backend/src/session.service.ts` |
 | 2026-12-10 | ADMIN/STAFF exist only as env bootstrap accounts in local mode; ADMIN cannot be granted through the API. | Never a public admin bootstrap; prevents escalation. | SD-016, `auth.service.ts`, `users.controller.ts` |
 | 2026-12-10 | Staff login moved from `/admin/login` to `/connexion` (redirect kept); logout moved to `POST /auth/logout`. | One sign-in for all four roles. | SD-015, SD-017 |
+| 2026-12-10 | Sprint 5 started; Sprint 4 skipped for now. | Owner request ("skip the 3D parts"). | SD-019–025 |
+| 2026-12-10 | DB sessions forced to `TimeZone=UTC`; booking tables use `timestamptz`; raw SQL returns no timestamps. | Prisma 7.10 pg adapter drops offsets: values were shifted 1 h on this server (zone Africa/Lagos). | `database.service.ts`, `booking.service.ts` |
+| 2026-12-10 | Booking integrity enforced in the DB (exclusion constraint, partial unique index) plus row locks; lazy hold expiry, no timers. | Concurrency-safe and serverless-compatible (ARCHITECTURE.md). | SD-022–024, migration `0003_booking_outbox` |
+| 2026-12-10 | Email via outbox + own minimal SMTP client (no new dependency), local mode only. | Idempotency/failure visibility; no real sends without approval (D11). | SD-025, `mail.service.ts` |
 | 2026-12-10 | Playwright ports configurable (`E2E_WEB_PORT`, `E2E_API_PORT`); proxy is now `proxy.e2e.conf.mjs`. | Earlier dev servers were blocking the default ports. | `frontend/playwright.config.ts` |
 
 ### Latest handoff
 
-- Branch `feature/sd-015-018-auth` (from `c2e1e95`); Sprint 3 commit is listed in `git log`.
-- In review: SD-006, 007, 009, 010, 011, 012, 016, 017, 018, 035 (10/44). In progress: SD-015 (Google blocked).
-- Next: owner review → SD-015 Google part when a client ID exists → SD-013, SD-014.
-- Blockers: Google OAuth client ID, Docker runtime, GitHub access, provider integrations, lab confirmations.
-- Local DB contains fictional `e2e-*@example.local` accounts created by browser tests.
+- Branch `feature/sd-022-025-booking` (from Sprint 3 commit `4b89903`); Sprint 5 commit is listed in `git log`. Migration `0003_booking_outbox` applied to the local DB.
+- In review: SD-006, 007, 009, 010, 011, 012, 016, 017, 018, 022, 023, 024, 025, 035 (14/44). In progress: SD-015 (Google blocked). SD-036 partially covered by the booking tests.
+- Next: owner review → Sprint 6 or the non-3D part of Sprint 4 → SD-013, SD-014; SD-015 Google part when a client ID exists.
+- Blockers: Google OAuth client ID, Docker runtime (also needed to verify Mailpit), GitHub access, provider integrations, lab confirmations.
+- Local DB contains fictional `e2e-*@example.local` accounts and canceled demo appointments created by browser tests.

@@ -26,6 +26,25 @@ Test results (10 December 2026, real runs): backend `npm test` 4/4; `npm run tes
 
 **Ten of 44 backlog items (22.7%)** are now `En revue`: SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-035.
 
+## Sprint 5 · booking and transactional email (started 10 December 2026, branch `feature/sd-022-025-booking`)
+
+Started at the owner's request with Sprint 4 (portfolio, STL viewer, storage) skipped for now: the 3D/STL work is deferred, SD-019 and SD-021 remain in `Backlog`. Branch created from the Sprint 3 branch, so it contains the unmerged auth work.
+
+| Issue | Status | Evidence |
+|---|---|---|
+| SD-022 | En revue | Migration `0003_booking_outbox`: `AvailabilitySlot` with a gist exclusion constraint (no overlapping windows) and CHECK `endAt > startAt`. Staff CRUD `POST/PUT/DELETE /availability`, `GET /availability/manage`; public `GET /availability`. Only free slots can be moved or deleted (409 otherwise). |
+| SD-023 | En revue | `POST /appointments` locks the slot, expires elapsed holds with database time, limits each user to 3 open requests, holds for min(24 h, slot start). Partial unique index `Appointment_live_slot_key` = one live occupant. Page `/rendez-vous`. |
+| SD-024 | En revue | `PATCH /appointments/:id/decision` (ACCEPT/REJECT/RESCHEDULE) and `/cancel`; slots locked in ID order; failed counterproposal rolls back. `AppointmentEvent` history. Staff page `/admin/rendez-vous`. |
+| SD-025 | En revue | `EmailOutbox` (unique `eventKey`, claim-before-send, attempts, last error), FR/EN templates in Tunis time without the dentist's free text, `GET /outbox`, `POST /outbox/retry`, dependency-free SMTP adapter for Mailpit (local mode only). **Not verified against a real Mailpit** (Docker unavailable); tested with an in-test SMTP server. |
+
+Fix found during this sprint: the Prisma 7.10 pg driver adapter sends/parses timestamps without an offset, so on this PostgreSQL (session zone `Africa/Lagos`, UTC+1) timestamptz values were stored one hour early. `DatabaseService` now opens sessions with `TimeZone=UTC`; booking raw SQL returns ids or epoch milliseconds only. Earlier tables use `timestamp` without zone and are unaffected in meaning.
+
+Design notes: API uses `PUT /availability/:id` (whole new time range) rather than the `PATCH` sketched in ARCHITECTURE.md. A staff reschedule moves the appointment and marks it confirmed (the dentist is emailed and can cancel); there is no separate dentist acceptance step. Expiry is applied lazily on reads and writes (no background timer, matching the serverless plan). New reusable components: `StaffTabs` (shared staff navigation) and `AppointmentCard` (`@Input` appointment/copy/mode/freeSlots, `@Output` `cancel`/`decision`); custom `LabDatePipe`; custom validator `futureLabSlotValidator`.
+
+Test results (10 December 2026, real runs): backend `npm test` 4/4; `npm run test:db` 3/3 suites (catalog, auth, new `test/booking.test.mjs`; booking suite also run 3× in a row, stable); frontend `npm test` 25 tests in 11 files; Angular production build passed; Playwright 19/19 in Chrome (`PW_CHANNEL=chrome`, `E2E_WEB_PORT=4220`, `E2E_API_PORT=5120`), including the new booking flow at 375/768/1440 px. Screenshots: `docs/screenshots/booking/`. Without `SMTP_HOST` the local API leaves emails `PENDING` (shown in the staff outbox panel). E2E runs leave fictional `e2e-booking-*@example.local` accounts and canceled appointments in the local database; their slots are deleted by the test.
+
+**Fourteen of 44 backlog items (31.8%)** are now `En revue`: SD-006, 007, 009, 010, 011, 012, 016, 017, 018, 022, 023, 024, 025, 035.
+
 ## Demonstration
 
 Open the [homepage](http://127.0.0.1:4200/) and switch to English. Open [Swagger UI](http://127.0.0.1:5000/swagger) and execute the health operation. Commands for restarting both applications are in [README](README.md).

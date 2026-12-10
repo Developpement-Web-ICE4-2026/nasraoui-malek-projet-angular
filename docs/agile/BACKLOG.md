@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
 - **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-015, SD-039
-- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-035
+- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -257,7 +257,7 @@ Dependencies: SD-007, SD-016.
 
 ### SD-022 — Manage available appointment slots
 
-Sprint 5 | P0 | Booking | Backlog | 5 points
+Sprint 5 | P0 | Booking | En revue | 5 points
 
 As staff I want to configure calendar.
 
@@ -265,10 +265,11 @@ Maintain non-overlapping availability windows in the laboratory timezone.
 
 Acceptance: Create/edit/remove unoccupied slots; no overlap; timezone display.
 Dependencies: SD-007, SD-016.
+Evidence: Migration 0003: AvailabilitySlot (timestamptz) with CHECK end>start and a gist exclusion constraint against overlapping windows. Staff-only GET /availability/manage, POST, PUT /:id, DELETE /:id (only free slots: 409 if held/booked; deleting keeps past appointment history via SET NULL), audited. Public GET /availability lists free future slots. Staff page /admin/rendez-vous edits in Tunis time (custom futureLabSlotValidator, LabDatePipe). test/booking.test.mjs: overlap 409 incl. 3 concurrent creations (1 wins), validation 400, 401/403.
 
 ### SD-023 — Request appointment and reserve slot
 
-Sprint 5 | P0 | Booking | Backlog | 5 points
+Sprint 5 | P0 | Booking | En revue | 5 points
 
 As a user I want to book a meeting.
 
@@ -276,10 +277,11 @@ Reserve a slot atomically and release stale pending reservations.
 
 Acceptance: Reactive form/custom validator; concurrent requests cannot double book.
 Dependencies: SD-022.
+Evidence: POST /appointments (USER/CLIENT) locks the slot row, expires elapsed holds with database time, enforces max 3 open requests and inserts PENDING with holdUntil = min(now+24 h, slot start); partial unique index Appointment_live_slot_key backs it up. Six concurrent requests for one slot: exactly one 201, five 409. Elapsed hold -> EXPIRED with history, slot reusable. /rendez-vous page: slots grouped by Tunis day, reactive form (required + slot-still-offered validator, 10–1000 char reason), own list with cancel. Playwright at 375/768/1440.
 
 ### SD-024 — Approve reject cancel or reschedule
 
-Sprint 5 | P0 | Booking | Backlog | 5 points
+Sprint 5 | P0 | Booking | En revue | 5 points
 
 As staff I want to manage requests.
 
@@ -287,10 +289,11 @@ Record decisions and counterproposals and queue the corresponding notifications.
 
 Acceptance: Atomic slot release/confirm; history; notifications with date/time.
 Dependencies: SD-023.
+Evidence: PATCH /appointments/:id/decision (ACCEPT, REJECT, RESCHEDULE to a free slot) and PATCH /:id/cancel (owner or staff). Slots locked in ID order then the appointment; occupied target -> 409 and the original is kept (tested). AppointmentEvent history (actor, from/to status, time, internal note) returned by GET /appointments/:id; non-owner gets 403. Each change enqueues a dated notification. Staff UI: accept/reject, reschedule picker, cancel; Playwright accept+reschedule+cancel.
 
 ### SD-025 — Transactional email adapter
 
-Sprint 5 | P0 | Booking | Backlog | 3 points
+Sprint 5 | P0 | Booking | En revue | 3 points
 
 As a dentist I want confirmation.
 
@@ -298,6 +301,7 @@ Deliver localized messages with retryable, uniquely keyed outbox events.
 
 Acceptance: Mailpit demo; FR/EN; idempotency; failure logged; no sensitive data.
 Dependencies: SD-007.
+Evidence: EmailOutbox with unique eventKey (idempotent enqueue in the same transaction as the booking change), claim-before-send, attempts/lastError, max 5 attempts; GET /outbox and POST /outbox/retry (staff); sent rows never resent. FR/EN templates in Tunis time, no dentist free text in emails. Dependency-free SMTP adapter for Mailpit, enabled only when APP_MODE=local and SMTP_HOST is set. Tested against an in-test SMTP server (delivery, failure on closed port, retry). Real Mailpit delivery NOT verified: Docker unavailable on this host.
 
 ### SD-026 — Create dental case from physical or digital inputs
 
@@ -420,6 +424,7 @@ Verify permission boundaries and simultaneous reservations against the API and d
 
 Acceptance: IDOR denial, invalid transition, duplicate slot, error codes.
 Dependencies: SD-016, SD-023.
+Evidence: Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6.
 
 ### SD-037 — Playwright visual and functional audit
 

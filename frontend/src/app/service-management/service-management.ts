@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators, ValidationErrors } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Auth } from '../auth';
 import { CatalogService, ManagedCatalogEntry } from '../catalog';
 import { LanguageService } from '../locale';
+import { StaffTabs, staffTabs } from '../staff-tabs';
 
 export function serviceSlugValidator(control: AbstractControl<string>): ValidationErrors | null {
   const slug = control.value;
@@ -17,13 +18,10 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
 @Component({
   selector: 'sd-service-management',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, StaffTabs],
   template: `
     <section class="staff-page wrap" aria-labelledby="services-admin-heading">
-      <nav class="staff-tabs" [attr.aria-label]="locale.copy().staffNavLabel">
-        <a routerLink="/admin/services" aria-current="page">{{ locale.copy().adminTitle }}</a>
-        <a routerLink="/admin/utilisateurs">{{ locale.copy().usersNav }}</a>
-      </nav>
+      <sd-staff-tabs [tabs]="tabs()" current="/admin/services" [label]="locale.copy().staffNavLabel" />
       <div class="staff-heading">
         <div>
           <h1 id="services-admin-heading">{{ locale.copy().adminTitle }}</h1>
@@ -163,6 +161,7 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
 })
 export class ServiceManagement {
   readonly locale = inject(LanguageService);
+  readonly tabs = computed(() => staffTabs(this.locale.copy()));
   private readonly catalog = inject(CatalogService);
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);

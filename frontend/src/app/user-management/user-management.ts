@@ -1,6 +1,7 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { StaffTabs, staffTabs } from '../staff-tabs';
 import { Observable, finalize } from 'rxjs';
 import { AccountService, AssignableRole, ManagedUser } from '../account';
 import { Auth } from '../auth';
@@ -10,13 +11,10 @@ import { UserRow } from './user-row';
 @Component({
   selector: 'sd-user-management',
   standalone: true,
-  imports: [RouterLink, UserRow],
+  imports: [UserRow, StaffTabs],
   template: `
     <section class="staff-page wrap" aria-labelledby="users-heading">
-      <nav class="staff-tabs" [attr.aria-label]="locale.copy().staffNavLabel">
-        <a routerLink="/admin/services">{{ locale.copy().adminTitle }}</a>
-        <a routerLink="/admin/utilisateurs" aria-current="page">{{ locale.copy().usersNav }}</a>
-      </nav>
+      <sd-staff-tabs [tabs]="tabs()" current="/admin/utilisateurs" [label]="locale.copy().staffNavLabel" />
       <div class="staff-heading">
         <div>
           <h1 id="users-heading">{{ locale.copy().usersTitle }}</h1>
@@ -64,6 +62,7 @@ export class UserManagement {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
 
+  readonly tabs = computed(() => staffTabs(this.locale.copy()));
   readonly users = signal<ManagedUser[]>([]);
   readonly pending = computed(() => this.users().filter(user => user.verification === 'PENDING' && user.role === 'USER'));
   readonly isAdmin = computed(() => this.auth.user()?.role === 'ADMIN');
