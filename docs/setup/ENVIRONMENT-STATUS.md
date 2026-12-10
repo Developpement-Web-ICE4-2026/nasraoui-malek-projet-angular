@@ -37,7 +37,7 @@ $env:GITHUB_PAT_TOKEN = [System.Net.NetworkCredential]::new('', $credential).Pas
 codex
 ```
 
-After sign-in, verify the authenticated identity and target project with a metadata-only request. The course repository name, invitation and ability to create a project board still need confirmation from the professor or course organization. Proposed name: `nasraoui-malek-selmidental`.
+The public GitHub API confirmed the organization spelling `Angluar-ICE4` and reported zero public repositories at audit time. The public response cannot establish naming conventions or the student's private access. After sign-in, verify the invitation and project permissions, and confirm `nasraoui-malek-selmidental` with the course staff. [Organization metadata](https://api.github.com/orgs/Angluar-ICE4)
 
 Sources: [GitHub MCP for Codex](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md) · [Neon read-only MCP](https://neon.com/docs/ai/neon-mcp-server) · [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) · [Playwright MCP](https://github.com/microsoft/playwright-mcp) · [Context7](https://github.com/upstash/context7) · [Codex MCP](https://developers.openai.com/codex/mcp)
 

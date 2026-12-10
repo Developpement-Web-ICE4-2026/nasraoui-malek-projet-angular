@@ -1,0 +1,49 @@
+:root {
+  --forest: #0b1f1a;
+  --emerald: #0f6b57;
+  --mint: #8fcab1;
+  --ivory: #f6f7f4;
+  --charcoal: #0a0a0a;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  color: var(--forest);
+  background: var(--ivory);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(100% - clamp(2.5rem, 11vw, 10rem), 80rem); margin-inline: auto; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -8rem; z-index: 2; padding: .8rem 1rem; background: white; }
+.skip:focus { top: 1rem; }
+.masthead { background: var(--forest); color: var(--ivory); }
+.masthead-inner { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; }
+.masthead img { display: block; max-width: 45vw; height: auto; }
+.languages { display: flex; gap: .25rem; }
+.languages button { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--ivory); }
+.languages button[aria-pressed="true"] { color: var(--mint); text-decoration: underline; text-underline-offset: .4em; }
+.hero {
+  color: var(--ivory);
+  background-color: var(--forest);
+  background-image: linear-gradient(#0b1f1a70, #0b1f1a70), url('/assets/emerald-hero.webp');
+  background-position: center;
+  background-size: cover;
+}
+.hero-inner { padding-block: clamp(5rem, 9vw, 9rem) clamp(4rem, 7vw, 6rem); }
+.descriptor { font-size: 1rem; margin: 0 0 2.25rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(3.1rem, 7.4vw, 7rem); font-weight: 500; line-height: 1.02; letter-spacing: -.055em; }
+.explore { display: inline-flex; gap: 1.5rem; align-items: center; min-height: 44px; margin-top: 2.75rem;
+  text-decoration: none; border-bottom: 1px solid var(--mint); }
+.explore span { color: var(--mint); }
+.explore:hover { color: var(--mint); }
+.craft { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; padding-block: clamp(3.25rem, 7vw, 7rem); }
+h2 { font-size: clamp(2rem, 3.4vw, 3.3rem); font-weight: 500; letter-spacing: -.04em; }
+.craft p { max-width: 48ch; margin-top: 1.1rem; font-size: 1.08rem; line-height: 1.65; }
+.craft ul { list-style: none; margin: 0; padding: 0; align-self: center; }
+.craft li { padding-block: 1rem; line-height: 1.5; border-top: 1px solid #b5c5bc; }
+@media (max-width: 46rem) {
+  .masthead-inner { min-height: 4.25rem; }
+  .craft { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { background-position: 58% center; }
+}

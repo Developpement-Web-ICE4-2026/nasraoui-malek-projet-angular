@@ -11,7 +11,8 @@ coverage/
 *.key
 private-data/
 uploads/
-!.gitignore
+.neon
+.neon/
 .tools/
 .agents/
 .codex/
