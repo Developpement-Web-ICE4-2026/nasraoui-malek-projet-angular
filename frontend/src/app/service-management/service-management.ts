@@ -20,9 +20,12 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
   imports: [ReactiveFormsModule, RouterLink],
   template: `
     <section class="staff-page wrap" aria-labelledby="services-admin-heading">
+      <nav class="staff-tabs" [attr.aria-label]="locale.copy().staffNavLabel">
+        <a routerLink="/admin/services" aria-current="page">{{ locale.copy().adminTitle }}</a>
+        <a routerLink="/admin/utilisateurs">{{ locale.copy().usersNav }}</a>
+      </nav>
       <div class="staff-heading">
         <div>
-          <a routerLink="/" class="staff-back">{{ locale.copy().backServices }}</a>
           <h1 id="services-admin-heading">{{ locale.copy().adminTitle }}</h1>
           <p class="staff-intro">{{ locale.copy().adminIntro }}</p>
         </div>
@@ -32,7 +35,6 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
       @if (notice()) { <p class="form-notice" role="status" aria-live="polite">{{ notice() }}</p> }
       @if (loadError()) {
         <p class="form-error" role="alert">{{ loadError() }}</p>
-        <a routerLink="/admin/login">{{ locale.copy().staffLoginTitle }}</a>
         <button class="secondary-button" type="button" (click)="load()">{{ locale.copy().retry }}</button>
       }
 
@@ -287,10 +289,10 @@ export class ServiceManagement {
 
   logOut(): void {
     this.auth.logout().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => void this.router.navigateByUrl('/admin/login'),
+      next: () => void this.router.navigateByUrl('/connexion'),
       error: () => {
         this.auth.clearSession();
-        void this.router.navigate(['/admin/login'], { queryParams: { notice: 'logout-error' } });
+        void this.router.navigate(['/connexion'], { queryParams: { notice: 'logout-error' } });
       },
     });
   }

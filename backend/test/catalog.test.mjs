@@ -55,7 +55,7 @@ test('public API includes published services and conceals unpublished records', 
     });
     assert.equal(login.status, 200);
     const session = await login.json();
-    assert.equal(session.role, 'STAFF');
+    assert.equal(session.user.role, 'STAFF');
     assert.ok(Date.parse(session.expiresAt) > Date.now());
     const headers = {
       authorization: `Bearer ${session.token}`,
@@ -121,7 +121,7 @@ test('public API includes published services and conceals unpublished records', 
     assert.equal(managed.status, 200);
     assert.ok((await managed.json()).some(item => item.slug === managedSlug && !item.active));
 
-    const logout = await fetch(origin + '/api/v1/auth/demo/logout', {
+    const logout = await fetch(origin + '/api/v1/auth/logout', {
       method: 'POST', headers: { authorization: headers.authorization },
     });
     assert.equal(logout.status, 204);
@@ -137,7 +137,7 @@ test('public API includes published services and conceals unpublished records', 
     assert.ok(contract.paths['/api/v1/services/{slug}'].patch);
     assert.ok(contract.paths['/api/v1/services/{slug}'].delete);
     assert.ok(contract.paths['/api/v1/auth/demo/login'].post);
-    assert.ok(contract.paths['/api/v1/auth/demo/logout'].post);
+    assert.ok(contract.paths['/api/v1/auth/logout'].post);
 
     process.env.APP_MODE = 'production';
     assert.equal((await fetch(origin + '/api/v1/auth/demo/login', {
@@ -149,6 +149,7 @@ test('public API includes published services and conceals unpublished records', 
       headers: { authorization: headers.authorization },
     })).status, 401);
   } finally {
+    await database.db.user.deleteMany({ where: { provider: 'local', providerSubject: staffEmail } });
     await database.db.service.deleteMany({ where: { slug: { in: [slug, hiddenSlug, managedSlug] } } });
     await app.close();
     if (previousEmail === undefined) delete process.env.DEMO_STAFF_EMAIL;

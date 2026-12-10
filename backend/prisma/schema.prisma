@@ -15,3 +15,69 @@ model Service {
   titleEn String
   active  Boolean @default(true)
 }
+
+enum Role {
+  ADMIN
+  STAFF
+  CLIENT
+  USER
+}
+
+enum ClientVerification {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id              String             @id @default(uuid())
+  provider        String
+  providerSubject String
+  email           String
+  displayName     String
+  passwordHash    String?
+  role            Role               @default(USER)
+  verification    ClientVerification @default(NONE)
+  locale          String             @default("fr")
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  memberships     ClinicMembership[]
+
+  @@unique([provider, providerSubject])
+  @@index([verification])
+}
+
+model Clinic {
+  id          String             @id @default(uuid())
+  name        String
+  addressLine String
+  city        String
+  postalCode  String
+  phone       String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  memberships ClinicMembership[]
+}
+
+model ClinicMembership {
+  userId    String
+  clinicId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clinic    Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  @@id([userId, clinicId])
+  @@index([clinicId])
+}
+
+model AuditEvent {
+  id       String   @id @default(uuid())
+  actorId  String
+  action   String
+  targetId String
+  detail   Json?
+  at       DateTime @default(now())
+
+  @@index([targetId, at])
+}

@@ -11,6 +11,21 @@ The French-first Angular homepage and NestJS health API run locally. Swagger UI 
 | SD-005 conception | Use cases, domain classes, deployment, booking sequence, lifecycle and ERD in [architecture diagrams](docs/architecture/diagrams.md). Lab review pending. |
 | SD-006/009/010 foundation | Strict standalone Angular, language service, localized route, versioned REST controller, OpenAPI, pinned dependency manifests and lockfiles. |
 
+## Sprint 3 · authentication, roles and clinics (started 10 December 2026, branch `feature/sd-015-018-auth`)
+
+Sprint 3 was started at the owner's request before SD-013 and SD-014 (Sprint 2) were finished; those two remain in `Backlog`.
+
+| Issue | Status | Evidence |
+|---|---|---|
+| SD-015 | En cours | Migration `0002_users_roles_clinics` (User, Clinic, ClinicMembership, AuditEvent). Local sign-in/registration backed by the database (`backend/src/auth.service.ts`), sessions in `session.service.ts`, Google ID-token verifier in `google-token.verifier.ts`, tested with locally generated RSA keys. **Blocked:** no `GOOGLE_CLIENT_ID`, no real Google round-trip, no Google button in the UI. |
+| SD-016 | En revue | USER by default; clinic + verification request; STAFF/ADMIN approve or reject; ADMIN-only role changes (no ADMIN grant, no self-change); audit events in the same transaction (`users.controller.ts`). |
+| SD-017 | En revue | `roleGuard`, `authInterceptor`, `sessionErrorInterceptor` in Angular; `SessionGuard` + `@Authorize(...)` on the API with 401/403 in Swagger. |
+| SD-018 | En revue | `/compte` account page; `GET/PUT /me/clinic`; `GET /clinics/:id` limited to staff or members; Tunisian postal code and phone validators on client and server. |
+
+Test results (10 December 2026, real runs): backend `npm test` 4/4; `npm run test:db` 2/2 suites (catalog + new `test/auth.test.mjs` covering roles, 403s, IDOR, audit, throttling, Google token checks, local-mode shutdown); frontend `npm test` 18 tests in 9 files; Angular production build passed; `npm run e2e` 15/15 in Chrome (`PW_CHANNEL=chrome`, ports 4220/5120 because 4210/5100 were held by servers from an earlier session) at 375/768/1440 px, with ephemeral staff/admin credentials that were not saved. Screenshots: `docs/screenshots/auth/`. The e2e runs left fictional `e2e-*@example.local` accounts in the local database.
+
+**Ten of 44 backlog items (22.7%)** are now `En revue`: SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-035.
+
 ## Demonstration
 
 Open the [homepage](http://127.0.0.1:4200/) and switch to English. Open [Swagger UI](http://127.0.0.1:5000/swagger) and execute the health operation. Commands for restarting both applications are in [README](README.md).

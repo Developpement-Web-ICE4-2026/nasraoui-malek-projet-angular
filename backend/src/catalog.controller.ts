@@ -1,8 +1,8 @@
-import { Body, ConflictException, Controller, Delete, Get, HttpCode, HttpException, HttpStatus, Logger, NotFoundException, Param, Patch, Post, ServiceUnavailableException, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiProperty, ApiServiceUnavailableResponse, ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { Body, ConflictException, Controller, Delete, Get, HttpCode, HttpException, HttpStatus, Logger, NotFoundException, Param, Patch, Post, ServiceUnavailableException } from '@nestjs/common';
+import { ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiProperty, ApiServiceUnavailableResponse, ApiTags } from '@nestjs/swagger';
 import { CreateServiceDto, CreateServicePipe, UpdateServiceDto, UpdateServicePipe } from './catalog.dto.js';
 import { DatabaseService } from './database.service.js';
-import { DemoStaffGuard } from './demo-staff.guard.js';
+import { Authorize } from './auth.guard.js';
 
 class PublicService {
   @ApiProperty({ example: 'zirconia' }) slug!: string;
@@ -39,9 +39,7 @@ export class CatalogController {
   }
 
   @Get('manage')
-  @UseGuards(DemoStaffGuard)
-  @ApiBearerAuth()
-  @ApiUnauthorizedResponse({ description: 'A valid local staff session is required.' })
+  @Authorize('STAFF', 'ADMIN')
   @ApiOperation({ summary: 'List published and unpublished services for staff' })
   @ApiOkResponse({ type: ManagedService, isArray: true })
   async listForStaff(): Promise<ManagedService[]> {
@@ -55,9 +53,7 @@ export class CatalogController {
   }
 
   @Post()
-  @UseGuards(DemoStaffGuard)
-  @ApiBearerAuth()
-  @ApiUnauthorizedResponse({ description: 'A valid local staff session is required.' })
+  @Authorize('STAFF', 'ADMIN')
   @ApiOperation({ summary: 'Create a service as staff' })
   @ApiCreatedResponse({ type: ManagedService })
   async create(@Body(new CreateServicePipe()) body: CreateServiceDto): Promise<ManagedService> {
@@ -72,10 +68,8 @@ export class CatalogController {
   }
 
   @Patch(':slug')
-  @UseGuards(DemoStaffGuard)
-  @ApiBearerAuth()
+  @Authorize('STAFF', 'ADMIN')
   @ApiParam({ name: 'slug', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
-  @ApiUnauthorizedResponse({ description: 'A valid local staff session is required.' })
   @ApiNotFoundResponse({ description: 'The service does not exist.' })
   @ApiOperation({ summary: 'Update a service as staff' })
   @ApiOkResponse({ type: ManagedService })
@@ -97,10 +91,8 @@ export class CatalogController {
 
   @Delete(':slug')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(DemoStaffGuard)
-  @ApiBearerAuth()
+  @Authorize('STAFF', 'ADMIN')
   @ApiParam({ name: 'slug', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
-  @ApiUnauthorizedResponse({ description: 'A valid local staff session is required.' })
   @ApiNotFoundResponse({ description: 'The service does not exist or is already unpublished.' })
   @ApiOperation({ summary: 'Unpublish a service without removing its record' })
   @ApiNoContentResponse()

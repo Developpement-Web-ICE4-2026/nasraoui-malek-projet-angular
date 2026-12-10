@@ -1,32 +1,69 @@
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { expect, it } from 'vitest';
-import { Auth } from './auth';
-import { demoAuthInterceptor } from './auth.interceptor';
+import { Router, provideRouter } from '@angular/router';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { Auth, UserProfile } from './auth';
+import { authInterceptor, sessionErrorInterceptor } from './auth.interceptor';
 
-it('keeps the session in memory and adds its bearer token to API requests', () => {
+const dentist: UserProfile = {
+  id: 'u1', email: 'dentist@example.local', displayName: 'Dr Test', role: 'USER',
+  verification: 'NONE', locale: 'fr', provider: 'local',
+};
+
+beforeEach(() => {
   TestBed.configureTestingModule({
     providers: [
-      provideHttpClient(withInterceptors([demoAuthInterceptor])),
+      provideRouter([]),
+      provideHttpClient(withInterceptors([authInterceptor, sessionErrorInterceptor])),
       provideHttpClientTesting(),
     ],
   });
+});
+
+function signIn(auth: Auth, http: HttpTestingController, user = dentist): void {
+  auth.login(user.email, 'a-long-local-demo-password').subscribe();
+  http.expectOne('/api/v1/auth/demo/login').flush({
+    token: 'ephemeral-token', expiresAt: new Date(Date.now() + 60_000).toISOString(), user,
+  });
+}
+
+it('keeps the session in memory, exposes the role and adds the bearer token to API requests', () => {
   const auth = TestBed.inject(Auth);
   const http = TestBed.inject(HttpTestingController);
+  signIn(auth, http);
+  expect(auth.authenticated()).toBe(true);
+  expect(auth.hasRole('USER')).toBe(true);
+  expect(auth.isStaff()).toBe(false);
 
-  auth.login('staff@example.local', 'a-long-local-demo-password').subscribe();
-  http.expectOne('/api/v1/auth/demo/login').flush({
-    token: 'ephemeral-token',
-    email: 'staff@example.local',
-    role: 'STAFF',
-    expiresAt: new Date(Date.now() + 60_000).toISOString(),
-  });
+  TestBed.inject(HttpClient).get('/api/v1/me/clinic').subscribe({ error: () => undefined });
+  const request = http.expectOne('/api/v1/me/clinic');
+  expect(request.request.headers.get('Authorization')).toBe('Bearer ephemeral-token');
+  request.flush({}, { status: 404, statusText: 'Not Found' });
   expect(auth.authenticated()).toBe(true);
 
-  TestBed.inject(HttpClient).get('/api/v1/services/manage').subscribe();
-  const request = http.expectOne('/api/v1/services/manage');
-  expect(request.request.headers.get('Authorization')).toBe('Bearer ephemeral-token');
-  request.flush([]);
+  TestBed.inject(HttpClient).get('https://example.org/api/v1/x').subscribe();
+  expect(http.expectOne('https://example.org/api/v1/x').request.headers.has('Authorization')).toBe(false);
   http.verify();
+});
+
+it('clears an expired session on 401 and sends the user to sign-in with a return URL', () => {
+  const auth = TestBed.inject(Auth);
+  const http = TestBed.inject(HttpTestingController);
+  const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+  signIn(auth, http);
+
+  TestBed.inject(HttpClient).get('/api/v1/users').subscribe({ error: () => undefined });
+  http.expectOne('/api/v1/users').flush({}, { status: 401, statusText: 'Unauthorized' });
+  expect(auth.authenticated()).toBe(false);
+  expect(navigate).toHaveBeenCalledWith(['/connexion'], { queryParams: { returnUrl: '/', notice: 'expired' } });
+});
+
+it('updates the signed-in user after a role change', () => {
+  const auth = TestBed.inject(Auth);
+  const http = TestBed.inject(HttpTestingController);
+  signIn(auth, http);
+  auth.refresh().subscribe();
+  http.expectOne('/api/v1/auth/me').flush({ ...dentist, role: 'CLIENT', verification: 'APPROVED' });
+  expect(auth.hasRole('CLIENT')).toBe(true);
 });

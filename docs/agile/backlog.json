@@ -267,17 +267,17 @@
     "title": "Google identity and local demo login",
     "user_story": "As a user I want secure login",
     "acceptance_criteria": "Server verifies token; demo only local; auth tests",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-015",
+    "branch": "feature/sd-015-018-auth",
     "description": "Identify returning users and isolate demo access by environment.",
     "estimate_points": 5,
     "dependencies": [
       "SD-006",
       "SD-007"
     ],
-    "evidence": ""
+    "evidence": "Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. Blocked: no GOOGLE_CLIENT_ID yet, no real Google sign-in tested, no Google button in the UI."
   },
   {
     "id": "SD-016",
@@ -287,16 +287,16 @@
     "title": "Roles and client verification",
     "user_story": "As staff I want to approve dentists",
     "acceptance_criteria": "USER default, CLIENT approval, ADMIN-only staff grant; API denies escalation",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-016",
+    "branch": "feature/sd-015-018-auth",
     "description": "Grant verified-client membership through a staff decision and audit privileged changes.",
     "estimate_points": 5,
     "dependencies": [
       "SD-015"
     ],
-    "evidence": ""
+    "evidence": "USER is the default role. A USER records a clinic and requests verification; STAFF/ADMIN approve (role becomes CLIENT) or reject. Only ADMIN changes roles; ADMIN cannot be granted through the API; nobody can change their own role. Verification decisions and role changes are written to AuditEvent in the same transaction. Covered by test/auth.test.mjs and Playwright at 375/768/1440."
   },
   {
     "id": "SD-017",
@@ -306,17 +306,17 @@
     "title": "Guards and interceptors",
     "user_story": "As a user I want protected routes",
     "acceptance_criteria": "Guard redirects; auth/error interceptor; API enforcement",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-017",
+    "branch": "feature/sd-015-018-auth",
     "description": "Enforce route access and centralize session and API errors.",
     "estimate_points": 3,
     "dependencies": [
       "SD-015",
       "SD-016"
     ],
-    "evidence": ""
+    "evidence": "Angular roleGuard/authGuard/staffGuard redirect with a returnUrl that is checked to stay on this site; authInterceptor adds the bearer token only to /api/v1 calls; sessionErrorInterceptor clears the session on 401 and opens /connexion. The API enforces the same rules with SessionGuard + @Authorize (401/403, documented in Swagger). Unit and e2e tests passed."
   },
   {
     "id": "SD-018",
@@ -326,16 +326,16 @@
     "title": "Clinic and profile management",
     "user_story": "As a client I want correct clinic information",
     "acceptance_criteria": "Authorized update, ownership checked; bilingual form",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-018",
+    "branch": "feature/sd-015-018-auth",
     "description": "Let dentists maintain authorized clinic and address details.",
     "estimate_points": 3,
     "dependencies": [
       "SD-016"
     ],
-    "evidence": ""
+    "evidence": "GET/PUT /me/clinic lets USER/CLIENT keep their own clinic; GET /clinics/:id allows staff or members only (cross-dentist access returns 403 in tests). Bilingual account page with a reactive form and custom validators for Tunisian postal codes and phone numbers; the server validates the same rules and stores phones as +216 XX XXX XXX."
   },
   {
     "id": "SD-019",

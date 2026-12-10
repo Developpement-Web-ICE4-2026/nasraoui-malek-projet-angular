@@ -26,7 +26,7 @@ for (const width of [375, 768, 1440]) {
       'Set local DEMO_STAFF_EMAIL and DEMO_STAFF_PASSWORD to run staff-flow coverage.');
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/admin/services');
-    await expect(page).toHaveURL(/admin\/login/);
+    await expect(page).toHaveURL(/connexion\?returnUrl=/);
     await page.getByLabel('Adresse e-mail').fill(process.env.DEMO_STAFF_EMAIL!);
     await page.getByLabel('Mot de passe').fill(process.env.DEMO_STAFF_PASSWORD!);
     await page.getByRole('button', { name: 'Se connecter' }).click();

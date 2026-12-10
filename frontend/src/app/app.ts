@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
+import { Auth } from './auth';
 import { LanguageService } from './locale';
 import { LanguageSwitch } from './language-switch';
 
@@ -18,6 +19,13 @@ import { LanguageSwitch } from './language-switch';
           <a routerLink="/laboratoire">{{ locale.copy().labNav }}</a>
           <a routerLink="/" fragment="services">{{ locale.copy().services }}</a>
           <a routerLink="/" fragment="technologies">{{ locale.copy().techNav }}</a>
+          @if (auth.user(); as user) {
+            <a [routerLink]="auth.isStaff() ? '/admin/services' : '/compte'">
+              {{ auth.isStaff() ? locale.copy().staffArea : locale.copy().accountNav }}
+            </a>
+          } @else {
+            <a routerLink="/connexion">{{ locale.copy().signInNav }}</a>
+          }
         </nav>
         <sd-language-switch [value]="locale.language()" [label]="locale.copy().language"
                             (languageChange)="locale.select($event)" />
@@ -33,4 +41,5 @@ import { LanguageSwitch } from './language-switch';
 })
 export class App {
   readonly locale = inject(LanguageService);
+  readonly auth = inject(Auth);
 }

@@ -2,21 +2,26 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { About } from './app/about';
-import { AdminLogin } from './app/admin-login/admin-login';
-import { staffGuard } from './app/auth.guard';
-import { demoAuthInterceptor } from './app/auth.interceptor';
+import { AccountPage } from './app/account-page/account-page';
+import { authGuard, staffGuard } from './app/auth.guard';
+import { authInterceptor, sessionErrorInterceptor } from './app/auth.interceptor';
 import { ServiceDetail } from './app/service-detail';
 import { App } from './app/app';
 import { LabOverview } from './app/lab-overview';
 import { ServiceManagement } from './app/service-management/service-management';
+import { SignIn } from './app/sign-in/sign-in';
+import { UserManagement } from './app/user-management/user-management';
 
 bootstrapApplication(App, {
-  providers: [provideHttpClient(withInterceptors([demoAuthInterceptor])), provideRouter([
+  providers: [provideHttpClient(withInterceptors([authInterceptor, sessionErrorInterceptor])), provideRouter([
     { path: '', component: LabOverview },
     { path: 'laboratoire', component: About },
     { path: 'services/:slug', component: ServiceDetail },
-    { path: 'admin/login', component: AdminLogin },
+    { path: 'connexion', component: SignIn },
+    { path: 'admin/login', redirectTo: 'connexion' },
+    { path: 'compte', component: AccountPage, canActivate: [authGuard] },
     { path: 'admin/services', component: ServiceManagement, canActivate: [staffGuard] },
+    { path: 'admin/utilisateurs', component: UserManagement, canActivate: [staffGuard] },
     { path: '**', redirectTo: '' },
   ], withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }))],
 }).catch(error => console.error(error));

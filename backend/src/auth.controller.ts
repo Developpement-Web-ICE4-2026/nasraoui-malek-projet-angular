@@ -1,37 +1,84 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiNoContentResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
-import { AuthenticatedDemoRequest, DemoStaffGuard } from './demo-staff.guard.js';
-import { DemoLoginDto, DemoLoginPipe } from './demo-auth.dto.js';
-import { DemoAuthService } from './demo-auth.service.js';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
+import { ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiServiceUnavailableResponse, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { AuthenticatedRequest, Authorize } from './auth.guard.js';
+import { AuthService } from './auth.service.js';
+import { DemoLoginDto, DemoLoginPipe, DemoRegisterDto, DemoRegisterPipe, GoogleLoginDto, GoogleLoginPipe } from './demo-auth.dto.js';
+import { IssuedSession, SessionService, SessionUser } from './session.service.js';
 
-class DemoSessionResponse {
+const roles = ['ADMIN', 'STAFF', 'CLIENT', 'USER'];
+const verificationStates = ['NONE', 'PENDING', 'APPROVED', 'REJECTED'];
+
+export class UserProfile implements SessionUser {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ example: 'dentist@example.local' }) email!: string;
+  @ApiProperty({ example: 'Dr Amira Ben Salah' }) displayName!: string;
+  @ApiProperty({ enum: roles, example: 'USER' }) role!: SessionUser['role'];
+  @ApiProperty({ enum: verificationStates, example: 'NONE' }) verification!: SessionUser['verification'];
+  @ApiProperty({ enum: ['fr', 'en'], example: 'fr' }) locale!: string;
+  @ApiProperty({ enum: ['local', 'google'], example: 'local' }) provider!: string;
+}
+
+class SessionResponse implements IssuedSession {
   @ApiProperty({ example: 'opaque-short-lived-session-token' }) token!: string;
-  @ApiProperty({ example: 'staff@example.local' }) email!: string;
-  @ApiProperty({ enum: ['STAFF'], example: 'STAFF' }) role!: 'STAFF';
   @ApiProperty({ format: 'date-time' }) expiresAt!: string;
+  @ApiProperty({ type: UserProfile }) user!: UserProfile;
+}
+
+interface ClientRequest {
+  ip?: string;
+  socket?: { remoteAddress?: string };
 }
 
 @ApiTags('Authentication')
-@Controller('auth/demo')
-export class DemoAuthController {
-  constructor(private readonly auth: DemoAuthService) {}
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly auth: AuthService, private readonly sessions: SessionService) {}
 
-  @Post('login')
+  @Post('demo/login')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Start a local-only staff demo session' })
-  @ApiOkResponse({ type: DemoSessionResponse })
+  @ApiOperation({ summary: 'Sign in with a local demonstration account (APP_MODE=local only)' })
+  @ApiOkResponse({ type: SessionResponse })
   @ApiUnauthorizedResponse({ description: 'The email or password is invalid.' })
-  async login(@Body(new DemoLoginPipe()) body: DemoLoginDto): Promise<DemoSessionResponse> {
-    return this.auth.login(body.email, body.password);
+  @ApiNotFoundResponse({ description: 'Local sign-in is disabled outside local mode.' })
+  @ApiTooManyRequestsResponse({ description: 'Too many failed attempts for this email and client.' })
+  @ApiServiceUnavailableResponse({ description: 'The matching bootstrap account has no password configured.' })
+  login(@Body(new DemoLoginPipe()) body: DemoLoginDto, @Req() request: ClientRequest): Promise<IssuedSession> {
+    return this.auth.loginLocal(body.email, body.password, request.ip ?? request.socket?.remoteAddress ?? 'unknown');
+  }
+
+  @Post('demo/register')
+  @ApiOperation({ summary: 'Create a local demonstration account with the default USER role' })
+  @ApiCreatedResponse({ type: SessionResponse })
+  @ApiConflictResponse({ description: 'An account with this email already exists.' })
+  @ApiNotFoundResponse({ description: 'Local registration is disabled outside local mode.' })
+  register(@Body(new DemoRegisterPipe()) body: DemoRegisterDto): Promise<IssuedSession> {
+    return this.auth.registerLocal(body.email, body.password, body.displayName);
+  }
+
+  @Post('google')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Exchange a server-verified Google ID token for an application session' })
+  @ApiOkResponse({ type: SessionResponse })
+  @ApiUnauthorizedResponse({ description: 'The token signature, issuer, audience, expiry or email is invalid.' })
+  @ApiServiceUnavailableResponse({ description: 'GOOGLE_CLIENT_ID is not configured or Google keys are unreachable.' })
+  google(@Body(new GoogleLoginPipe()) body: GoogleLoginDto): Promise<IssuedSession> {
+    return this.auth.loginGoogle(body.credential);
+  }
+
+  @Get('me')
+  @Authorize()
+  @ApiOperation({ summary: 'Read the signed-in user and current role' })
+  @ApiOkResponse({ type: UserProfile })
+  me(@Req() request: AuthenticatedRequest): SessionUser {
+    return request.user;
   }
 
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(DemoStaffGuard)
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Revoke the current local staff demo session' })
+  @Authorize()
+  @ApiOperation({ summary: 'Revoke the current session' })
   @ApiNoContentResponse()
-  logout(@Req() request: AuthenticatedDemoRequest): void {
-    this.auth.revoke(request.demoToken);
+  logout(@Req() request: AuthenticatedRequest): void {
+    this.sessions.revoke(request.sessionToken);
   }
 }

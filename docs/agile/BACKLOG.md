@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-039
-- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-015, SD-039
+- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -176,7 +176,7 @@ Dependencies: SD-009, SD-010.
 
 ### SD-015 — Google identity and local demo login
 
-Sprint 3 | P0 | Auth | Backlog | 5 points
+Sprint 3 | P0 | Auth | En cours | 5 points
 
 As a user I want secure login.
 
@@ -184,10 +184,11 @@ Identify returning users and isolate demo access by environment.
 
 Acceptance: Server verifies token; demo only local; auth tests.
 Dependencies: SD-006, SD-007.
+Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. Blocked: no GOOGLE_CLIENT_ID yet, no real Google sign-in tested, no Google button in the UI.
 
 ### SD-016 — Roles and client verification
 
-Sprint 3 | P0 | Auth | Backlog | 5 points
+Sprint 3 | P0 | Auth | En revue | 5 points
 
 As staff I want to approve dentists.
 
@@ -195,10 +196,11 @@ Grant verified-client membership through a staff decision and audit privileged c
 
 Acceptance: USER default, CLIENT approval, ADMIN-only staff grant; API denies escalation.
 Dependencies: SD-015.
+Evidence: USER is the default role. A USER records a clinic and requests verification; STAFF/ADMIN approve (role becomes CLIENT) or reject. Only ADMIN changes roles; ADMIN cannot be granted through the API; nobody can change their own role. Verification decisions and role changes are written to AuditEvent in the same transaction. Covered by test/auth.test.mjs and Playwright at 375/768/1440.
 
 ### SD-017 — Guards and interceptors
 
-Sprint 3 | P0 | Auth | Backlog | 3 points
+Sprint 3 | P0 | Auth | En revue | 3 points
 
 As a user I want protected routes.
 
@@ -206,10 +208,11 @@ Enforce route access and centralize session and API errors.
 
 Acceptance: Guard redirects; auth/error interceptor; API enforcement.
 Dependencies: SD-015, SD-016.
+Evidence: Angular roleGuard/authGuard/staffGuard redirect with a returnUrl that is checked to stay on this site; authInterceptor adds the bearer token only to /api/v1 calls; sessionErrorInterceptor clears the session on 401 and opens /connexion. The API enforces the same rules with SessionGuard + @Authorize (401/403, documented in Swagger). Unit and e2e tests passed.
 
 ### SD-018 — Clinic and profile management
 
-Sprint 3 | P0 | Auth | Backlog | 3 points
+Sprint 3 | P0 | Auth | En revue | 3 points
 
 As a client I want correct clinic information.
 
@@ -217,6 +220,7 @@ Let dentists maintain authorized clinic and address details.
 
 Acceptance: Authorized update, ownership checked; bilingual form.
 Dependencies: SD-016.
+Evidence: GET/PUT /me/clinic lets USER/CLIENT keep their own clinic; GET /clinics/:id allows staff or members only (cross-dentist access returns 403 in tests). Bilingual account page with a reactive form and custom validators for Tunisian postal codes and phone numbers; the server validates the same rules and stores phones as +216 XX XXX XXX.
 
 ### SD-019 — Portfolio CRUD and publish controls
 

@@ -8,6 +8,8 @@
     "start": "node --env-file-if-exists=.env.local dist/main.js",
     "test": "npm run build && node --test test/health.test.mjs",
     "test:catalog": "node --env-file=.env.local --test test/catalog.test.mjs",
+    "test:auth": "node --env-file=.env.local --test test/auth.test.mjs",
+    "test:db": "node --env-file=.env.local --test --test-concurrency=1 test/catalog.test.mjs test/auth.test.mjs",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "node --env-file-if-exists=.env.local prisma/seed.mjs"
   },
