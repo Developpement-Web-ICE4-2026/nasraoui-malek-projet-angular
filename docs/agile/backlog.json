@@ -7,10 +7,14 @@
     "title": "Confirm lab requirements and release boundaries",
     "user_story": "As a lab owner I want approved scope",
     "acceptance_criteria": "Validate workflow, privacy gates, exact equipment TBD",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-001"
+    "branch": "feature/sd-001",
+    "description": "Record the physical and digital workflows and decisions that require the laboratory owner.",
+    "estimate_points": 3,
+    "dependencies": [],
+    "evidence": "PRODUCT.md and SECURITY.md reviewed; lab confirmation pending."
   },
   {
     "id": "SD-002",
@@ -20,10 +24,14 @@
     "title": "Prepare brand assets and design system",
     "user_story": "As a visitor I want consistent branding",
     "acceptance_criteria": "Approve palette, logo, FR/EN and asset rights",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-002"
+    "branch": "feature/sd-002",
+    "description": "Inventory publishable graphics and distinguish reference-only equipment imagery.",
+    "estimate_points": 3,
+    "dependencies": [],
+    "evidence": "28 raster files decoded and six SVGs parsed; four catalog photos await rights confirmation."
   },
   {
     "id": "SD-003",
@@ -33,10 +41,14 @@
     "title": "Initialize repository and Kanban",
     "user_story": "As a student I want traceable work",
     "acceptance_criteria": "Org invitation verified; five columns; issue template; actual branches and PRs",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-003"
+    "branch": "feature/sd-003",
+    "description": "Prepare the local history and the five-state board for later course-org synchronization.",
+    "estimate_points": 2,
+    "dependencies": [],
+    "evidence": "Local starter commit 1ec3600; remote organization access pending."
   },
   {
     "id": "SD-004",
@@ -46,10 +58,14 @@
     "title": "Install and verify skills and MCPs",
     "user_story": "As a developer I want reviewed tooling",
     "acceptance_criteria": "Review sources and hooks; verify skills and MCP list; no production access",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-004"
+    "branch": "feature/sd-004",
+    "description": "Review and install the selected design and framework skills and configure the five MCPs.",
+    "estimate_points": 3,
+    "dependencies": [],
+    "evidence": "See docs/setup/ENVIRONMENT-STATUS.md."
   },
   {
     "id": "SD-005",
@@ -59,10 +75,16 @@
     "title": "Validate UML and data model",
     "user_story": "As a developer I want a clear architecture",
     "acceptance_criteria": "Use case, sequence, state, class and deployment diagrams reviewed",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-005"
+    "branch": "feature/sd-005",
+    "description": "Model role boundaries, case transitions, booking contention and the local deployment.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-001"
+    ],
+    "evidence": "See docs/architecture/diagrams.md; lab review pending."
   },
   {
     "id": "SD-006",
@@ -72,10 +94,14 @@
     "title": "Scaffold Angular and NestJS",
     "user_story": "As a developer I want a running stack",
     "acceptance_criteria": "Pinned dependencies; health endpoint; strict TypeScript; routing",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-006"
+    "branch": "feature/sd-006",
+    "description": "Boot a routed Angular shell and exercise the Nest health route over HTTP.",
+    "estimate_points": 3,
+    "dependencies": [],
+    "evidence": "Exact package versions selected; see DEVELOPMENT-STATUS.md for build evidence."
   },
   {
     "id": "SD-007",
@@ -88,7 +114,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-007"
+    "branch": "feature/sd-007",
+    "description": "Introduce persistent tables, migrations and repeatable demo fixtures.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-006"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-008",
@@ -101,7 +133,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-008"
+    "branch": "feature/sd-008",
+    "description": "Compose the local database, storage, mail catcher, API and web server.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-006",
+      "SD-007"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-009",
@@ -114,7 +153,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-009"
+    "branch": "feature/sd-009",
+    "description": "Expose the versioned API through a documented OpenAPI contract.",
+    "estimate_points": 2,
+    "dependencies": [
+      "SD-006"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-010",
@@ -127,7 +172,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-010"
+    "branch": "feature/sd-010",
+    "description": "Expose persistent French and English navigation using shared brand tokens.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-006",
+      "SD-002"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-011",
@@ -140,7 +192,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-011"
+    "branch": "feature/sd-011",
+    "description": "Present the laboratory, workflow and approved photography in both languages.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-010"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-012",
@@ -153,7 +211,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-012"
+    "branch": "feature/sd-012",
+    "description": "Connect staff service editing to the public catalog.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-007",
+      "SD-009"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-013",
@@ -166,7 +231,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-013"
+    "branch": "feature/sd-013",
+    "description": "Manage equipment entries with editable translations and model confirmation.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-012"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-014",
@@ -179,7 +250,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-014"
+    "branch": "feature/sd-014",
+    "description": "Submit a validated inquiry and inspect the local acknowledgment.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-009",
+      "SD-010"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-015",
@@ -192,7 +270,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-015"
+    "branch": "feature/sd-015",
+    "description": "Identify returning users and isolate demo access by environment.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-006",
+      "SD-007"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-016",
@@ -205,7 +290,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-016"
+    "branch": "feature/sd-016",
+    "description": "Grant verified-client membership through a staff decision and audit privileged changes.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-015"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-017",
@@ -218,7 +309,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-017"
+    "branch": "feature/sd-017",
+    "description": "Enforce route access and centralize session and API errors.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-015",
+      "SD-016"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-018",
@@ -231,7 +329,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-018"
+    "branch": "feature/sd-018",
+    "description": "Let dentists maintain authorized clinic and address details.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-016"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-019",
@@ -244,7 +348,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-019"
+    "branch": "feature/sd-019",
+    "description": "Manage media-rich portfolio records with explicit publication approval.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-012",
+      "SD-016"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-020",
@@ -257,7 +368,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-020"
+    "branch": "feature/sd-020",
+    "description": "Render a synthetic STL with responsive controls and clean up GPU resources.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-019"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-021",
@@ -270,7 +387,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-021"
+    "branch": "feature/sd-021",
+    "description": "Authorize private object transfers and validate finalized uploads.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-007",
+      "SD-016"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-022",
@@ -283,7 +407,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-022"
+    "branch": "feature/sd-022",
+    "description": "Maintain non-overlapping availability windows in the laboratory timezone.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-007",
+      "SD-016"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-023",
@@ -296,7 +427,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-023"
+    "branch": "feature/sd-023",
+    "description": "Reserve a slot atomically and release stale pending reservations.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-022"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-024",
@@ -309,7 +446,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-024"
+    "branch": "feature/sd-024",
+    "description": "Record decisions and counterproposals and queue the corresponding notifications.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-023"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-025",
@@ -322,7 +465,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-025"
+    "branch": "feature/sd-025",
+    "description": "Deliver localized messages with retryable, uniquely keyed outbox events.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-007"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-026",
@@ -335,7 +484,15 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-026"
+    "branch": "feature/sd-026",
+    "description": "Capture case material, authorized clinic, impression type and due dates.",
+    "estimate_points": 8,
+    "dependencies": [
+      "SD-012",
+      "SD-018",
+      "SD-021"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-027",
@@ -348,7 +505,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-027"
+    "branch": "feature/sd-027",
+    "description": "Record allowed production and rework steps and an attributable history.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-026"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-028",
@@ -361,7 +524,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-028"
+    "branch": "feature/sd-028",
+    "description": "Present an authorized case list and a routable timeline.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-026",
+      "SD-027"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-029",
@@ -374,7 +544,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-029"
+    "branch": "feature/sd-029",
+    "description": "Compute staff workload and deadline indicators from current records.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-027"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-030",
@@ -387,7 +563,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-030"
+    "branch": "feature/sd-030",
+    "description": "Schedule incoming impressions and outgoing finished work at clinic addresses.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-026",
+      "SD-027"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-031",
@@ -400,7 +583,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-031"
+    "branch": "feature/sd-031",
+    "description": "Confirm individual transport events and retain history on rescheduling.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-030"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-032",
@@ -413,7 +602,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-032"
+    "branch": "feature/sd-032",
+    "description": "Record affirmative consent and allow recipients to withdraw it.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-007",
+      "SD-025"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-033",
@@ -426,7 +622,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-033"
+    "branch": "feature/sd-033",
+    "description": "Preview and deliver demo newsletters to eligible consented recipients.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-016",
+      "SD-032"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-034",
@@ -439,7 +642,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-034"
+    "branch": "feature/sd-034",
+    "description": "Aggregate production counts using selected date ranges.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-027",
+      "SD-030"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-035",
@@ -452,7 +662,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-035"
+    "branch": "feature/sd-035",
+    "description": "Exercise component behavior and injected services in isolation.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-006"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-036",
@@ -465,7 +681,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-036"
+    "branch": "feature/sd-036",
+    "description": "Verify permission boundaries and simultaneous reservations against the API and database.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-016",
+      "SD-023"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-037",
@@ -478,7 +701,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-037"
+    "branch": "feature/sd-037",
+    "description": "Exercise both locales at all three target viewport widths.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-010"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-038",
@@ -491,7 +720,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-038"
+    "branch": "feature/sd-038",
+    "description": "Start the stack with fresh isolated volumes and validate its advertised entry points.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-008",
+      "SD-009"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-039",
@@ -504,7 +740,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-039"
+    "branch": "feature/sd-039",
+    "description": "Inspect approved development infrastructure and verify compatibility before preview.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-008"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-040",
@@ -517,7 +759,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-040"
+    "branch": "feature/sd-040",
+    "description": "Cross-reference coursework with reproducible commands, screenshots and committed source.",
+    "estimate_points": 3,
+    "dependencies": [
+      "SD-006",
+      "SD-009"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-041",
@@ -530,7 +779,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-041"
+    "branch": "feature/sd-041",
+    "description": "Explain business workflows, architecture and verified results in French.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-040"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-042",
@@ -543,7 +798,13 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-042"
+    "branch": "feature/sd-042",
+    "description": "Rehearse the demo and explanations using the local stack.",
+    "estimate_points": 2,
+    "dependencies": [
+      "SD-041"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-043",
@@ -556,7 +817,14 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-043"
+    "branch": "feature/sd-043",
+    "description": "Obtain operational, privacy and publication approvals for professional use.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-036",
+      "SD-038"
+    ],
+    "evidence": ""
   },
   {
     "id": "SD-044",
@@ -569,6 +837,12 @@
     "status": "Backlog",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-044"
+    "branch": "feature/sd-044",
+    "description": "Evaluate printable tracking aids after required workflows are delivered.",
+    "estimate_points": 5,
+    "dependencies": [
+      "SD-031"
+    ],
+    "evidence": ""
   }
 ]

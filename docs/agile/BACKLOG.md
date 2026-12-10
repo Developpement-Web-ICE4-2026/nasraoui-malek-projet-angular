@@ -1,310 +1,499 @@
 # Product backlog
-All items are proposed, not completed. P0 required, P1 professional enhancements, P2 optional. Deadlines TBD until actual submission date is known. Owner: Malek Nasraoui.
+
+Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
+
+- **Backlog** · SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-035, SD-036, SD-037, SD-038, SD-039, SD-040, SD-041, SD-042, SD-043, SD-044
+- **À faire** · —
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-006
+- **En revue** · —
+- **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
-Sprint 0 | P0 | Setup
+
+Sprint 0 | P0 | Setup | En cours | 3 points
 
 As a lab owner I want approved scope.
 
+Record the physical and digital workflows and decisions that require the laboratory owner.
+
 Acceptance: Validate workflow, privacy gates, exact equipment TBD.
+Dependencies: None.
+Evidence: PRODUCT.md and SECURITY.md reviewed; lab confirmation pending.
 
 ### SD-002 — Prepare brand assets and design system
-Sprint 0 | P0 | Setup
+
+Sprint 0 | P0 | Setup | En cours | 3 points
 
 As a visitor I want consistent branding.
 
+Inventory publishable graphics and distinguish reference-only equipment imagery.
+
 Acceptance: Approve palette, logo, FR/EN and asset rights.
+Dependencies: None.
+Evidence: 28 raster files decoded and six SVGs parsed; four catalog photos await rights confirmation.
 
 ### SD-003 — Initialize repository and Kanban
-Sprint 0 | P0 | Setup
+
+Sprint 0 | P0 | Setup | En cours | 2 points
 
 As a student I want traceable work.
 
+Prepare the local history and the five-state board for later course-org synchronization.
+
 Acceptance: Org invitation verified; five columns; issue template; actual branches and PRs.
+Dependencies: None.
+Evidence: Local starter commit 1ec3600; remote organization access pending.
 
 ### SD-004 — Install and verify skills and MCPs
-Sprint 0 | P0 | Setup
+
+Sprint 0 | P0 | Setup | En cours | 3 points
 
 As a developer I want reviewed tooling.
 
+Review and install the selected design and framework skills and configure the five MCPs.
+
 Acceptance: Review sources and hooks; verify skills and MCP list; no production access.
+Dependencies: None.
+Evidence: See docs/setup/ENVIRONMENT-STATUS.md.
 
 ### SD-005 — Validate UML and data model
-Sprint 0 | P0 | Design
+
+Sprint 0 | P0 | Design | En cours | 3 points
 
 As a developer I want a clear architecture.
 
+Model role boundaries, case transitions, booking contention and the local deployment.
+
 Acceptance: Use case, sequence, state, class and deployment diagrams reviewed.
+Dependencies: SD-001.
+Evidence: See docs/architecture/diagrams.md; lab review pending.
 
 ### SD-006 — Scaffold Angular and NestJS
-Sprint 1 | P0 | Foundation
+
+Sprint 1 | P0 | Foundation | En cours | 3 points
 
 As a developer I want a running stack.
 
+Boot a routed Angular shell and exercise the Nest health route over HTTP.
+
 Acceptance: Pinned dependencies; health endpoint; strict TypeScript; routing.
+Dependencies: None.
+Evidence: Exact package versions selected; see DEVELOPMENT-STATUS.md for build evidence.
 
 ### SD-007 — Add PostgreSQL Prisma migrations and seed
-Sprint 1 | P0 | Foundation
+
+Sprint 1 | P0 | Foundation | Backlog | 3 points
 
 As a professor I want reproducible demo data.
 
+Introduce persistent tables, migrations and repeatable demo fixtures.
+
 Acceptance: Migrations and fictional data; no credentials required.
+Dependencies: SD-006.
 
 ### SD-008 — Docker Compose local environment
-Sprint 1 | P0 | Foundation
+
+Sprint 1 | P0 | Foundation | Backlog | 5 points
 
 As a professor I want one command.
 
+Compose the local database, storage, mail catcher, API and web server.
+
 Acceptance: docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit.
+Dependencies: SD-006, SD-007.
 
 ### SD-009 — Set up Swagger and API conventions
-Sprint 1 | P0 | Foundation
+
+Sprint 1 | P0 | Foundation | Backlog | 2 points
 
 As an API consumer I want documentation.
 
+Expose the versioned API through a documented OpenAPI contract.
+
 Acceptance: All initial endpoints have DTOs, params, codes; /swagger works.
+Dependencies: SD-006.
 
 ### SD-010 — Create FR/EN shell and design tokens
-Sprint 1 | P0 | Foundation
+
+Sprint 1 | P0 | Foundation | Backlog | 3 points
 
 As a visitor I want language choice.
 
+Expose persistent French and English navigation using shared brand tokens.
+
 Acceptance: Language persists; responsive shell; keyboard accessible.
+Dependencies: SD-006, SD-002.
 
 ### SD-011 — Build landing and about pages
-Sprint 2 | P0 | Marketing
+
+Sprint 2 | P0 | Marketing | Backlog | 5 points
 
 As a visitor I want to understand lab expertise.
 
+Present the laboratory, workflow and approved photography in both languages.
+
 Acceptance: Approved logo, emerald hero, factual bilingual copy, mobile and desktop.
+Dependencies: SD-010.
 
 ### SD-012 — Implement services CRUD
-Sprint 2 | P0 | Marketing
+
+Sprint 2 | P0 | Marketing | Backlog | 5 points
 
 As staff I want to maintain service catalog.
 
+Connect staff service editing to the public catalog.
+
 Acceptance: Full API CRUD, validation, forms, reusable service card, @Input/@Output.
+Dependencies: SD-007, SD-009.
 
 ### SD-013 — Technology showcase and CRUD
-Sprint 2 | P0 | Marketing
+
+Sprint 2 | P0 | Marketing | Backlog | 3 points
 
 As staff I want equipment content.
 
+Manage equipment entries with editable translations and model confirmation.
+
 Acceptance: White-stage assets, unknown models labeled, editable content.
+Dependencies: SD-012.
 
 ### SD-014 — Contact form and acknowledgment
-Sprint 2 | P0 | Marketing
+
+Sprint 2 | P0 | Marketing | Backlog | 3 points
 
 As a dentist I want to contact lab.
 
+Submit a validated inquiry and inspect the local acknowledgment.
+
 Acceptance: Reactive form, server validation, rate limit, Mailpit confirmation.
+Dependencies: SD-009, SD-010.
 
 ### SD-015 — Google identity and local demo login
-Sprint 3 | P0 | Auth
+
+Sprint 3 | P0 | Auth | Backlog | 5 points
 
 As a user I want secure login.
 
+Identify returning users and isolate demo access by environment.
+
 Acceptance: Server verifies token; demo only local; auth tests.
+Dependencies: SD-006, SD-007.
 
 ### SD-016 — Roles and client verification
-Sprint 3 | P0 | Auth
+
+Sprint 3 | P0 | Auth | Backlog | 5 points
 
 As staff I want to approve dentists.
 
+Grant verified-client membership through a staff decision and audit privileged changes.
+
 Acceptance: USER default, CLIENT approval, ADMIN-only staff grant; API denies escalation.
+Dependencies: SD-015.
 
 ### SD-017 — Guards and interceptors
-Sprint 3 | P0 | Auth
+
+Sprint 3 | P0 | Auth | Backlog | 3 points
 
 As a user I want protected routes.
 
+Enforce route access and centralize session and API errors.
+
 Acceptance: Guard redirects; auth/error interceptor; API enforcement.
+Dependencies: SD-015, SD-016.
 
 ### SD-018 — Clinic and profile management
-Sprint 3 | P0 | Auth
+
+Sprint 3 | P0 | Auth | Backlog | 3 points
 
 As a client I want correct clinic information.
 
+Let dentists maintain authorized clinic and address details.
+
 Acceptance: Authorized update, ownership checked; bilingual form.
+Dependencies: SD-016.
 
 ### SD-019 — Portfolio CRUD and publish controls
-Sprint 4 | P0 | Portfolio
+
+Sprint 4 | P0 | Portfolio | Backlog | 5 points
 
 As staff I want to publish approved work.
 
+Manage media-rich portfolio records with explicit publication approval.
+
 Acceptance: Full CRUD second entity; only published items public; media metadata.
+Dependencies: SD-012, SD-016.
 
 ### SD-020 — Implement reusable STL viewer
-Sprint 4 | P0 | Portfolio
+
+Sprint 4 | P0 | Portfolio | Backlog | 5 points
 
 As a dentist I want to inspect work.
 
+Render a synthetic STL with responsive controls and clean up GPU resources.
+
 Acceptance: Rotate, zoom, reset, lazy load, error fallback; synthetic sample only.
+Dependencies: SD-019.
 
 ### SD-021 — Implement object storage adapters
-Sprint 4 | P0 | Portfolio
+
+Sprint 4 | P0 | Portfolio | Backlog | 5 points
 
 As staff I want safe files.
 
+Authorize private object transfers and validate finalized uploads.
+
 Acceptance: MinIO local; signed upload/download; size and type checks; private/public separation.
+Dependencies: SD-007, SD-016.
 
 ### SD-022 — Manage available appointment slots
-Sprint 5 | P0 | Booking
+
+Sprint 5 | P0 | Booking | Backlog | 5 points
 
 As staff I want to configure calendar.
 
+Maintain non-overlapping availability windows in the laboratory timezone.
+
 Acceptance: Create/edit/remove unoccupied slots; no overlap; timezone display.
+Dependencies: SD-007, SD-016.
 
 ### SD-023 — Request appointment and reserve slot
-Sprint 5 | P0 | Booking
+
+Sprint 5 | P0 | Booking | Backlog | 5 points
 
 As a user I want to book a meeting.
 
+Reserve a slot atomically and release stale pending reservations.
+
 Acceptance: Reactive form/custom validator; concurrent requests cannot double book.
+Dependencies: SD-022.
 
 ### SD-024 — Approve reject cancel or reschedule
-Sprint 5 | P0 | Booking
+
+Sprint 5 | P0 | Booking | Backlog | 5 points
 
 As staff I want to manage requests.
 
+Record decisions and counterproposals and queue the corresponding notifications.
+
 Acceptance: Atomic slot release/confirm; history; notifications with date/time.
+Dependencies: SD-023.
 
 ### SD-025 — Transactional email adapter
-Sprint 5 | P0 | Booking
+
+Sprint 5 | P0 | Booking | Backlog | 3 points
 
 As a dentist I want confirmation.
 
+Deliver localized messages with retryable, uniquely keyed outbox events.
+
 Acceptance: Mailpit demo; FR/EN; idempotency; failure logged; no sensitive data.
+Dependencies: SD-007.
 
 ### SD-026 — Create dental case from physical or digital inputs
-Sprint 6 | P0 | Production
+
+Sprint 6 | P0 | Production | Backlog | 8 points
 
 As a client I want to submit work.
 
+Capture case material, authorized clinic, impression type and due dates.
+
 Acceptance: Unique code, deadline, required fields, own clinic only, attachments private.
+Dependencies: SD-012, SD-018, SD-021.
 
 ### SD-027 — Case status transitions and history
-Sprint 6 | P0 | Production
+
+Sprint 6 | P0 | Production | Backlog | 5 points
 
 As staff I want to track production.
 
+Record allowed production and rework steps and an attributable history.
+
 Acceptance: Server validates transitions; rework; history actor/time; no unauthorized changes.
+Dependencies: SD-026.
 
 ### SD-028 — Dentist portal with case list and detail
-Sprint 6 | P0 | Production
+
+Sprint 6 | P0 | Production | Backlog | 5 points
 
 As a client I want to track orders.
 
+Present an authorized case list and a routable timeline.
+
 Acceptance: Route :id, filters with Signals, no cross-client access.
+Dependencies: SD-026, SD-027.
 
 ### SD-029 — Staff dashboard and deadline pipe
-Sprint 6 | P0 | Production
+
+Sprint 6 | P0 | Production | Backlog | 3 points
 
 As staff I want to identify late work.
 
+Compute staff workload and deadline indicators from current records.
+
 Acceptance: Actual counts, custom remaining-time pipe, status filters, loading/error states.
+Dependencies: SD-027.
 
 ### SD-030 — Schedule collection and delivery
-Sprint 7 | P0 | Logistics
+
+Sprint 7 | P0 | Logistics | Backlog | 5 points
 
 As staff I want organized transport.
 
+Schedule incoming impressions and outgoing finished work at clinic addresses.
+
 Acceptance: Physical vs digital handling; clinic address; scheduled times; statuses.
+Dependencies: SD-026, SD-027.
 
 ### SD-031 — Confirm pickup and delivery
-Sprint 7 | P0 | Logistics
+
+Sprint 7 | P0 | Logistics | Backlog | 3 points
 
 As staff I want traceable handover.
 
+Confirm individual transport events and retain history on rescheduling.
+
 Acceptance: Timestamps, history, reschedule, no false delivery.
+Dependencies: SD-030.
 
 ### SD-032 — Newsletter opt-in and unsubscribe
-Sprint 7 | P1 | Communication
+
+Sprint 7 | P1 | Communication | Backlog | 3 points
 
 As a user I want control of marketing.
 
+Record affirmative consent and allow recipients to withdraw it.
+
 Acceptance: Consent timestamps; unsubscribe; transactional separate.
+Dependencies: SD-007, SD-025.
 
 ### SD-033 — Newsletter draft preview and send
-Sprint 7 | P1 | Communication
+
+Sprint 7 | P1 | Communication | Backlog | 5 points
 
 As staff I want announcements.
 
+Preview and deliver demo newsletters to eligible consented recipients.
+
 Acceptance: Demo sends only; authorized recipients; duplicate prevention; approval before real send.
+Dependencies: SD-016, SD-032.
 
 ### SD-034 — Production summary
-Sprint 7 | P1 | Analytics
+
+Sprint 7 | P1 | Analytics | Backlog | 3 points
 
 As staff I want workload visibility.
 
+Aggregate production counts using selected date ranges.
+
 Acceptance: Real aggregate counts, period filters, no fabricated metrics.
+Dependencies: SD-027, SD-030.
 
 ### SD-035 — Unit tests for component and service
-Sprint 8 | P0 | Quality
+
+Sprint 8 | P0 | Quality | Backlog | 3 points
 
 As a professor I want Angular tests.
 
+Exercise component behavior and injected services in isolation.
+
 Acceptance: Actual executed test output; meaningful cases.
+Dependencies: SD-006.
 
 ### SD-036 — API authorization and booking concurrency tests
-Sprint 8 | P0 | Quality
+
+Sprint 8 | P0 | Quality | Backlog | 5 points
 
 As a client I want privacy.
 
+Verify permission boundaries and simultaneous reservations against the API and database.
+
 Acceptance: IDOR denial, invalid transition, duplicate slot, error codes.
+Dependencies: SD-016, SD-023.
 
 ### SD-037 — Playwright visual and functional audit
-Sprint 8 | P0 | Quality
+
+Sprint 8 | P0 | Quality | Backlog | 5 points
 
 As a user I want accessible UX.
 
+Exercise both locales at all three target viewport widths.
+
 Acceptance: 375/768/1440 screenshots, keyboard, FR/EN, loading/errors, anti-slop.
+Dependencies: SD-010.
 
 ### SD-038 — Fresh Docker acceptance test
-Sprint 8 | P0 | Quality
+
+Sprint 8 | P0 | Quality | Backlog | 3 points
 
 As a professor I want a clean launch.
 
+Start the stack with fresh isolated volumes and validate its advertised entry points.
+
 Acceptance: Clean compose build, demo flows, no external account, Swagger screenshot.
+Dependencies: SD-008, SD-009.
 
 ### SD-039 — Configure development Neon and Vercel preview
-Sprint 8 | P1 | Deploy
+
+Sprint 8 | P1 | Deploy | Backlog | 3 points
 
 As a developer I want a preview.
 
+Inspect approved development infrastructure and verify compatibility before preview.
+
 Acceptance: Approved cloud resources only; synthetic data; storage and email adapters.
+Dependencies: SD-008.
 
 ### SD-040 — Complete README and requirement traceability
-Sprint 9 | P0 | Docs
+
+Sprint 9 | P0 | Docs | Backlog | 3 points
 
 As a professor I want reproducibility.
 
+Cross-reference coursework with reproducible commands, screenshots and committed source.
+
 Acceptance: Commands, URLs, source attribution, Swagger screenshot, actual evidence.
+Dependencies: SD-006, SD-009.
 
 ### SD-041 — Write French report and presentation
-Sprint 9 | P0 | Docs
+
+Sprint 9 | P0 | Docs | Backlog | 5 points
 
 As a student I want clear defense materials.
 
+Explain business workflows, architecture and verified results in French.
+
 Acceptance: Explain architecture, diagrams, tradeoffs, tests, results and limitations.
+Dependencies: SD-040.
 
 ### SD-042 — Practice individual defense
-Sprint 9 | P0 | Docs
+
+Sprint 9 | P0 | Docs | Backlog | 2 points
 
 As a student I want to explain my code.
 
+Rehearse the demo and explanations using the local stack.
+
 Acceptance: Demo script, Q&A, identify actual file paths, backup demo.
+Dependencies: SD-041.
 
 ### SD-043 — Professional launch readiness
-Sprint 9 | P1 | Launch
+
+Sprint 9 | P1 | Launch | Backlog | 5 points
 
 As lab owner I want controlled rollout.
 
+Obtain operational, privacy and publication approvals for professional use.
+
 Acceptance: Privacy/legal approval, authorized images, commercial plan, backups, training, explicit go-live approval.
+Dependencies: SD-036, SD-038.
 
 ### SD-044 — QR tracking and printable case sheet
-Sprint 10 | P2 | Future
+
+Sprint 10 | P2 | Future | Backlog | 5 points
 
 As staff I want easier tracking.
 
+Evaluate printable tracking aids after required workflows are delivered.
+
 Acceptance: Optional after MVP; no personal data in QR.
+Dependencies: SD-031.
