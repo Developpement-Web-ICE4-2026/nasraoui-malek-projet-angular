@@ -5,6 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable, finalize } from 'rxjs';
 import { Auth, UserProfile, homeFor } from '../auth';
+import { GoogleSignInButton } from '../google-sign-in';
 import { LanguageService } from '../locale';
 
 /** Accepts only same-site relative return URLs, so a crafted link cannot redirect off-site. */
@@ -16,7 +17,7 @@ export function safeReturnUrl(value: string | null): string | null {
 @Component({
   selector: 'sd-sign-in',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, GoogleSignInButton],
   template: `
     <section class="staff-page wrap" aria-labelledby="sign-in-heading">
       <a routerLink="/" class="staff-back">{{ locale.copy().backServices }}</a>
@@ -44,6 +45,15 @@ export function safeReturnUrl(value: string | null): string | null {
         }
 
         @if (loginError()) { <p class="form-error" role="alert">{{ loginError() }}</p> }
+
+        @if (googleClientId(); as clientId) {
+          <div class="google-sign-in">
+            <sd-google-sign-in [clientId]="clientId" [language]="locale.language()"
+                               (credential)="signInWithGoogle($event)" (unavailable)="loginError.set(locale.copy().googleUnavailable)" />
+            @if (googleLoading()) { <p role="status">{{ locale.copy().staffSigningIn }}</p> }
+          </div>
+          <p class="sign-in-divider"><span>{{ locale.copy().orEmail }}</span></p>
+        }
 
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           @if (registering()) {
@@ -92,7 +102,7 @@ export function safeReturnUrl(value: string | null): string | null {
             </button>
           </div>
         </form>
-        <p class="staff-note">{{ locale.copy().staffLocalNote }} {{ locale.copy().googleNote }}</p>
+        <p class="staff-note">{{ locale.copy().staffLocalNote }} @if (configLoaded() && !googleClientId()) { {{ locale.copy().googleNote }} }</p>
       </div>
     </section>
   `,
@@ -109,6 +119,9 @@ export class SignIn {
   readonly registering = signal(false);
   readonly loginError = signal('');
   readonly notice = signal('');
+  readonly googleClientId = signal<string | null>(null);
+  readonly configLoaded = signal(false);
+  readonly googleLoading = signal(false);
   readonly form = inject(FormBuilder).nonNullable.group({
     displayName: [{ value: '', disabled: true }, [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
@@ -119,6 +132,23 @@ export class SignIn {
     const notice = this.route.snapshot.queryParamMap.get('notice');
     if (notice === 'logout-error') this.loginError.set(this.locale.copy().staffLogoutError);
     if (notice === 'expired') this.notice.set(this.locale.copy().sessionExpiredNotice);
+    this.auth.config().pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.configLoaded.set(true))).subscribe({
+      next: config => this.googleClientId.set(config.googleClientId),
+      error: () => this.googleClientId.set(null),
+    });
+  }
+
+  signInWithGoogle(credential: string): void {
+    this.loginError.set('');
+    this.googleLoading.set(true);
+    this.auth.loginWithGoogle(credential).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.googleLoading.set(false)),
+    ).subscribe({
+      next: user => this.goHome(user),
+      error: (error: unknown) => this.loginError.set(error instanceof HttpErrorResponse && error.status === 503
+        ? this.locale.copy().googleUnavailable : this.locale.copy().googleError),
+    });
   }
 
   toggleMode(): void {
@@ -147,12 +177,14 @@ export class SignIn {
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.loading.set(false)),
     ).subscribe({
-      next: user => {
-        const destination = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl')) ?? homeFor(user.role);
-        void this.router.navigateByUrl(destination);
-      },
+      next: user => this.goHome(user),
       error: error => this.loginError.set(this.describe(error)),
     });
+  }
+
+  private goHome(user: UserProfile): void {
+    const destination = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl')) ?? homeFor(user.role);
+    void this.router.navigateByUrl(destination);
   }
 
   private describe(error: unknown): string {

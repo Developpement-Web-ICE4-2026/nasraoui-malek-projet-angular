@@ -199,3 +199,6 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .outbox-when { color: #3f5149; font-size: .9rem; font-variant-numeric: tabular-nums; }
 .outbox-error { flex-basis: 100%; }
 .booking-link { margin-top: 1rem; }
+.google-sign-in { display: grid; gap: .75rem; min-height: 44px; margin-top: 2rem; }
+.sign-in-divider { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; color: #3f5149; font-size: .95rem; }
+.sign-in-divider::before, .sign-in-divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }

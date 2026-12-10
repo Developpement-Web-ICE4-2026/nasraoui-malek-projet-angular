@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
-import { ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiServiceUnavailableResponse, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiPropertyOptional, ApiServiceUnavailableResponse, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { AuthenticatedRequest, Authorize } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { DemoLoginDto, DemoLoginPipe, DemoRegisterDto, DemoRegisterPipe, GoogleLoginDto, GoogleLoginPipe } from './demo-auth.dto.js';
@@ -18,6 +18,12 @@ export class UserProfile implements SessionUser {
   @ApiProperty({ enum: ['local', 'google'], example: 'local' }) provider!: string;
 }
 
+class AuthConfig {
+  @ApiPropertyOptional({ nullable: true, description: 'Public OAuth client ID for Google Identity Services; null when not configured.' })
+  googleClientId!: string | null;
+  @ApiProperty({ description: 'Local email/password sign-in is available (APP_MODE=local).' }) localSignIn!: boolean;
+}
+
 class SessionResponse implements IssuedSession {
   @ApiProperty({ example: 'opaque-short-lived-session-token' }) token!: string;
   @ApiProperty({ format: 'date-time' }) expiresAt!: string;
@@ -33,6 +39,13 @@ interface ClientRequest {
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService, private readonly sessions: SessionService) {}
+
+  @Get('config')
+  @ApiOperation({ summary: 'Which sign-in methods are available (public, no secrets)' })
+  @ApiOkResponse({ type: AuthConfig })
+  config(): AuthConfig {
+    return { googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || null, localSignIn: process.env.APP_MODE === 'local' };
+  }
 
   @Post('demo/login')
   @HttpCode(HttpStatus.OK)

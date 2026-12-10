@@ -53,7 +53,7 @@ Current milestone: **Sprint 5 — Booking**, started 2026-12-10 at the owner's r
 | SD-012 | Services CRUD | En revue — published public catalog and protected local staff create/update/archive, bilingual forms; database-backed tests. Verify/document delete semantics for academic CRUD. Last reported commit `c2e1e95`, branch `feature/sd-012-public-catalog`. |
 | SD-013 | Technology showcase and CRUD | Backlog — deferred when Sprint 3 started; still open. |
 | SD-014 | Contact form and acknowledgment | Backlog — deferred when Sprint 3 started; still open. |
-| SD-015 | Google identity and local demo login | En cours — DB-backed local login/registration, scrypt, 429 throttling, local-only; server Google ID-token verifier tested with local keys. Blocked: `GOOGLE_CLIENT_ID`, real Google test, UI button. |
+| SD-015 | Google identity and local demo login | En cours — DB-backed local login/registration, scrypt, 429 throttling, local-only; server Google ID-token verifier tested with local keys. Google button on `/connexion` added 10 Dec (shown when `GET /auth/config` returns a client ID); `GOOGLE_ADMIN_EMAIL` optionally makes the owner's Google account ADMIN. Blocked: owner must create the OAuth client ID; real round-trip untested. |
 | SD-016 | Roles and client verification | En revue — USER default, verification request, staff approve/reject → CLIENT, ADMIN-only role changes (no ADMIN grant, no self-change), audit events. |
 | SD-017 | Guards and interceptors | En revue — Angular `roleGuard`, token + 401 session interceptors; API `SessionGuard`/`@Authorize` with 401/403. |
 | SD-018 | Clinic and profile management | En revue — `/compte` page, own-clinic API, membership check on `/clinics/:id` (IDOR test), Tunisian postal/phone validators. |
@@ -186,6 +186,7 @@ Use the current README for startup commands. Servers must be running; these URLs
 | 2026-12-10 | DB sessions forced to `TimeZone=UTC`; booking tables use `timestamptz`; raw SQL returns no timestamps. | Prisma 7.10 pg adapter drops offsets: values were shifted 1 h on this server (zone Africa/Lagos). | `database.service.ts`, `booking.service.ts` |
 | 2026-12-10 | Booking integrity enforced in the DB (exclusion constraint, partial unique index) plus row locks; lazy hold expiry, no timers. | Concurrency-safe and serverless-compatible (ARCHITECTURE.md). | SD-022–024, migration `0003_booking_outbox` |
 | 2026-12-10 | Email via outbox + own minimal SMTP client (no new dependency), local mode only. | Idempotency/failure visibility; no real sends without approval (D11). | SD-025, `mail.service.ts` |
+| 2026-12-10 | Google sign-in button + `GOOGLE_ADMIN_EMAIL` owner bootstrap (env-only, verified Google email). Supersedes "ADMIN only via local env accounts" for the owner's Google account. | Owner asked to sign in with Gmail; local demo logins kept failing because port 4200 was an old static server (Codex `python -m http.server`) and 5000 an outdated API. | SD-015, `auth.service.ts`, `google-sign-in.ts` |
 | 2026-12-10 | Playwright ports configurable (`E2E_WEB_PORT`, `E2E_API_PORT`); proxy is now `proxy.e2e.conf.mjs`. | Earlier dev servers were blocking the default ports. | `frontend/playwright.config.ts` |
 
 ### Latest handoff

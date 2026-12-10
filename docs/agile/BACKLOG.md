@@ -184,7 +184,7 @@ Identify returning users and isolate demo access by environment.
 
 Acceptance: Server verifies token; demo only local; auth tests.
 Dependencies: SD-006, SD-007.
-Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. Blocked: no GOOGLE_CLIENT_ID yet, no real Google sign-in tested, no Google button in the UI.
+Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. 10 Dec 2026: 'Sign in with Google' button (Google Identity Services, popup) on /connexion, shown when GET /auth/config returns a client ID; optional GOOGLE_ADMIN_EMAIL makes that verified Google account ADMIN (tested with local keys). Blocked: no GOOGLE_CLIENT_ID yet, so no real Google round-trip tested.
 
 ### SD-016 — Roles and client verification
 

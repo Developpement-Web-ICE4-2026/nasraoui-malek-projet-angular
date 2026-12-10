@@ -52,6 +52,19 @@ export class Auth {
     );
   }
 
+  /** Public sign-in options; the Google client ID is not a secret. */
+  config(): Observable<{ googleClientId: string | null; localSignIn: boolean }> {
+    return this.http.get<{ googleClientId: string | null; localSignIn: boolean }>('/api/v1/auth/config');
+  }
+
+  /** Exchanges a Google ID token; the API verifies signature, audience, expiry and email. */
+  loginWithGoogle(credential: string): Observable<UserProfile> {
+    return this.http.post<Session>('/api/v1/auth/google', { credential }).pipe(
+      tap(session => this.currentSession.set(session)),
+      map(session => session.user),
+    );
+  }
+
   register(displayName: string, email: string, password: string): Observable<UserProfile> {
     return this.http.post<Session>('/api/v1/auth/demo/register', { displayName, email, password }).pipe(
       tap(session => this.currentSession.set(session)),

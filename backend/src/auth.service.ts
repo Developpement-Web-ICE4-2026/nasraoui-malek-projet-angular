@@ -80,10 +80,17 @@ export class AuthService {
   /** The Google subject is the stable identity; email is kept for display and contact only. */
   async loginGoogle(credential: string): Promise<IssuedSession> {
     const identity = await this.google.verify(credential);
+    // Optional owner bootstrap: the server-configured, Google-verified email becomes ADMIN. Nobody can
+    // pick this from the client; everyone else starts as USER.
+    const ownerEmail = process.env.GOOGLE_ADMIN_EMAIL?.trim().toLowerCase();
+    const isOwner = !!ownerEmail && identity.email.toLowerCase() === ownerEmail;
     const user = await this.database.db.user.upsert({
       where: { provider_providerSubject: { provider: 'google', providerSubject: identity.subject } },
-      create: { provider: 'google', providerSubject: identity.subject, email: identity.email, displayName: identity.name },
-      update: { email: identity.email },
+      create: {
+        provider: 'google', providerSubject: identity.subject, email: identity.email, displayName: identity.name,
+        ...(isOwner ? { role: 'ADMIN' as const } : {}),
+      },
+      update: { email: identity.email, ...(isOwner ? { role: 'ADMIN' as const } : {}) },
       select: sessionUserFields,
     });
     return this.sessions.issue(user);

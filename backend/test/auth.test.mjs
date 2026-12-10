@@ -166,6 +166,17 @@ test('roles, client verification, clinic ownership, audit and Google token verif
     ]) {
       assert.equal((await call('POST', '/auth/google', null, { credential: signGoogleToken(privateKey, kid, bad) })).status, 401);
     }
+    // The public config exposes the client ID only; GOOGLE_ADMIN_EMAIL promotes only that verified email.
+    assert.deepEqual((await call('GET', '/auth/config')).body, { googleClientId: process.env.GOOGLE_CLIENT_ID, localSignIn: true });
+    process.env.GOOGLE_ADMIN_EMAIL = `owner-${run}@example.local`;
+    const notOwner = await call('POST', '/auth/google', null, { credential: signGoogleToken(privateKey, kid, claims) });
+    assert.equal(notOwner.body.user.role, 'USER');
+    const owner = await call('POST', '/auth/google', null, { credential: signGoogleToken(privateKey, kid, {
+      ...claims, sub: `owner-sub-${run}`, email: `Owner-${run}@example.local`,
+    }) });
+    assert.equal(owner.status, 200);
+    assert.equal(owner.body.user.role, 'ADMIN');
+    delete process.env.GOOGLE_ADMIN_EMAIL;
     const { privateKey: foreignKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
     assert.equal((await call('POST', '/auth/google', null, { credential: signGoogleToken(foreignKey, kid, claims) })).status, 401);
     assert.equal((await call('POST', '/auth/google', null, { credential: 'not.a.jwt' })).status, 401);

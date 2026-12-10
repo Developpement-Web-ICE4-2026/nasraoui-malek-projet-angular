@@ -67,3 +67,18 @@ it('updates the signed-in user after a role change', () => {
   http.expectOne('/api/v1/auth/me').flush({ ...dentist, role: 'CLIENT', verification: 'APPROVED' });
   expect(auth.hasRole('CLIENT')).toBe(true);
 });
+
+it('exchanges a Google credential for a session kept in memory', () => {
+  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+  const auth = TestBed.inject(Auth);
+  const http = TestBed.inject(HttpTestingController);
+  auth.loginWithGoogle('google-id-token').subscribe();
+  const request = http.expectOne('/api/v1/auth/google');
+  expect(request.request.body).toEqual({ credential: 'google-id-token' });
+  request.flush({ token: 't'.repeat(43), expiresAt: '2026-12-10T23:00:00Z', user: {
+    id: 'g1', email: 'owner@gmail.com', displayName: 'Owner', role: 'ADMIN', verification: 'NONE', locale: 'fr', provider: 'google',
+  } });
+  expect(auth.user()?.provider).toBe('google');
+  expect(auth.isStaff()).toBe(true);
+  http.verify();
+});
