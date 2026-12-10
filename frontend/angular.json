@@ -32,7 +32,7 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "selmidental:build:development" }
+          "options": { "buildTarget": "selmidental:build:development", "proxyConfig": "proxy.conf.json" }
         }
       }
     }

@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-012, SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-015, SD-016, SD-017, SD-018, SD-019, SD-020, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-011, SD-039
-- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-039
+- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -130,7 +130,7 @@ Evidence: Angular component/service tests and three Playwright widths passed. Fr
 
 ### SD-011 — Build landing and about pages
 
-Sprint 2 | P0 | Marketing | En cours | 5 points
+Sprint 2 | P0 | Marketing | En revue | 5 points
 
 As a visitor I want to understand lab expertise.
 
@@ -138,11 +138,11 @@ Present the laboratory, workflow and approved photography in both languages.
 
 Acceptance: Approved logo, emerald hero, factual bilingual copy, mobile and desktop.
 Dependencies: SD-010.
-Evidence: 2080fe3: bilingual laboratory and technology sections, navigation and footer. Standalone about page pending.
+Evidence: Bilingual laboratory overview and standalone about page with approved branding and responsive layouts. Playwright coverage passed at 375, 768 and 1440 pixels.
 
 ### SD-012 — Implement services CRUD
 
-Sprint 2 | P0 | Marketing | Backlog | 5 points
+Sprint 2 | P0 | Marketing | En revue | 5 points
 
 As staff I want to maintain service catalog.
 
@@ -150,6 +150,7 @@ Connect staff service editing to the public catalog.
 
 Acceptance: Full API CRUD, validation, forms, reusable service card, @Input/@Output.
 Dependencies: SD-007, SD-009.
+Evidence: Published-only public catalog, staff list/create/update/archive API, local-only guarded demo auth, validated bilingual forms and reusable service card. API DB integration passed; Playwright passed at 375, 768 and 1440 pixels.
 
 ### SD-013 — Technology showcase and CRUD
 

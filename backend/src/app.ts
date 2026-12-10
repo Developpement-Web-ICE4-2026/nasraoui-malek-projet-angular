@@ -10,6 +10,7 @@ export async function createApp() {
     .setTitle('SelmiDental API')
     .setDescription('Local demonstration API for the SelmiDental laboratory.')
     .setVersion('1.0')
+    .addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'Session token' })
     .build();
   SwaggerModule.setup('swagger', app, () => SwaggerModule.createDocument(app, config));
   return app;

@@ -189,7 +189,7 @@
     "title": "Build landing and about pages",
     "user_story": "As a visitor I want to understand lab expertise",
     "acceptance_criteria": "Approved logo, emerald hero, factual bilingual copy, mobile and desktop",
-    "status": "En cours",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-011",
@@ -198,7 +198,7 @@
     "dependencies": [
       "SD-010"
     ],
-    "evidence": "2080fe3: bilingual laboratory and technology sections, navigation and footer. Standalone about page pending."
+    "evidence": "Bilingual laboratory overview and standalone about page with approved branding and responsive layouts. Playwright coverage passed at 375, 768 and 1440 pixels."
   },
   {
     "id": "SD-012",
@@ -208,17 +208,17 @@
     "title": "Implement services CRUD",
     "user_story": "As staff I want to maintain service catalog",
     "acceptance_criteria": "Full API CRUD, validation, forms, reusable service card, @Input/@Output",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-012",
+    "branch": "feature/sd-012-public-catalog",
     "description": "Connect staff service editing to the public catalog.",
     "estimate_points": 5,
     "dependencies": [
       "SD-007",
       "SD-009"
     ],
-    "evidence": ""
+    "evidence": "Published-only public catalog, staff list/create/update/archive API, local-only guarded demo auth, validated bilingual forms and reusable service card. API DB integration passed; Playwright passed at 375, 768 and 1440 pixels."
   },
   {
     "id": "SD-013",

@@ -38,7 +38,11 @@ Open [Swagger UI](http://127.0.0.1:5000/swagger) and expand the health operation
 
 Prisma uses `DATABASE_URL` for PostgreSQL. On the development PC, PostgreSQL 17.12 runs on loopback port 5433 and the API uses an ignored `backend/.env.local`. The initial migration creates the bilingual service catalog. Run `npm run db:migrate` and `npm run db:seed` inside `backend` after the build. The demo seed accepts only a local database and `APP_MODE=local`. [Database readiness](http://127.0.0.1:5000/api/v1/health/ready)
 
-The Docker entry point is `docker compose up --build`. Compose generates local credentials, starts PostgreSQL, applies migrations, seeds the catalog, serves Angular through Nginx and starts MinIO and Mailpit. Stop other processes using ports 4200 and 5000 before starting Compose. The manifest has passed static checks. A clean container launch remains pending on a Docker host. [Compose definition](docker-compose.yml)
+The staff catalog editor is at `/admin/services`. For local sign-in, set `DEMO_STAFF_EMAIL` and a unique `DEMO_STAFF_PASSWORD` of 12–128 characters in the ignored `backend/.env.local`. Compose reads the same names from the root `.env`; start from `.env.example` if needed. Empty credentials disable local sign-in. These credentials and the one-hour in-memory bearer session are for loopback demonstrations only, not production authentication.
+
+The Docker entry point is `docker compose up --build`. Compose generates local database credentials, applies migrations, seeds the catalog, serves Angular through Nginx and starts MinIO and Mailpit. Set the optional demo staff credentials in the root `.env` to enable `/admin/services`; without them, staff sign-in remains disabled. Stop other processes using ports 4200 and 5000 before starting Compose. The manifest has passed static checks. A clean container launch remains pending on a Docker host. [Compose definition](docker-compose.yml)
+
+Run the API catalog integration test with `npm run test:catalog` from `backend`; it requires the local database settings in `backend/.env.local` and checks that the database host is loopback before writing temporary test records. `npm run e2e` from `frontend` starts the API on port 5100 and the Angular app on 4210 for the browser checks. Set `DEMO_STAFF_EMAIL` and `DEMO_STAFF_PASSWORD` in the environment or local backend file to run the staff-flow cases.
 
 ## Documentation
 

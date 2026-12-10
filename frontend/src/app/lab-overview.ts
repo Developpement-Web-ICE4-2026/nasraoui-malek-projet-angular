@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { LanguageService } from './locale';
+import { CatalogList } from './catalog-list';
 
 @Component({
   selector: 'sd-lab-overview',
   standalone: true,
+  imports: [CatalogList],
   template: `
     <section class="hero" aria-labelledby="tagline">
       <div class="wrap hero-inner">
@@ -23,6 +25,7 @@ import { LanguageService } from './locale';
         @for (workflow of locale.copy().workflows; track $index) { <li>{{ workflow }}</li> }
       </ul>
     </section>
+    <sd-catalog-list />
     <section class="technology" id="technologies" tabindex="-1" aria-labelledby="tech-heading">
       <div class="wrap tech-inner">
         <div>
