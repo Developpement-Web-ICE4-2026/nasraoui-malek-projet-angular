@@ -20,8 +20,20 @@ import { LanguageService } from './locale';
         <p>{{ locale.copy().introduction }}</p>
       </div>
       <ul>
-        @for (workflow of locale.copy().workflows; track workflow) { <li>{{ workflow }}</li> }
+        @for (workflow of locale.copy().workflows; track $index) { <li>{{ workflow }}</li> }
       </ul>
+    </section>
+    <section class="technology" id="technologies" tabindex="-1" aria-labelledby="tech-heading">
+      <div class="wrap tech-inner">
+        <div>
+          <h2 id="tech-heading">{{ locale.copy().techHeading }}</h2>
+          <p>{{ locale.copy().techIntro }}</p>
+        </div>
+        <dl>
+          <dt>{{ locale.copy().milling }}</dt><dd>{{ locale.copy().millingDetail }}</dd>
+          <dt>{{ locale.copy().printing }}</dt><dd>{{ locale.copy().printingDetail }}</dd>
+        </dl>
+      </div>
     </section>
   `,
 })

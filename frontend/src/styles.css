@@ -19,6 +19,9 @@ button { font: inherit; cursor: pointer; }
 .masthead { background: var(--forest); color: var(--ivory); }
 .masthead-inner { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; }
 .masthead img { display: block; max-width: 45vw; height: auto; }
+.masthead nav { display: flex; gap: clamp(1rem, 3vw, 3rem); margin-inline: auto 3rem; }
+.masthead nav a { display: flex; min-height: 44px; align-items: center; text-decoration: none; }
+.masthead nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .languages { display: flex; gap: .25rem; }
 .languages button { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--ivory); }
 .languages button[aria-pressed="true"] { color: var(--mint); text-decoration: underline; text-underline-offset: .4em; }
@@ -42,8 +45,18 @@ h2 { font-size: clamp(2rem, 3.4vw, 3.3rem); font-weight: 500; letter-spacing: -.
 .craft p { max-width: 48ch; margin-top: 1.1rem; font-size: 1.08rem; line-height: 1.65; }
 .craft ul { list-style: none; margin: 0; padding: 0; align-self: center; }
 .craft li { padding-block: 1rem; line-height: 1.5; border-top: 1px solid #b5c5bc; }
+.technology { border-top: 1px solid #bdcfc4; background: #e7ede8; }
+.tech-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; padding-block: clamp(3rem, 7vw, 7rem); }
+.tech-inner p, dd { line-height: 1.65; max-width: 45ch; margin: .85rem 0 0; }
+.tech-inner dl { margin: 0; }
+.tech-inner dt { font-weight: 600; font-size: 1.35rem; }
+.tech-inner dd + dt { margin-top: 1.5rem; border-top: 1px solid #b5c5bc; padding-top: 1.5rem; }
+footer { color: var(--ivory); background: var(--forest); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 2rem; }
 @media (max-width: 46rem) {
   .masthead-inner { min-height: 4.25rem; }
-  .craft { grid-template-columns: 1fr; gap: 2rem; }
+  .craft, .tech-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .masthead-inner { flex-wrap: wrap; padding-top: .5rem; }
+  .masthead nav { order: 1; width: 100%; margin: 0; }
   .hero { background-position: 58% center; }
 }
