@@ -130,17 +130,17 @@
     "title": "Docker Compose local environment",
     "user_story": "As a professor I want one command",
     "acceptance_criteria": "docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit",
-    "status": "En cours",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-008",
+    "branch": "fix/sd-008-compose",
     "description": "Compose the local database, storage, mail catcher, API and web server.",
     "estimate_points": 5,
     "dependencies": [
       "SD-006",
       "SD-007"
     ],
-    "evidence": "Six-service Compose manifest and Dockerfiles prepared; static configuration validated. Docker/WSL unavailable for a clean launch."
+    "evidence": "11 Dec 2026: fresh-volume docker compose up --build -d succeeded without cloud credentials. test/docker-smoke.mjs passed readiness, Swagger, Nginx API proxy and SPA deep route, MinIO, seed count, actual FR/EN Mailpit capture and outbox duplicate prevention. Runtime evidence recorded in DEVELOPMENT-STATUS.md."
   },
   {
     "id": "SD-009",

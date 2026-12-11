@@ -85,3 +85,7 @@ SD-008 includes the frontend and backend Dockerfiles, PostgreSQL, MinIO and Mail
 Before production, confirm the proposed booking hold and equipment rights with the lab. The 24-hour pending hold and 30-minute slot are documented demo assumptions. The equipment photos remain development references.
 
 The Vercel CLI authenticated and read one team. A Neon SQL smoke check returned 1 on development branch `selmidental-dev`, which expires 17 December 2026 at 20:20 Tunis time. The local API continues to use the local database. Google OAuth was manually confirmed working by the owner; its client ID and selected admin email remain only in the ignored local environment. The separate hosted MCP sessions still require OAuth sign-in. [Environment details](docs/setup/ENVIRONMENT-STATUS.md)
+# Docker acceptance — 11 December 2026
+
+SD-008: `docker compose up --build -d` passed on fresh generated volumes; database migrations/seed and all advertised entry points started without cloud credentials. `docker compose exec -T api node test/docker-smoke.mjs` passed readiness, Swagger, frontend proxy/deep route, MinIO live endpoint, one seeded zirconia service and real FR/EN SMTP delivery into Mailpit. Repeated delivery retained two messages and one attempt per row. No external mail sent. Initial sandbox Docker denial required approved runtime access; no application blocker found in the existing baseline.
+

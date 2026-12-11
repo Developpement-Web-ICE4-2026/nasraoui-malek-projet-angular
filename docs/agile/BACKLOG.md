@@ -4,8 +4,8 @@ Local board for **Suivi du projet - SelmiDental**. Estimates are relative story 
 
 - **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-026, SD-039
-- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-026, SD-039
+- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -94,7 +94,7 @@ Evidence: PostgreSQL 17.12 answered locally; migration and seed each ran twice; 
 
 ### SD-008 — Docker Compose local environment
 
-Sprint 1 | P0 | Foundation | En cours | 5 points
+Sprint 1 | P0 | Foundation | En revue | 5 points
 
 As a professor I want one command.
 
@@ -102,7 +102,7 @@ Compose the local database, storage, mail catcher, API and web server.
 
 Acceptance: docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit.
 Dependencies: SD-006, SD-007.
-Evidence: Six-service Compose manifest and Dockerfiles prepared; static configuration validated. Docker/WSL unavailable for a clean launch.
+Evidence: 11 Dec 2026: fresh-volume docker compose up --build -d succeeded without cloud credentials. test/docker-smoke.mjs passed readiness, Swagger, Nginx API proxy and SPA deep route, MinIO, seed count, actual FR/EN Mailpit capture and outbox duplicate prevention. Runtime evidence recorded in DEVELOPMENT-STATUS.md.
 
 ### SD-009 — Set up Swagger and API conventions
 
