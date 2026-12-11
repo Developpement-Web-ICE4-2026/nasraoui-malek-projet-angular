@@ -48,7 +48,8 @@ export class HeroModel implements AfterViewInit, OnDestroy {
       controls.enableDamping = true;
       controls.dampingFactor = .06;
       controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      controls.autoRotateSpeed = .55;
+      // Roughly one unhurried turn per minute at a standard refresh rate.
+      controls.autoRotateSpeed = .9;
       controls.enablePan = false;
       controls.listenToKeyEvents(host);
       controls.minDistance = 4.7;

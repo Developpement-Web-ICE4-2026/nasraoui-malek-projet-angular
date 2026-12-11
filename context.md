@@ -15,6 +15,7 @@
 
 ## 2. Decisions to preserve
 
+
 | ID | Decision | Status / rationale |
 |---|---|---|
 | D01 | Installed Angular 22.2.2, TypeScript 6.0.3, standalone components, Signals, reactive forms, HttpClient, routing and explicit `@Input`/`@Output` | Verified manifests on 11 Dec; older Angular 20 target was stale. Existing versions and lockfiles preserved. |
@@ -203,4 +204,5 @@ Use the current README for startup commands. Servers must be running; these URLs
 - Case history migration `0006_case_history` applied by the Compose API startup to its existing demo volume. Staff transitions have an allowed graph, stale-status check, reason requirement and atomic history/audit. Digital receipt requires a finalized STL. Dentist list and detail enforce clinic membership; staff dashboard counts use current case records. Private synthetic upload/download is available in submission and detail.
 - Marketing checks: frontend and backend builds passed; Compose rebuilt on existing volumes and migration `0007_service_photos` applied. Catalog API test passed 1/1, focused frontend component tests 5/5, Chrome marketing journeys 2/2 at 375/768/1440 px. Screenshots in `docs/screenshots/marketing/` were inspected. Two published synthetic `e2e-marketing-*` services from earlier test attempts were archived through the staff API. No full regression suite was repeated.
 - Owner reports Google sign-in restored and Docker working. Only local demo configuration was used; no secrets, real patient data, production mutation, real email, or remote PR. Source 100 MB STL stays locally in ignored `brand/models/originals/`; the reproducible 5 MB optimized copy and CC BY 3.0 attribution are public. Equipment photo rights and exact models require lab confirmation before production.
+- 11 Dec visual follow-up: the homepage cast's automatic orbit was made more noticeable while remaining gentle (`autoRotateSpeed` 0.9); reduced-motion handling and manual controls remain. Compose frontend rebuild passed and the focused Chrome homepage test passed 1/1, including a before/after canvas capture that proves visible motion. Commit evidence is in the current branch.
 - Next: owner reviews marketing visuals and image rights; Sprint 7 remains untouched.
