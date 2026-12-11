@@ -201,7 +201,7 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 ### Latest handoff
 
-- Branch `feature/sd-026-case-submission`, based on `ba0c19e`; migration `0004_case_submission` applied locally. See the implementation commit in `git log` and detailed evidence in DEVELOPMENT-STATUS.md.
+- Branch `feature/sd-026-case-submission`, based on `ba0c19e`; migration `0004_case_submission` applied locally. Implementation commit `ff90788`; detailed evidence in DEVELOPMENT-STATUS.md.
 - Completed in this milestone: schema/API, clinic ownership checks, validation, creation audit, bilingual submission form, focused tests and screenshots. SD-026 remains `En cours` because attachments are missing; SD-027?029 are unstarted. No new item marked Termin?.
 - Earlier review count remains 15/44. Baseline tests were rerun; external OAuth remains owner-confirmed only. Real Mailpit/Docker acceptance is still missing.
 - Next: SD-027; resolve SD-021 before final SD-026 acceptance. No cloud resources, deployment or remote PR created.
