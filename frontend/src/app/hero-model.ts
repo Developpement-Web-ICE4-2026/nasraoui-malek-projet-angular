@@ -47,9 +47,8 @@ export class HeroModel implements AfterViewInit, OnDestroy {
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = .06;
-      controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Roughly one unhurried turn per minute at a standard refresh rate.
-      controls.autoRotateSpeed = .9;
+      controls.autoRotate = false;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       controls.enablePan = false;
       controls.listenToKeyEvents(host);
       controls.minDistance = 4.7;
@@ -66,9 +65,20 @@ export class HeroModel implements AfterViewInit, OnDestroy {
       });
       observer.observe(host);
       let geometry: import('three').BufferGeometry | null = null;
+      let mesh: import('three').Mesh | null = null;
+      let lastFrame = performance.now();
       const visibility = () => {
         if (document.hidden) renderer.setAnimationLoop(null);
-        else renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+        else {
+          lastFrame = performance.now();
+          renderer.setAnimationLoop(() => {
+            const now = performance.now();
+            const elapsed = Math.min((now - lastFrame) / 1000, .05);
+            lastFrame = now;
+            if (mesh && !reducedMotion.matches) mesh.rotation.y += elapsed * .16;
+            controls.update(); renderer.render(scene, camera);
+          });
+        }
       };
       document.addEventListener('visibilitychange', visibility);
       this.cleanup = () => {
@@ -80,14 +90,14 @@ export class HeroModel implements AfterViewInit, OnDestroy {
       geometry.computeBoundingBox(); geometry.center(); geometry.computeVertexNormals();
       const bounds = geometry.boundingBox!;
       const size = new three.Vector3(); bounds.getSize(size);
-      const mesh = new three.Mesh(geometry, material);
+      mesh = new three.Mesh(geometry, material);
       // The scan's longest axis is Z; present it horizontally as a dental arch.
       mesh.rotation.y = Math.PI / 2;
       mesh.scale.setScalar(3.9 / Math.max(size.x, size.y, size.z));
       scene.add(mesh);
       const defaultPosition = new three.Vector3(5.5, 2.4, 6.3);
       camera.position.copy(defaultPosition); camera.lookAt(0, 0, 0);
-      this.resetView = () => { camera.position.copy(defaultPosition); controls.target.set(0, 0, 0); controls.update(); };
+      this.resetView = () => { mesh!.rotation.y = Math.PI / 2; camera.position.copy(defaultPosition); controls.target.set(0, 0, 0); controls.update(); };
       visibility(); this.loading.set(false);
     } catch {
       this.loading.set(false); this.failed.set(true); this.cleanup?.();

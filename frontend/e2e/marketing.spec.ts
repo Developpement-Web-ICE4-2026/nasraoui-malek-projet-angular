@@ -13,9 +13,9 @@ test('premium homepage renders the licensed cast and illustrative photography re
     await page.screenshot({ path: `../docs/screenshots/marketing/home-fr-${width}.png`, fullPage: true });
   }
   const canvas = page.locator('.model-stage canvas');
-  const firstFrame = await canvas.screenshot();
-  await page.waitForTimeout(1800);
-  expect((await canvas.screenshot()).equals(firstFrame)).toBe(false);
+  const firstFrame = await canvas.screenshot({ path: '../docs/screenshots/marketing/model-turn-start.png' });
+  await page.waitForTimeout(3000);
+  expect((await canvas.screenshot({ path: '../docs/screenshots/marketing/model-turn-after-3s.png' })).equals(firstFrame)).toBe(false);
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByRole('button', { name: 'Reset view' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset view' }).click();
