@@ -45,7 +45,28 @@ Test results (10 December 2026, real runs): backend `npm test` 4/4; `npm run tes
 
 After Sprint 5 implementation and before the latest OAuth confirmation, fourteen of 44 items (31.8%) were in review: SD-006, 007, 009, 010, 011, 012, 016, 017, 018, 022, 023, 024, 025 and 035.
 
-## Demonstration
+## Sprint 6 ? SD-026 first milestone (11 December 2026)
+
+Branch `feature/sd-026-case-submission`, based on `ba0c19e`. **SD-026 remains En cours; SD-027?029 remain Backlog.** Private attachments depend on deferred SD-021.
+
+Completed: migration `0004_case_submission` applied to the verified local DB; `cases.controller.ts` and `cases.dto.ts` implement documented creation/read with clinic authorization, unique code, material/reference/instructions, PHYSICAL/DIGITAL input, future deadline and atomic creation audit. `frontend/src/app/cases.ts` and `case-submission/` add the FR/EN form to `/compte`. Requested dates are end of day in Tunis, awaiting lab confirmation. No files or production transitions are implied; SD-027 must replace the initial REQUESTED-only database CHECK.
+
+| Actual check | Result |
+|---|---|
+| Baseline frontend `npm test`, before edits | 26/26 tests across 11 files |
+| Baseline backend `npm test`; `npm run test:db`, before edits | 4/4 contract tests; 3/3 catalog/auth/booking suites |
+| `npm run build` in frontend and backend | Both passed after implementation; dependencies/lockfiles unchanged |
+| Backend `npm run test:cases` | 1/1 suite: roles, clinic isolation/revocation, fields/dates, both inputs, staff creation, unique codes, audit, OpenAPI |
+| Frontend `npm test -- --include=src/app/case-submission/case-submission.spec.ts` | 2/2: date validation, invalid submission, HTTP payload, double-click guard, failure recovery and confirmation |
+| Frontend `npm run e2e -- e2e/cases.spec.ts` | 1/1 in Chrome, ports 4230/5130; FR/EN, physical/digital, validation/focus, 375/768/1440 px |
+
+All four element screenshots in `docs/screenshots/cases/` were visually inspected. Existing ivory/emerald design retained. Impeccable detector returned no findings; its required read-only finish review returned **ship** for this extension. This was not a whole-app accessibility audit.
+
+Corrected failures: initial browser fixture sent unsupported registration field `locale` (400), then passed after removing it; preliminary local-target shell check had a quoting syntax error, corrected stdin check passed before migration. Initial patch-format failures were corrected before successful builds. No failed command is counted as passing.
+
+Owner requested minimal tests/token overhead: full regressions were not repeated after edits. Automated checks do not cover every earlier manual acceptance criterion. Google sign-in remains owner-confirmed; Docker unavailable, real Mailpit/cloud unverified. API fixtures clean up; browser tests left fictional accounts and two case requests. No real email or remote publication. Next issue SD-027; SD-021 required before closing SD-026. Commit evidence: `context.md`.
+
+## Demonstration (historical Sprint 2 evidence)
 
 Open the [homepage](http://127.0.0.1:4200/) and switch to English. Open [Swagger UI](http://127.0.0.1:5000/swagger) and execute the health operation. Commands for restarting both applications are in [README](README.md).
 
@@ -55,7 +76,7 @@ The Angular production build succeeded. `npm test` passed eight frontend tests a
 
 SD-007 runs PostgreSQL 17.12 on 127.0.0.1:5433 with a dedicated application login. A migration and seed each ran twice. The second migration found nothing pending and the service count stayed at one. Swagger executed `GET /api/v1/health/ready` against the local database with HTTP 200. Local connection settings reside outside Git. For a Windows restart, the native cluster is under `%LOCALAPPDATA%/SelmiDentalDemo/pg17` and its `pg_ctl.exe` is in the project-local `.tools/postgres-distribution/package/native/bin`.
 
-**Fifteen of 44 backlog items (34.1%) have met their local technical acceptance checks or owner-confirmed manual checks**: SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025 and SD-035. They are in `En revue` pending course/user review. This count weights each issue equally.
+**Fifteen of 44 backlog items (34.1%) are in review**: SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025 and SD-035. They are in `En revue` pending course/user review; none is formally Termin?. SD-025 still lacks real Mailpit acceptance; SD-026 is now En cours. This count weights each issue equally.
 
 Sprint 2 is not fully complete. SD-013 (technology showcase and CRUD) and SD-014 (contact form and acknowledgment) remain in `Backlog`. The demo staff identity is strictly local-only; it is not production authentication. A clean `docker compose up --build` verification is also pending because Docker is not installed/available on this host.
 

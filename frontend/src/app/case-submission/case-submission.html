@@ -1,0 +1,75 @@
+<section class="case-submission" aria-labelledby="case-heading">
+  <h2 id="case-heading">{{ copy().title }}</h2>
+  <p class="case-intro">{{ copy().intro }}</p>
+  <p><strong>{{ copy().clinic }} :</strong> {{ clinicName }}</p>
+  <p class="field-hint">{{ copy().demo }}</p>
+  <p class="field-hint">{{ copy().files }}</p>
+  @if (saved(); as result) {
+    <div class="case-confirmation" role="status" aria-live="polite">
+      <h3>{{ copy().saved }}</h3>
+      <p class="case-code" translate="no">{{ result.code }}</p>
+      <p>{{ copy().pending }}</p>
+    </div>
+    <button type="button" class="secondary-button" (click)="reset()">{{ copy().another }}</button>
+  } @else if (loading()) {
+    <p role="status">{{ copy().loading }}</p>
+  } @else if (loadFailed()) {
+    <p role="alert" class="form-error">{{ copy().loadError }}</p>
+    <button type="button" class="secondary-button" (click)="loadServices()">{{ copy().retry }}</button>
+  } @else if (!services().length) {
+    <p role="status">{{ copy().empty }}</p>
+    <button type="button" class="secondary-button" (click)="loadServices()">{{ copy().retry }}</button>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate [attr.aria-busy]="saving()">
+      @if (submitted() && form.invalid) { <p class="form-error" role="alert">{{ copy().invalid }}</p> }
+      @if (failure(); as message) {
+        <p class="form-error" role="alert">{{ copy()[message] }}</p>
+        @if (message === 'conflict') { <button type="button" class="secondary-button" (click)="loadServices()">{{ copy().retry }}</button> }
+      }
+      <div class="case-fields">
+        <div class="form-field">
+          <label for="case-service">{{ copy().service }}</label>
+          <select id="case-service" name="case-service" formControlName="serviceId" [attr.aria-invalid]="invalid('serviceId')" aria-describedby="case-service-error">
+            <option value="">{{ copy().choose }}</option>
+            @for (service of services(); track service.slug) { <option [value]="service.slug">{{ service | serviceTitle:locale.language() }}</option> }
+          </select>
+          <span id="case-service-error" class="field-error">@if (invalid('serviceId')) { {{ copy().serviceError }} }</span>
+        </div>
+        <div class="form-field">
+          <label for="case-reference">{{ copy().reference }}</label>
+          <input id="case-reference" name="case-reference" autocomplete="off" spellcheck="false" formControlName="referenceCode" maxlength="40"
+                 [attr.aria-invalid]="invalid('referenceCode')" aria-describedby="case-reference-hint case-reference-error">
+          <span id="case-reference-hint" class="field-hint">{{ copy().referenceHint }}</span>
+          <span id="case-reference-error" class="field-error">@if (invalid('referenceCode')) { {{ copy().referenceError }} }</span>
+        </div>
+        <div class="form-field">
+          <label for="case-material">{{ copy().material }}</label>
+          <input id="case-material" name="case-material" autocomplete="off" formControlName="material" maxlength="120"
+                 [attr.aria-invalid]="invalid('material')" aria-describedby="case-material-error">
+          <span id="case-material-error" class="field-error">@if (invalid('material')) { {{ copy().materialError }} }</span>
+        </div>
+        <div class="form-field">
+          <label for="case-kind">{{ copy().inputKind }}</label>
+          <select id="case-kind" name="case-kind" formControlName="inputKind">
+            <option value="PHYSICAL">{{ copy().physical }}</option>
+            <option value="DIGITAL">{{ copy().digital }}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="case-date">{{ copy().dueDate }}</label>
+          <input id="case-date" name="case-date" type="date" autocomplete="off" formControlName="dueDate"
+                 [attr.aria-invalid]="invalid('dueDate')" aria-describedby="case-date-hint case-date-error">
+          <span id="case-date-hint" class="field-hint">{{ copy().dateHint }}</span>
+          <span id="case-date-error" class="field-error">@if (invalid('dueDate')) { {{ copy().dueDateError }} }</span>
+        </div>
+        <div class="form-field case-instructions">
+          <label for="case-instructions">{{ copy().instructions }}</label>
+          <textarea id="case-instructions" name="case-instructions" autocomplete="off" formControlName="instructions" maxlength="2000"
+                    [attr.aria-invalid]="invalid('instructions')" aria-describedby="case-instructions-error"></textarea>
+          <span id="case-instructions-error" class="field-error">@if (invalid('instructions')) { {{ copy().instructionsError }} }</span>
+        </div>
+      </div>
+      <button type="submit" class="primary-button" [disabled]="saving()">{{ saving() ? copy().saving : copy().submit }}</button>
+    </form>
+  }
+</section>

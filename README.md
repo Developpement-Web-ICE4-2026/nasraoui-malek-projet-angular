@@ -55,3 +55,9 @@ Run the API integration tests with `npm run test:db` from `backend` (or `test:ca
 - [Asset provenance](brand/equipment/SOURCES.md), [tool revisions](docs/tools-log.md) and [security boundaries](SECURITY.md)
 
 Codex assisted with the tooling audit, scaffold, tests and documentation. The student should reproduce the checks, explain the code and follow the professor's AI disclosure requirements. Report and presentation materials are scheduled for Sprint 9.
+
+## Sprint 6: case submission (partial SD-026)
+
+After rebuilding/restarting the API and running `npm run db:migrate` in `backend`, a verified CLIENT can submit a fictional physical or digital work request from `/compte`. The API checks clinic membership, assigns a unique code and records creation atomically. Staff may create/read through Swagger. Requested dates mean end of day in Tunis, subject to lab confirmation.
+
+Private uploads await SD-021; digital requests have no scan attached. Transitions, case portal and dashboard (SD-027?029) remain pending. Focused checks: backend `npm run test:cases`; frontend `npm test -- --include=src/app/case-submission/case-submission.spec.ts` and `npm run e2e -- e2e/cases.spec.ts`. [Submission screenshot](docs/screenshots/cases/submission-fr-1440.png)

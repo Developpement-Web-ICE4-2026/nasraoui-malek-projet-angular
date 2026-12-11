@@ -7,11 +7,12 @@ import { finalize } from 'rxjs';
 import { AccountService, RoleLabelPipe, tunisianPhoneValidator, tunisianPostalCodeValidator } from '../account';
 import { Auth } from '../auth';
 import { LanguageService } from '../locale';
+import { CaseSubmission } from '../case-submission/case-submission';
 
 @Component({
   selector: 'sd-account-page',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, RoleLabelPipe],
+  imports: [ReactiveFormsModule, RouterLink, RoleLabelPipe, CaseSubmission],
   template: `
     @if (auth.user(); as user) {
       <section class="staff-page wrap" aria-labelledby="account-heading">
@@ -104,6 +105,9 @@ import { LanguageService } from '../locale';
             </section>
           }
         </div>
+        @if (user.role === 'CLIENT' && clinicId()) {
+          <sd-case-submission [clinicId]="clinicId()" [clinicName]="clinicName()" />
+        }
       </section>
     }
   `,
@@ -119,6 +123,8 @@ export class AccountPage {
   readonly notice = signal('');
   readonly error = signal('');
   readonly hasClinic = signal(false);
+  readonly clinicId = signal('');
+  readonly clinicName = signal('');
   readonly clinicLoading = signal(false);
   readonly savingClinic = signal(false);
   readonly savingProfile = signal(false);
@@ -174,6 +180,8 @@ export class AccountPage {
         const { id: _id, ...values } = clinic;
         this.clinicForm.reset(values);
         this.hasClinic.set(true);
+        this.clinicId.set(clinic.id);
+        this.clinicName.set(clinic.name);
       },
       error: error => {
         if (!(error instanceof HttpErrorResponse && error.status === 404)) this.error.set(this.locale.copy().clinicLoadError);
@@ -217,6 +225,8 @@ export class AccountPage {
         this.clinicForm.reset(values);
         this.clinicSubmitted.set(false);
         this.hasClinic.set(true);
+        this.clinicId.set(clinic.id);
+        this.clinicName.set(clinic.name);
         this.notice.set(this.locale.copy().clinicSaved);
       },
       error: () => this.error.set(this.locale.copy().saveError),

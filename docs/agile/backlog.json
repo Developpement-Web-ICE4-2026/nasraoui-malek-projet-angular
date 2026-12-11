@@ -481,7 +481,7 @@
     "title": "Create dental case from physical or digital inputs",
     "user_story": "As a client I want to submit work",
     "acceptance_criteria": "Unique code, deadline, required fields, own clinic only, attachments private",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-026",
@@ -492,7 +492,7 @@
       "SD-018",
       "SD-021"
     ],
-    "evidence": ""
+    "evidence": "11 Dec 2026: Sprint 6 started on feature/sd-026-case-submission. Completed first slice: migration 0004_case_submission; POST /cases and authorized GET /cases/:id; unique server code, required material/reference/instructions, physical/digital input, future deadline, own-clinic enforcement (staff may submit for a clinic), atomic case.requested audit. FR/EN CaseSubmission component on /compte for CLIENT, with validation and confirmation. Backend test:cases 1/1; focused Angular tests 2/2; both builds; targeted Chrome flow 1/1 at 375/768/1440 passed. Screenshots docs/screenshots/cases/. NOT DONE: private attachments depend on deferred SD-021; upload fields rejected, no scan claimed received. SD-027 transitions, SD-028 portal and SD-029 dashboard remain Backlog."
   },
   {
     "id": "SD-027",
@@ -668,7 +668,7 @@
     "dependencies": [
       "SD-006"
     ],
-    "evidence": "Two Angular test files, three passing tests covering LanguageSwitch and LanguageService."
+    "evidence": "Reverified 11 Dec 2026: existing frontend suite 26 tests across 11 files passed before Sprint 6 edits. New focused CaseSubmission component/service/validator checks: 2/2 passed after edits. Full suite was not rerun after edits, at owner request to minimize testing."
   },
   {
     "id": "SD-036",
@@ -688,7 +688,7 @@
       "SD-016",
       "SD-023"
     ],
-    "evidence": "Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6."
+    "evidence": "Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6. 11 Dec 2026: existing catalog/auth/booking DB suites rerun (3/3); new case suite proves 401/403, cross-clinic creation denial, cross-clinic reads concealed with 404, revoked membership, invalid/unsupported fields, and atomic creation audit. Case-transition tests still pending SD-027."
   },
   {
     "id": "SD-037",

@@ -11,11 +11,12 @@ import { UsersController } from './users.controller.js';
 import { AppointmentsController, AvailabilityController, OutboxController } from './booking.controller.js';
 import { BookingService } from './booking.service.js';
 import { MailService } from './mail.service.js';
+import { CasesController } from './cases.controller.js';
 
 @Module({
   controllers: [
     HealthController, CatalogController, AuthController, UsersController,
-    AvailabilityController, AppointmentsController, OutboxController,
+    AvailabilityController, AppointmentsController, OutboxController, CasesController,
   ],
   providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard, MailService, BookingService],
 })

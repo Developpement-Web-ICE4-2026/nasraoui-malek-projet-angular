@@ -2,9 +2,9 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-039
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-026, SD-039
 - **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
 - **Terminé** · —
 
@@ -305,7 +305,7 @@ Evidence: EmailOutbox with unique eventKey (idempotent enqueue in the same trans
 
 ### SD-026 — Create dental case from physical or digital inputs
 
-Sprint 6 | P0 | Production | Backlog | 8 points
+Sprint 6 | P0 | Production | En cours | 8 points
 
 As a client I want to submit work.
 
@@ -313,6 +313,7 @@ Capture case material, authorized clinic, impression type and due dates.
 
 Acceptance: Unique code, deadline, required fields, own clinic only, attachments private.
 Dependencies: SD-012, SD-018, SD-021.
+Evidence: 11 Dec 2026: Sprint 6 started on feature/sd-026-case-submission. Completed first slice: migration 0004_case_submission; POST /cases and authorized GET /cases/:id; unique server code, required material/reference/instructions, physical/digital input, future deadline, own-clinic enforcement (staff may submit for a clinic), atomic case.requested audit. FR/EN CaseSubmission component on /compte for CLIENT, with validation and confirmation. Backend test:cases 1/1; focused Angular tests 2/2; both builds; targeted Chrome flow 1/1 at 375/768/1440 passed. Screenshots docs/screenshots/cases/. NOT DONE: private attachments depend on deferred SD-021; upload fields rejected, no scan claimed received. SD-027 transitions, SD-028 portal and SD-029 dashboard remain Backlog.
 
 ### SD-027 — Case status transitions and history
 
@@ -412,7 +413,7 @@ Exercise component behavior and injected services in isolation.
 
 Acceptance: Actual executed test output; meaningful cases.
 Dependencies: SD-006.
-Evidence: Two Angular test files, three passing tests covering LanguageSwitch and LanguageService.
+Evidence: Reverified 11 Dec 2026: existing frontend suite 26 tests across 11 files passed before Sprint 6 edits. New focused CaseSubmission component/service/validator checks: 2/2 passed after edits. Full suite was not rerun after edits, at owner request to minimize testing.
 
 ### SD-036 — API authorization and booking concurrency tests
 
@@ -424,7 +425,7 @@ Verify permission boundaries and simultaneous reservations against the API and d
 
 Acceptance: IDOR denial, invalid transition, duplicate slot, error codes.
 Dependencies: SD-016, SD-023.
-Evidence: Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6.
+Evidence: Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6. 11 Dec 2026: existing catalog/auth/booking DB suites rerun (3/3); new case suite proves 401/403, cross-clinic creation denial, cross-clinic reads concealed with 404, revoked membership, invalid/unsupported fields, and atomic creation audit. Case-transition tests still pending SD-027.
 
 ### SD-037 — Playwright visual and functional audit
 
