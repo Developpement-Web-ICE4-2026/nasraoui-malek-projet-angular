@@ -2,7 +2,7 @@
 
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
-> Baseline (11 December 2026): Sprint 6 remains in review. The pre-Sprint-7 marketing and UX refinement is implemented on `feature/marketing-ux-refinement` for visual review. The homepage has an interactive licensed dental cast, illustrative equipment photos, and updated emerald/ivory design; staff navigation, action hierarchy, pending counters, and service cover/gallery selection were improved. Google sign-in remains owner-confirmed and Docker works. Sprint 7 and deployment remain untouched.
+> Baseline (11 December 2026): Sprint 6 remains in review. The pre-Sprint-7 marketing and UX refinement is in visual review. A protected, frontend-only Vercel Preview is now deployed; API/Neon integration is still pending. Google sign-in remains owner-confirmed and Docker works. Sprint 7 remains untouched.
 
 ## 1. Project and scope
 
@@ -63,9 +63,9 @@ Current milestone: **marketing and UX refinement in visual review** on `feature/
 | SD-024 | Decisions | En revue — accept/reject/reschedule/cancel, slots locked in ID order, rollback on occupied target, `AppointmentEvent` history, 403 for non-owners. |
 | SD-025 | Email adapter | En revue — `EmailOutbox` (unique eventKey, retry, failure visible), FR/EN templates without free text, SMTP adapter local-only. Real Mailpit delivery not verified (no Docker). |
 | SD-035 | Angular component/service unit tests | En revue — required minimum reportedly satisfied. |
-| SD-039 | Neon/Vercel development preview | In progress in earlier backlog — SQL smoke check and CLI auth only, no confirmed preview deployment. |
+| SD-039 | Neon/Vercel development preview | In progress — protected Angular Preview deployed at `https://selmidental-preview-dxiqrytat-selmi-dental.vercel.app/`; no backend, Neon connection, or public access. |
 
-Other issues: consult `docs/agile/backlog.json`; do not assume completion merely because a prompt was created. Earlier snapshot statuses for SD-001–005 and SD-039 are carried forward only as context; verify the live board. No Sprint 3 completion is confirmed.
+Other issues: consult `docs/agile/backlog.json`; do not assume completion merely because a prompt was created. Earlier snapshot statuses for SD-001–005 are carried forward only as context; verify the live board. No Sprint 3 completion is confirmed.
 
 ## 4. Sprint roadmap
 
@@ -133,7 +133,7 @@ Use the current README for startup commands. Servers must be running; these URLs
 | Docker / WSL | Fresh-volume Compose startup and `test/docker-smoke.mjs` passed on 11 Dec, including Mailpit delivery. Repeat on a second clean machine for course acceptance. |
 | GitHub | Professor's course-org access pending; keep local Git, local board, real feature branches and commits. |
 | Neon | Project `raspy-bar-86741297`, org `org-soft-sky-16702639`. Development branch `selmidental-dev` returned `SELECT 1`; reported expiration **17 Dec 2026 20:20 Tunis time**. Verify/extend or recreate a development branch if needed; local API still uses local DB. |
-| Vercel | CLI authenticated and read one team; hosted MCP OAuth and deployment pending. |
+| Vercel | Project `selmidental-preview` has a READY, SSO-protected frontend Preview. First-deployment Production bootstrap has no domain alias. No backend/Neon integration; hosted MCP OAuth remains pending. |
 | Cloudflare R2 | Account created; storage integration not verified. |
 | Resend / Google Cloud | Resend integration is pending. Owner reports Google sign-in restored. Keep OAuth configuration in ignored local environment files; no production OAuth recheck in this sprint. |
 | Domain | Not purchased; defer. |
@@ -151,7 +151,8 @@ Use the current README for startup commands. Servers must be running; these URLs
 ## 8. Next action
 
 1. Review the implemented Sprint 6 flow and focused evidence; do not mark issues formally complete until owner/course review.
-2. Keep SD-013/014 and SD-019/020 deferred. Stop before Sprint 7 or 3D work.
+2. Review the marketing visuals and protected Vercel Preview. SD-039 remains in progress until the required cloud integrations and access review are resolved.
+3. Keep SD-013/014 and SD-019/020 deferred. Stop before Sprint 7 or additional 3D work.
 
 ## 9. Where to read and what to update
 
@@ -197,12 +198,15 @@ Use the current README for startup commands. Servers must be running; these URLs
 | 2026-12-11 | Owner confirmed Google OAuth and appointment booking work; SD-015 moved to `En revue`. | Update status after successful manual browser flow; keep Mailpit/Docker verification explicitly pending. | SD-015, SD-022–025, `context.md` |
 | 2026-12-11 | Started Sprint 6 with SD-026 submission only; uploads remain unavailable pending SD-021. | Owner requested Sprint 6; preserve deferred storage boundary and report partial acceptance honestly. | SD-026, case API/form, context/backlog |
 | 2026-12-11 | Minimize repeated tests and large tool outputs. | Owner requested lower token use; initial regression checks passed. | Session workflow and test evidence |
+| 2026-12-11 | Created `selmidental-preview` and deployed a protected frontend Preview. A one-time Production bootstrap used `--skip-domain` after Vercel rejected a first Preview deployment; the owner explicitly approved it. | Preview verification only; no domain alias, backend, Neon, real data or production release. | SD-039, `frontend/vercel.json`, `DEVELOPMENT-STATUS.md` |
 
 ### Latest handoff (11 December 2026)
 
-- Branch `feature/marketing-ux-refinement`; Sprint 6 SD-026–029 and SD-021 remain `En revue`. Marketing SD-011/012 are extended for visual review. SD-013/014 and Sprint 4 portfolio 3D remain open. Stop before Sprint 7.
+- Current branch `feature/vercel-public-preview`; deployment used the uncommitted local working tree and the Vercel project has no Git connection. No commit was created. Sprint 6 SD-026–029 and SD-021 remain `En revue`; SD-013/014 and Sprint 4 portfolio 3D remain open. Stop before Sprint 7.
 - Case history migration `0006_case_history` applied by the Compose API startup to its existing demo volume. Staff transitions have an allowed graph, stale-status check, reason requirement and atomic history/audit. Digital receipt requires a finalized STL. Dentist list and detail enforce clinic membership; staff dashboard counts use current case records. Private synthetic upload/download is available in submission and detail.
 - Marketing checks: frontend and backend builds passed; Compose rebuilt on existing volumes and migration `0007_service_photos` applied. Catalog API test passed 1/1, focused frontend component tests 5/5, Chrome marketing journeys 2/2 at 375/768/1440 px. Screenshots in `docs/screenshots/marketing/` were inspected. Two published synthetic `e2e-marketing-*` services from earlier test attempts were archived through the staff API. No full regression suite was repeated.
 - Owner reports Google sign-in restored and Docker working. Only local demo configuration was used; no secrets, real patient data, production mutation, real email, or remote PR. Source 100 MB STL stays locally in ignored `brand/models/originals/`; the reproducible 5 MB optimized copy and CC BY 3.0 attribution are public. Equipment photo rights and exact models require lab confirmation before production.
 - 11 Dec correction: owner could not see the earlier camera orbit. The viewer now rotates the cast mesh itself at 0.16 rad/s (about one turn in 39 seconds); reset restores its starting angle, manual camera controls remain, and reduced-motion preference stops rotation. Frontend build and focused Chrome homepage test passed 1/1 against the restarted Compose frontend. Actual model screenshots three seconds apart in `docs/screenshots/marketing/model-turn-*.png` were visually inspected and show a clear change in angle. The earlier screenshot-buffer inequality alone was insufficient evidence.
-- Next: owner reviews marketing visuals and image rights; Sprint 7 remains untouched.
+- Vercel SD-039 partial result: [protected Preview](https://selmidental-preview-dxiqrytat-selmi-dental.vercel.app/) is READY with Angular/Node 22.x and the public-only preview build. `vercel inspect` confirmed `target=preview`; authenticated `vercel curl` returned HTTP 200 for `/`, `/laboratoire` and `/services/zirconia`. Direct unauthenticated access redirects to Vercel SSO and responses carry `X-Robots-Tag: noindex`. The first required Production bootstrap used `--skip-domain`; it has no production alias. Vercel `curl` created a persistent Protection Bypass for Automation secret; its value was not exposed or recorded, and it can be revoked in Deployment Protection settings. The frontend is static with preview catalog data; no API, Neon, R2 or email integration is configured. SD-039 remains `En cours`.
+- Focused deployment checks: local `npm run build:preview` passed; `npm test -- --include=src/app/catalog.spec.ts` passed 2/2; Playwright on the built bundle verified French/English, the service route and no horizontal overflow at 375 px. Vercel's remote Preview build passed.
+- Next: owner reviews the protected Preview and marketing visuals/image rights; resolve the access and cloud-integration gates before considering SD-039 complete. Sprint 7 remains untouched.

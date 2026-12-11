@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from './locale';
 import { CatalogList } from './catalog-list';
 import { HeroModel } from './hero-model';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'sd-lab-overview', standalone: true,
@@ -15,7 +16,11 @@ import { HeroModel } from './hero-model';
           <h1 id="tagline">{{ locale.copy().title }}<br>{{ locale.copy().detail }}</h1>
           <p class="home-hero-lead">{{ locale.copy().introduction }}</p>
           <div class="hero-actions">
-            <a class="hero-primary" routerLink="/rendez-vous">{{ locale.language() === 'fr' ? 'Demander un rendez-vous' : 'Request an appointment' }} <span aria-hidden="true">↗</span></a>
+            @if (publicPreview) {
+              <a class="hero-primary" routerLink="/laboratoire">{{ locale.language() === 'fr' ? 'Découvrir le laboratoire' : 'Discover the laboratory' }} <span aria-hidden="true">↗</span></a>
+            } @else {
+              <a class="hero-primary" routerLink="/rendez-vous">{{ locale.language() === 'fr' ? 'Demander un rendez-vous' : 'Request an appointment' }} <span aria-hidden="true">↗</span></a>
+            }
             <a class="hero-secondary" href="#services">{{ locale.copy().services }} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -43,4 +48,4 @@ import { HeroModel } from './hero-model';
     </section>
   `,
 })
-export class LabOverview { readonly locale = inject(LanguageService); }
+export class LabOverview { readonly locale = inject(LanguageService); readonly publicPreview = environment.publicPreview; }

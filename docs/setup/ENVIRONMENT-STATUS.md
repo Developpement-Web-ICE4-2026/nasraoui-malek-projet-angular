@@ -12,7 +12,7 @@ Audit on 2026-12-10, Windows PowerShell. The selected project directory is trust
 | Browser | Chrome and Edge executables found. Playwright driver 1.65.2 installed for browser verification. |
 | Docker / Compose / WSL | Unavailable. The six-service Compose setup is awaiting a clean Docker-host run. |
 | PostgreSQL | Native PostgreSQL 17.12, loopback port 5433. Prisma 7.10.1 successfully migrated and queried the local database. |
-| Neon / Vercel CLI | Neon 9.15.3 and Vercel 68.9.0 installed. Neon read the requested project, and Vercel authenticated and listed one team. |
+| Neon / Vercel CLI | Neon 9.15.3 and Vercel 68.9.0 installed. Neon development SQL smoke check returned 1; Vercel project `selmidental-preview` has a protected frontend Preview. |
 | GitHub CLI | Unavailable on PATH. The local Git and board workflows remain usable. |
 
 The 22.x Angular compatibility table accepts Node 22.22.3 or newer in the 22.x line, TypeScript 6.0.x and RxJS 7.4 or newer in the 7.x line. The selected NestJS core manifest requires Node 20 or newer. [Angular compatibility](https://angular.dev/reference/versions) · [NestJS package metadata](https://registry.npmjs.org/@nestjs/core/12.6.3)
@@ -27,7 +27,7 @@ The project-local `.codex/config.toml` contains the following five entries. `cod
 |---|---|---|
 | GitHub | Hosted MCP, repository-scoped PAT environment variable, read-only header | Supply the PAT locally after the org invitation. No repository access verified. |
 | Neon | Hosted MCP, read-only URL. Neon CLI and SQL access to the development branch verified. | Codex MCP still reports signed out. Run `codex mcp login neon` to authorize the separate MCP session. |
-| Vercel | Hosted MCP, inspection tools only. Vercel CLI team listing succeeded. | The Codex MCP OAuth callback timed out. Run `codex mcp login vercel` from the trusted folder and leave the terminal open until success. |
+| Vercel | Hosted MCP, inspection tools only. CLI project and protected Preview verified. | The Codex MCP OAuth callback timed out. Run `codex mcp login vercel` from the trusted folder and leave the terminal open until success. |
 | Playwright | Pinned Microsoft MCP 0.0.86, headless Chrome, isolated profile. Local MCP initialization succeeded and listed 25 tools. | No cloud account required. |
 | Context7 | Hosted MCP at `https://mcp.context7.com/mcp`. Anonymous initialization and listing both documentation tools succeeded. | Optional authenticated access via `codex mcp login context7`. |
 
@@ -52,5 +52,5 @@ The normal API start command uses the separate local settings in `backend/.env.l
 - The development PC serves the Angular production bundle on loopback port 4200. Nest listens on 5000 and PostgreSQL on 5433. The Angular CLI development server also starts through `npm start` in `frontend`. Local Git and the five-state backlog support the course workflow.
 - Install and start Docker Desktop with Linux containers and the WSL 2 backend for PostgreSQL, MinIO and Mailpit. Verify `docker version`, `docker compose version` and `docker info` in a new terminal. These services are planned for SD-007/008. [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 - GitHub CLI is optional for local development. For later course Projects work install with `winget install --id GitHub.cli --exact`, open a new terminal and run `gh auth login`. [GitHub CLI](https://github.com/cli/cli#installation)
-- Neon, Vercel and Cloudflare accounts exist. R2 bucket provisioning, course GitHub access, Resend, Google OAuth and domain registration remain pending. Domain registration, cloud deployment, actual email delivery and production migrations have separate approval gates.
+- Neon, Vercel and Cloudflare accounts exist. The Vercel Preview is SSO-protected and frontend-only; the API/Neon connection, R2 bucket provisioning, course GitHub access, Resend and domain registration remain pending. Domain registration, public access, actual email delivery and production migrations have separate approval gates.
 - The laboratory still needs to confirm equipment models, publication rights, actual contact details and proposed booking defaults. Obtain legal and hosting review before using identifiable health data.

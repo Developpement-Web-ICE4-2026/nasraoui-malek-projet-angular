@@ -1,6 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, Pipe, PipeTransform, inject } from '@angular/core';
 import type { Locale } from './locale';
+import { HttpErrorResponse } from '@angular/common/http';
+import { of, throwError } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface CatalogEntry {
   slug: string;
@@ -9,6 +12,11 @@ export interface CatalogEntry {
   coverPhoto?: string | null;
   galleryPhotos?: string[];
 }
+
+const previewCatalog: CatalogEntry[] = [{
+  slug: 'zirconia', titleFr: 'Prothèses en zircone', titleEn: 'Zirconia prostheses',
+  coverPhoto: 'milling-machine', galleryPhotos: ['resin-printer-1', 'intraoral-scanner'],
+}];
 
 export const servicePhotos = [
   { id: 'milling-machine', fr: 'Usinage numérique', en: 'Digital milling' },
@@ -44,10 +52,15 @@ export class CatalogService {
   private readonly http = inject(HttpClient);
 
   list() {
+    if (environment.publicPreview) return of(previewCatalog);
     return this.http.get<CatalogEntry[]>('/api/v1/services');
   }
 
   detail(slug: string) {
+    if (environment.publicPreview) {
+      const service = previewCatalog.find(item => item.slug === slug);
+      return service ? of(service) : throwError(() => new HttpErrorResponse({ status: 404 }));
+    }
     return this.http.get<CatalogEntry>(`/api/v1/services/${encodeURIComponent(slug)}`);
   }
 

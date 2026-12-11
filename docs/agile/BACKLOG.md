@@ -464,7 +464,7 @@ Inspect approved development infrastructure and verify compatibility before prev
 
 Acceptance: Approved cloud resources only; synthetic data; storage and email adapters.
 Dependencies: SD-008.
-Evidence: Neon development branch linked with verified expiry and SELECT 1. Vercel CLI read one team. Cloud deployment awaits approval.
+Evidence: Neon development branch previously returned SELECT 1. Vercel project selmidental-preview has a READY, SSO-protected frontend Preview (https://selmidental-preview-dxiqrytat-selmi-dental.vercel.app/); production bootstrap has no domain alias. No backend/Neon, storage or email integration; remains En cours.
 
 ### SD-040 — Complete README and requirement traceability
 

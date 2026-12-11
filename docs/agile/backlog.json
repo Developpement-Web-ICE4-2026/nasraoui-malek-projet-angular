@@ -740,13 +740,13 @@
     "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-039",
+    "branch": "feature/vercel-public-preview",
     "description": "Inspect approved development infrastructure and verify compatibility before preview.",
     "estimate_points": 3,
     "dependencies": [
       "SD-008"
     ],
-    "evidence": "Neon development branch linked with verified expiry and SELECT 1. Vercel CLI read one team. Cloud deployment awaits approval."
+    "evidence": "Neon development branch previously returned SELECT 1. Vercel project selmidental-preview has a READY, SSO-protected frontend Preview (https://selmidental-preview-dxiqrytat-selmi-dental.vercel.app/); production bootstrap has no domain alias. No backend/Neon, storage or email integration; remains En cours."
   },
   {
     "id": "SD-040",

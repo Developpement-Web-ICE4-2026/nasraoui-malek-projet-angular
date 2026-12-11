@@ -5,6 +5,7 @@
   "scripts": {
     "start": "ng serve --host 127.0.0.1",
     "build": "ng build",
+    "build:preview": "ng build --configuration preview",
     "test": "ng test --watch=false",
     "e2e": "playwright test"
   },

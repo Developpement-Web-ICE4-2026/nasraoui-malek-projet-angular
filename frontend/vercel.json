@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "angular",
+  "buildCommand": "npm run build:preview",
+  "outputDirectory": "dist/selmidental/browser",
+  "rewrites": [
+    { "source": "/laboratoire", "destination": "/index.html" },
+    { "source": "/services/:slug", "destination": "/index.html" }
+  ]
+}
