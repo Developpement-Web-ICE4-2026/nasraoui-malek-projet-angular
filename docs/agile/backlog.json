@@ -267,7 +267,7 @@
     "title": "Google identity and local demo login",
     "user_story": "As a user I want secure login",
     "acceptance_criteria": "Server verifies token; demo only local; auth tests",
-    "status": "En cours",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-015-018-auth",
@@ -277,7 +277,7 @@
       "SD-006",
       "SD-007"
     ],
-    "evidence": "Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. Google Identity Services popup button is implemented on /connexion. On 11 Dec 2026 the owner-supplied client ID and selected owner email were added only to ignored backend/.env.local; API config reports Google enabled, button rendered at localhost:4200 and API readiness returned HTTP 200 after restart. Owner's real popup attempt returned Google Error 400: origin_mismatch. Add exact authorized JavaScript origin http://localhost:4200 in Google Cloud, then retry. The selected account receives ADMIN only after successful verified sign-in."
+    "evidence": "Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested with locally generated keys. Google Identity Services popup is implemented on /connexion. On 11 Dec 2026 the owner-supplied client ID and selected owner email were added only to ignored backend/.env.local. Owner reports that real Google sign-in now succeeds and appointment booking works. Previously verified: API config reports Google enabled, sign-in button renders at localhost:4200, API readiness HTTP 200, and the 19-test Chrome suite passed. Marked En revue for owner/course review; real Mailpit delivery remains unverified because Docker is unavailable."
   },
   {
     "id": "SD-016",

@@ -2,7 +2,7 @@
 
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
-> Baseline: Sprint 5 handoff from 10 December 2026, reconciled against the live branch/backlog on 11 December. Historical implementation and test results below are reported by prior runs; this session verified the configured OAuth API response and rendered Google button, but did not complete a real Google sign-in.
+> Baseline: Sprint 5 handoff from 10 December 2026, reconciled with owner confirmation on 11 December. Historical implementation/test results below are reported by prior runs; the owner now confirms real Google sign-in and appointment booking work.
 
 ## 1. Project and scope
 
@@ -33,9 +33,9 @@
 
 ## 3. Latest confirmed backlog snapshot
 
-**14 / 44 issues (31.8%) have passed local technical acceptance checks and are `En revue`** (equal-task count, not effort or formal completion).
+**15 / 44 issues (34.1%) have passed local technical acceptance checks or owner-confirmed manual checks and are `En revue`** (equal-task count, not effort or formal completion).
 
-Current milestone: **Sprint 5 — Booking**, started 2026-12-10 at the owner's request on branch `feature/sd-022-025-booking` (branched from the unmerged Sprint 3 branch). SD-022–025 in review. Sprint 4 skipped for now (owner: "skip the 3D parts"): SD-019/020/021 stay in `Backlog`. Sprint 3: SD-015 has a configured local Google client ID; real Google sign-in remains unverified. Sprint 2: SD-013/014 still in `Backlog`.
+Current milestone: **Sprint 5 — Booking**, started 2026-12-10 at the owner's request on branch `feature/sd-022-025-booking` (branched from the unmerged Sprint 3 branch). SD-022–025 in review; the owner confirms OAuth and appointment booking work. Real Mailpit delivery remains unverified because Docker is unavailable. Sprint 4 skipped for now (owner: "skip the 3D parts"): SD-019/020/021 stay in `Backlog`. Sprint 3: SD-015 is in review after owner-confirmed Google sign-in. Sprint 2: SD-013/014 still in `Backlog`.
 
 | Issue | Work | Latest reported status / evidence |
 |---|---|---|
@@ -53,7 +53,7 @@ Current milestone: **Sprint 5 — Booking**, started 2026-12-10 at the owner's r
 | SD-012 | Services CRUD | En revue — published public catalog and protected local staff create/update/archive, bilingual forms; database-backed tests. Verify/document delete semantics for academic CRUD. Last reported commit `c2e1e95`, branch `feature/sd-012-public-catalog`. |
 | SD-013 | Technology showcase and CRUD | Backlog — deferred when Sprint 3 started; still open. |
 | SD-014 | Contact form and acknowledgment | Backlog — deferred when Sprint 3 started; still open. |
-| SD-015 | Google identity and local demo login | En cours — DB-backed local login/registration, scrypt, 429 throttling, local-only; server Google ID-token verifier tested with local keys. On 11 Dec the owner-supplied client ID and selected owner email were saved only in ignored `backend/.env.local`; API config confirms Google enabled and button renders at `/connexion` on `localhost:4200`. Owner's real popup attempt returned `Error 400: origin_mismatch`, confirming the Google Cloud OAuth client's authorized JavaScript origin needs correction to exact `http://localhost:4200`. Selected account becomes ADMIN only after verified sign-in succeeds. |
+| SD-015 | Google identity and local demo login | En revue — DB-backed local login/registration, scrypt, 429 throttling, local-only; server Google ID-token verifier tested with local keys. Owner reports real Google sign-in works. Client ID and selected owner email remain only in ignored `backend/.env.local`. |
 | SD-016 | Roles and client verification | En revue — USER default, verification request, staff approve/reject → CLIENT, ADMIN-only role changes (no ADMIN grant, no self-change), audit events. |
 | SD-017 | Guards and interceptors | En revue — Angular `roleGuard`, token + 401 session interceptors; API `SessionGuard`/`@Authorize` with 401/403. |
 | SD-018 | Clinic and profile management | En revue — `/compte` page, own-clinic API, membership check on `/clinics/:id` (IDOR test), Tunisian postal/phone validators. |
@@ -126,7 +126,7 @@ Use the current README for startup commands. Servers must be running; these URLs
 | Neon | Project `raspy-bar-86741297`, org `org-soft-sky-16702639`. Development branch `selmidental-dev` returned `SELECT 1`; reported expiration **17 Dec 2026 20:20 Tunis time**. Verify/extend or recreate a development branch if needed; local API still uses local DB. |
 | Vercel | CLI authenticated and read one team; hosted MCP OAuth and deployment pending. |
 | Cloudflare R2 | Account created; storage integration not verified. |
-| Resend / Google Cloud | Resend integration is pending. Google client ID and selected owner email are configured only in ignored `backend/.env.local`. API reports Google enabled and the GIS button renders at `http://localhost:4200/connexion`. Owner's real attempt returned `Error 400: origin_mismatch`; add exact authorized JavaScript origin `http://localhost:4200` to the Google Cloud OAuth web client, save, wait for propagation, then retry. The selected account receives ADMIN only after verified Google sign-in succeeds. |
+| Resend / Google Cloud | Resend integration is pending. Owner confirms Google sign-in works; client ID and selected admin email remain only in ignored `backend/.env.local`. No current Google OAuth blocker reported. |
 | Domain | Not purchased; defer. |
 | Lab approvals | Workflow, booking assumptions, equipment/photo rights, privacy and commercial cloud arrangements before real launch. |
 
@@ -143,8 +143,8 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 1. Owner review of Sprint 5 on branch `feature/sd-022-025-booking` (includes Sprint 3 commits) and of Sprint 3 itself.
 1b. Lab to confirm booking assumptions: 24 h hold, 3 open requests per user, staff reschedule = confirmed new time (no dentist acceptance step), durations 15–240 min.
-2. SD-015: client ID, selected owner email, and button are configured locally. Google returned `Error 400: origin_mismatch`; add `http://localhost:4200` (origin only, no path) under the OAuth client's Authorized JavaScript origins in Google Cloud and save. Retry at `http://localhost:4200/connexion`, explicitly select the intended ADMIN account, and verify it lands in the admin workspace. If access is then blocked, add that account to OAuth consent-screen Test users. Move SD-015 to `En revue` only after a real Google round-trip.
-3. Finish Sprint 2: SD-013 (technology CRUD) and SD-014 (contact form, Mailpit/outbox).
+2. SD-015 is in `En revue` on owner confirmation of successful OAuth; verify the selected Google account's role on the staff workspace if not already confirmed.
+3. Finish deferred Sprint 2: SD-013 (technology showcase CRUD), then SD-014 (contact form and acknowledgment).
 4. Sprint 6 (SD-026–029, dental cases) or, when the owner wants, Sprint 4 without/with the 3D parts (SD-019 portfolio CRUD and SD-021 storage do not require the STL viewer SD-020).
 4b. When Docker is available: verify Mailpit receives the booking emails (SD-025) as part of SD-008/SD-038.
 5. On 11 Dec, frontend port 4200 and API port 5000 were verified live; the API was restarted to read the owner-supplied client ID. Browser testing must use `localhost:4200` for Google origin matching.
@@ -190,12 +190,12 @@ Use the current README for startup commands. Servers must be running; these URLs
 | 2026-12-10 | Playwright ports configurable (`E2E_WEB_PORT`, `E2E_API_PORT`); proxy is now `proxy.e2e.conf.mjs`. | Earlier dev servers were blocking the default ports. | `frontend/playwright.config.ts` |
 | 2026-12-11 | Owner-supplied Google OAuth client ID saved only in ignored `backend/.env.local`; API restarted and config endpoint/button verified. | Enable real Google sign-in without committing local configuration. | SD-015, `backend/.env.local` |
 | 2026-12-11 | Real Google popup returned `Error 400: origin_mismatch` from `http://localhost:4200`. | Correct the Authorized JavaScript origins on the Google Cloud OAuth web client before retry. | SD-015, `context.md` |
+| 2026-12-11 | Owner confirmed Google OAuth and appointment booking work; SD-015 moved to `En revue`. | Update status after successful manual browser flow; keep Mailpit/Docker verification explicitly pending. | SD-015, SD-022–025, `context.md` |
 
 ### Latest handoff
 
 - Branch `feature/sd-022-025-booking`, HEAD `9b08d70`. Migration `0003_booking_outbox` applied to the local DB.
-- In review: SD-006, 007, 009, 010, 011, 012, 016, 017, 018, 022, 023, 024, 025, 035 (14/44). In progress: SD-015 (Google blocked). SD-036 partially covered by the booking tests.
-- SD-015 update (11 Dec): client ID and selected owner email configured locally; API `/api/v1/auth/config` reports Google enabled, GIS button rendered at `/connexion`, readiness is HTTP 200. Real popup returned `Error 400: origin_mismatch`; exact Google Cloud origin fix is `http://localhost:4200`. No successful Google login yet.
-- Next: owner adds/saves the exact authorized JavaScript origin, retries sign-in, and verifies ADMIN role; after that review Sprint 5 → continue deferred SD-013/014 or the next agreed sprint.
-- Blockers: Google Cloud authorized origin fix and real OAuth round-trip, Docker runtime (also needed to verify Mailpit), GitHub access, provider integrations, lab confirmations.
+- In review: SD-006, 007, 009, 010, 011, 012, 015, 016, 017, 018, 022, 023, 024, 025, 035 (15/44). Owner confirms OAuth and appointment booking work; Mailpit runtime remains unverified. SD-036 is partially covered by booking tests.
+- Next: finish deferred SD-013/014, then prioritize SD-019 portfolio CRUD and SD-021 storage; STL viewer SD-020 remains deferred by owner preference. Verify Docker acceptance when a Docker-capable host is available.
+- Blockers: Docker runtime (also needed to verify Mailpit), GitHub access, provider integrations and lab confirmations.
 - Local DB contains fictional `e2e-*@example.local` accounts and canceled demo appointments created by browser tests.

@@ -4,8 +4,8 @@ Local board for **Suivi du projet - SelmiDental**. Estimates are relative story 
 
 - **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-026, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-015, SD-039
-- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-008, SD-039
+- **En revue** · SD-006, SD-007, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -176,7 +176,7 @@ Dependencies: SD-009, SD-010.
 
 ### SD-015 — Google identity and local demo login
 
-Sprint 3 | P0 | Auth | En cours | 5 points
+Sprint 3 | P0 | Auth | En revue | 5 points
 
 As a user I want secure login.
 
@@ -184,7 +184,7 @@ Identify returning users and isolate demo access by environment.
 
 Acceptance: Server verifies token; demo only local; auth tests.
 Dependencies: SD-006, SD-007.
-Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested only with locally generated keys. Google Identity Services popup button is implemented on /connexion. On 11 Dec 2026 the owner-supplied client ID and selected owner email were added only to ignored backend/.env.local; API config reports Google enabled, button rendered at localhost:4200 and API readiness returned HTTP 200 after restart. Owner's real popup attempt returned Google Error 400: origin_mismatch. Add exact authorized JavaScript origin http://localhost:4200 in Google Cloud, then retry. The selected account receives ADMIN only after successful verified sign-in.
+Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested with locally generated keys. Google Identity Services popup is implemented on /connexion. On 11 Dec 2026 the owner-supplied client ID and selected owner email were added only to ignored backend/.env.local. Owner reports that real Google sign-in now succeeds and appointment booking works. Previously verified: API config reports Google enabled, sign-in button renders at localhost:4200, API readiness HTTP 200, and the 19-test Chrome suite passed. Marked En revue for owner/course review; real Mailpit delivery remains unverified because Docker is unavailable.
 
 ### SD-016 — Roles and client verification
 
