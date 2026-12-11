@@ -69,7 +69,7 @@ enum CaseInputKind {
   DIGITAL
 }
 
-/// Initial submission only. Production transitions are introduced by SD-027.
+/// Production status is constrained by migration 0006 and the server transition graph.
 model DentalCase {
   id            String        @id @default(uuid())
   code          String        @unique
@@ -87,10 +87,24 @@ model DentalCase {
   creator       User          @relation(fields: [creatorId], references: [id], onDelete: Restrict)
   service       Service       @relation(fields: [serviceId], references: [slug], onDelete: Restrict)
   files         MediaFile[]
+  events        CaseStatusHistory[]
 
   @@index([clinicId, createdAt])
   @@index([creatorId, createdAt])
   @@index([status, dueAt])
+}
+
+model CaseStatusHistory {
+  id         String     @id @default(uuid())
+  caseId     String
+  actorId    String
+  fromStatus String?
+  toStatus   String
+  note       String?
+  at         DateTime   @default(now()) @db.Timestamptz(3)
+  dentalCase DentalCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, at])
 }
 
 /// Uploads are quarantined until validated; only immutable finalized objects can be downloaded.

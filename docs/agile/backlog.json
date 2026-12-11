@@ -481,7 +481,7 @@
     "title": "Create dental case from physical or digital inputs",
     "user_story": "As a client I want to submit work",
     "acceptance_criteria": "Unique code, deadline, required fields, own clinic only, attachments private",
-    "status": "En cours",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-026",
@@ -492,7 +492,7 @@
       "SD-018",
       "SD-021"
     ],
-    "evidence": "11 Dec 2026: Sprint 6 started on feature/sd-026-case-submission. Completed first slice: migration 0004_case_submission; POST /cases and authorized GET /cases/:id; unique server code, required material/reference/instructions, physical/digital input, future deadline, own-clinic enforcement (staff may submit for a clinic), atomic case.requested audit. FR/EN CaseSubmission component on /compte for CLIENT, with validation and confirmation. Backend test:cases 1/1; focused Angular tests 2/2; both builds; targeted Chrome flow 1/1 at 375/768/1440 passed. Screenshots docs/screenshots/cases/. NOT DONE: private attachments depend on deferred SD-021; upload fields rejected, no scan claimed received. SD-027 transitions, SD-028 portal and SD-029 dashboard remain Backlog. Local implementation commit ff90788; no remote PR/publication."
+    "evidence": "11 Dec 2026: authorized clinic case creation and bilingual submission; integrated SD-021 private upload and download in the case UI. Focused Compose Chrome flow passed with synthetic PDF, case portal and staff transition. Case API suite passed 1/1. Owner/course review pending; no real patient data."
   },
   {
     "id": "SD-027",
@@ -502,7 +502,7 @@
     "title": "Case status transitions and history",
     "user_story": "As staff I want to track production",
     "acceptance_criteria": "Server validates transitions; rework; history actor/time; no unauthorized changes",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-027",
@@ -511,7 +511,7 @@
     "dependencies": [
       "SD-026"
     ],
-    "evidence": ""
+    "evidence": "11 Dec 2026: migration 0006 expands status constraint and backfills creation history from real timestamps. Server transition graph, stale-status lock, reason validation, digital STL gate and atomic history/audit. Focused case API suite 1/1 passed, including race and unauthorized transition checks; Chrome staff transition passed. Owner/course review pending."
   },
   {
     "id": "SD-028",
@@ -521,7 +521,7 @@
     "title": "Dentist portal with case list and detail",
     "user_story": "As a client I want to track orders",
     "acceptance_criteria": "Route :id, filters with Signals, no cross-client access",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-028",
@@ -531,7 +531,7 @@
       "SD-026",
       "SD-027"
     ],
-    "evidence": ""
+    "evidence": "11 Dec 2026: clinic-scoped GET /cases, /dossiers list with Signal status filter, /dossiers/:id detail with timeline and private files. Cross-clinic list/detail checks passed in focused API suite; Chrome dentist flow passed and portal screenshot inspected. Owner/course review pending."
   },
   {
     "id": "SD-029",
@@ -541,7 +541,7 @@
     "title": "Staff dashboard and deadline pipe",
     "user_story": "As staff I want to identify late work",
     "acceptance_criteria": "Actual counts, custom remaining-time pipe, status filters, loading/error states",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-029",
@@ -550,7 +550,7 @@
     "dependencies": [
       "SD-027"
     ],
-    "evidence": ""
+    "evidence": "11 Dec 2026: /admin/dossiers dashboard computes active, overdue and ready counts from authorized case records; Signal status filter, loading/error/empty states and CaseRemainingPipe. Chrome staff dashboard and transition flow passed; screenshot inspected. Owner/course review pending."
   },
   {
     "id": "SD-030",

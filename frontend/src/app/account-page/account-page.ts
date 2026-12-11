@@ -106,6 +106,7 @@ import { CaseSubmission } from '../case-submission/case-submission';
           }
         </div>
         @if (user.role === 'CLIENT' && clinicId()) {
+          <p><a class="text-button" routerLink="/dossiers">{{ locale.language() === 'en' ? 'Track my cases' : 'Suivre mes dossiers' }}</a></p>
           <sd-case-submission [clinicId]="clinicId()" [clinicName]="clinicName()" />
         }
       </section>

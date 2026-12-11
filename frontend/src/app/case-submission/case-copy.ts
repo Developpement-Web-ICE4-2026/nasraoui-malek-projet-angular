@@ -2,7 +2,7 @@ export const caseCopy = {
   fr: {
     title: 'Confier un travail au laboratoire', intro: 'Préparez une demande pour votre cabinet. Le laboratoire doit encore la valider et confirmer le délai.',
     clinic: 'Cabinet destinataire', demo: 'Démonstration : utilisez uniquement des références et consignes fictives, sans données de patient.',
-    files: 'Le dépôt de fichiers n’est pas encore disponible. Une demande numérique est enregistrée sans scan joint.',
+    files: 'Après l’enregistrement, joignez vos fichiers fictifs dans l’espace privé du dossier.',
     loading: 'Chargement des prestations…', loadError: 'Impossible de charger les prestations. Réessayez.', retry: 'Réessayer',
     empty: 'Aucune prestation n’est disponible. Réessayez après sa publication par le laboratoire.',
     service: 'Prestation', choose: 'Choisir une prestation', reference: 'Référence du dossier',
@@ -23,7 +23,7 @@ export const caseCopy = {
   en: {
     title: 'Send work to the laboratory', intro: 'Prepare a request for your clinic. The laboratory still needs to review it and confirm the deadline.',
     clinic: 'Clinic', demo: 'Demo: use fictional references and instructions only, with no patient data.',
-    files: 'File uploads are not available yet. A digital request is recorded without an attached scan.',
+    files: 'After saving, attach your synthetic files in the private case workspace.',
     loading: 'Loading services…', loadError: 'Services could not be loaded. Try again.', retry: 'Try again',
     empty: 'No services are available. Try again after the laboratory publishes one.',
     service: 'Service', choose: 'Choose a service', reference: 'Case reference',

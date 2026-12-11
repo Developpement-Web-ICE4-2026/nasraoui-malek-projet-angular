@@ -13,6 +13,8 @@ import { LabOverview } from './app/lab-overview';
 import { ServiceManagement } from './app/service-management/service-management';
 import { SignIn } from './app/sign-in/sign-in';
 import { UserManagement } from './app/user-management/user-management';
+import { CaseBoard } from './app/case-board';
+import { CaseDetailPage } from './app/case-detail';
 
 bootstrapApplication(App, {
   providers: [provideHttpClient(withInterceptors([authInterceptor, sessionErrorInterceptor])), provideRouter([
@@ -22,10 +24,14 @@ bootstrapApplication(App, {
     { path: 'connexion', component: SignIn },
     { path: 'admin/login', redirectTo: 'connexion' },
     { path: 'compte', component: AccountPage, canActivate: [authGuard] },
+    { path: 'dossiers', component: CaseBoard, canActivate: [roleGuard('CLIENT')] },
+    { path: 'dossiers/:id', component: CaseDetailPage, canActivate: [roleGuard('CLIENT')] },
     { path: 'rendez-vous', component: BookingPage, canActivate: [roleGuard('USER', 'CLIENT')] },
     { path: 'admin/services', component: ServiceManagement, canActivate: [staffGuard] },
     { path: 'admin/rendez-vous', component: AppointmentManagement, canActivate: [staffGuard] },
     { path: 'admin/utilisateurs', component: UserManagement, canActivate: [staffGuard] },
+    { path: 'admin/dossiers', component: CaseBoard, canActivate: [staffGuard] },
+    { path: 'admin/dossiers/:id', component: CaseDetailPage, canActivate: [staffGuard] },
     { path: '**', redirectTo: '' },
   ], withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }))],
 }).catch(error => console.error(error));

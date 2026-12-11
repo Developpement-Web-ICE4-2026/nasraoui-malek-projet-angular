@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-026, SD-039
-- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-039
+- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -306,7 +306,7 @@ Evidence: EmailOutbox with unique eventKey (idempotent enqueue in the same trans
 
 ### SD-026 — Create dental case from physical or digital inputs
 
-Sprint 6 | P0 | Production | En cours | 8 points
+Sprint 6 | P0 | Production | En revue | 8 points
 
 As a client I want to submit work.
 
@@ -314,11 +314,11 @@ Capture case material, authorized clinic, impression type and due dates.
 
 Acceptance: Unique code, deadline, required fields, own clinic only, attachments private.
 Dependencies: SD-012, SD-018, SD-021.
-Evidence: 11 Dec 2026: Sprint 6 started on feature/sd-026-case-submission. Completed first slice: migration 0004_case_submission; POST /cases and authorized GET /cases/:id; unique server code, required material/reference/instructions, physical/digital input, future deadline, own-clinic enforcement (staff may submit for a clinic), atomic case.requested audit. FR/EN CaseSubmission component on /compte for CLIENT, with validation and confirmation. Backend test:cases 1/1; focused Angular tests 2/2; both builds; targeted Chrome flow 1/1 at 375/768/1440 passed. Screenshots docs/screenshots/cases/. NOT DONE: private attachments depend on deferred SD-021; upload fields rejected, no scan claimed received. SD-027 transitions, SD-028 portal and SD-029 dashboard remain Backlog. Local implementation commit ff90788; no remote PR/publication.
+Evidence: 11 Dec 2026: authorized clinic case creation and bilingual submission; integrated SD-021 private upload and download in the case UI. Focused Compose Chrome flow passed with synthetic PDF, case portal and staff transition. Case API suite passed 1/1. Owner/course review pending; no real patient data.
 
 ### SD-027 — Case status transitions and history
 
-Sprint 6 | P0 | Production | Backlog | 5 points
+Sprint 6 | P0 | Production | En revue | 5 points
 
 As staff I want to track production.
 
@@ -326,10 +326,11 @@ Record allowed production and rework steps and an attributable history.
 
 Acceptance: Server validates transitions; rework; history actor/time; no unauthorized changes.
 Dependencies: SD-026.
+Evidence: 11 Dec 2026: migration 0006 expands status constraint and backfills creation history from real timestamps. Server transition graph, stale-status lock, reason validation, digital STL gate and atomic history/audit. Focused case API suite 1/1 passed, including race and unauthorized transition checks; Chrome staff transition passed. Owner/course review pending.
 
 ### SD-028 — Dentist portal with case list and detail
 
-Sprint 6 | P0 | Production | Backlog | 5 points
+Sprint 6 | P0 | Production | En revue | 5 points
 
 As a client I want to track orders.
 
@@ -337,10 +338,11 @@ Present an authorized case list and a routable timeline.
 
 Acceptance: Route :id, filters with Signals, no cross-client access.
 Dependencies: SD-026, SD-027.
+Evidence: 11 Dec 2026: clinic-scoped GET /cases, /dossiers list with Signal status filter, /dossiers/:id detail with timeline and private files. Cross-clinic list/detail checks passed in focused API suite; Chrome dentist flow passed and portal screenshot inspected. Owner/course review pending.
 
 ### SD-029 — Staff dashboard and deadline pipe
 
-Sprint 6 | P0 | Production | Backlog | 3 points
+Sprint 6 | P0 | Production | En revue | 3 points
 
 As staff I want to identify late work.
 
@@ -348,6 +350,7 @@ Compute staff workload and deadline indicators from current records.
 
 Acceptance: Actual counts, custom remaining-time pipe, status filters, loading/error states.
 Dependencies: SD-027.
+Evidence: 11 Dec 2026: /admin/dossiers dashboard computes active, overdue and ready counts from authorized case records; Signal status filter, loading/error/empty states and CaseRemainingPipe. Chrome staff dashboard and transition flow passed; screenshot inspected. Owner/course review pending.
 
 ### SD-030 — Schedule collection and delivery
 

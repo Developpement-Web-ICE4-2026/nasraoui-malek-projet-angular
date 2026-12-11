@@ -2,7 +2,7 @@
 
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
-> Baseline: Sprint 6 started 11 December 2026. Existing catalog/auth/booking tests rerun; SD-026 submission slice implemented and verified. Attachments and SD-027?029 remain unfinished. Google sign-in is owner-confirmed; no fresh external OAuth round trip was performed.
+> Baseline (11 December 2026): Sprint 6 implementation is in review. Case submission, private local attachments, transitions/history, dentist portal and staff dashboard are implemented and focused checks passed. Google sign-in is restored per owner; Docker works. No 3D work or deployment was done.
 
 ## 1. Project and scope
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | D01 | Installed Angular 22.2.2, TypeScript 6.0.3, standalone components, Signals, reactive forms, HttpClient, routing and explicit `@Input`/`@Output` | Verified manifests on 11 Dec; older Angular 20 target was stale. Existing versions and lockfiles preserved. |
 | D02 | NestJS REST API, Prisma, PostgreSQL, versioned `/api/v1` and Swagger UI | Existing foundation; do not replace with a different stack. |
-| D03 | Local-first development with PostgreSQL; Docker Compose target includes MinIO and Mailpit | Professor must be able to run `docker compose up --build` without cloud credentials. Actual clean Compose run is pending. |
+| D03 | Local-first development with PostgreSQL; Docker Compose includes MinIO and Mailpit | Fresh Compose startup and smoke test passed on 11 Dec; repeat on another clean machine for course acceptance. |
 | D04 | Vercel + Neon for proposed cloud hosting, R2 object storage, Resend email | Integrate later; keep development and production isolated. Verify commercial terms and health-data requirements before launch. |
 | D05 | Google sign-in for production; local-only demo authentication during development | Four roles: ADMIN (technical), STAFF (lab operations), CLIENT (verified dentist), USER (registered visitor). Default USER; staff approval for CLIENT; privileged assignment restricted. Enforce on server. |
 | D06 | Preserve approved SD monogram and wordmark | Emerald cinematic public site; clean ivory staff/client UI. Use existing assets, not regenerated logos. Palette: #0B1F1A, #0F6B57, #8FCAB1, #F6F7F4, #0A0A0A. Manrope proposed; system sans-serif currently used as fallback. |
@@ -33,9 +33,9 @@
 
 ## 3. Latest confirmed backlog snapshot
 
-**15 / 44 issues (34.1%) are `En revue`; none is formally `Termin?`** (equal-task count, not effort). Local evidence exists, but SD-025 still lacks real Mailpit acceptance. SD-026 is now `En cours`.
+**21 / 44 issues are `En revue`; none is formally complete.** This is an equal-item count, not an effort measure. Sprint 6 issues await owner/course review.
 
-Current milestone: **Sprint 6 ? Dental cases**, started 2026-12-11 on `feature/sd-026-case-submission`, branched from Sprint 5 HEAD `ba0c19e`. SD-026 metadata submission is implemented; private attachments remain blocked by deferred SD-021. SD-027?029 remain in Backlog. Sprint 5 and Sprint 3 remain in review; Docker/Mailpit acceptance remains open. SD-013/014 and Sprint 4 are still deferred.
+Current milestone: **Sprint 6 dental cases in review** on `feature/sd-027-case-history`. SD-021 private attachments and SD-026–029 case features are implemented. Compose/Mailpit acceptance passed locally. SD-013/014 and the 3D portion of Sprint 4 remain deferred.
 
 | Issue | Work | Latest reported status / evidence |
 |---|---|---|
@@ -75,8 +75,8 @@ Other issues: consult `docs/agile/backlog.json`; do not assume completion merely
 | 2 | SD-011–014 | Marketing — 2/4 in review; SD-013/014 still open. |
 | 3 | SD-015–018 | Auth — 3/4 in review; SD-015 awaits real Google sign-in verification. |
 | 4 | SD-019–021 | Portfolio CRUD, STL viewer, object storage — skipped for now at owner's request (3D deferred); pending. |
-| 5 | SD-022–025 | Slots, booking, decisions, email adapter — 4/4 in review (Mailpit runtime pending Docker). |
-| 6 | SD-026–029 | Dental cases, history, dentist portal, deadline pipe/dashboard — pending. |
+| 5 | SD-022–025 | Slots, booking, decisions, email adapter — 4/4 in review; Mailpit runtime passed locally. |
+| 6 | SD-026–029 | Dental cases, history, dentist portal, deadline pipe/dashboard — 4/4 in review. |
 | 7 | SD-030–034 | Logistics, newsletter, analytics — pending. |
 | 8 | SD-035–039 | Quality/deployment — unit test task in review, cloud setup partial; remaining acceptance pending. |
 | 9 | SD-040–043 | README/traceability, report, defense, launch — pending. |
@@ -109,7 +109,7 @@ Use the current README for startup commands. Servers must be running; these URLs
 - After edits: both `npm run build` commands passed; backend `npm run test:cases` **1/1**; frontend `npm test -- --include=src/app/case-submission/case-submission.spec.ts` **2/2**; `npm run e2e -- e2e/cases.spec.ts` **1/1** in Chrome (ports 4230/5130), FR/EN and 375/768/1440 px.
 - Migration `0004_case_submission` applied to the verified local database. Screenshots: `docs/screenshots/cases/` (actual element captures).
 - Browser fixture initially failed (unsupported registration `locale` field); fixed fixture, focused rerun passed. An initial local-target shell check had quoting syntax error; corrected stdin check passed before migration. No failed command is counted as a pass.
-- Owner asks to minimize tests/token use: narrow reads and output; rerun only affected checks. Full regression suites were not repeated after changes. Docker unavailable; Mailpit/cloud/external OAuth not retested.
+- Owner asks to minimize tests/token use: narrow reads and output; rerun only affected checks. Full regression suites were not repeated after changes. Compose/Mailpit passed later; cloud and external OAuth were not retested in this sprint.
 
 ### Historical test results (10 December 2026, Sprint 5)
 
@@ -129,12 +129,12 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 | Item | Latest state / next action |
 |---|---|
-| Docker / WSL | Unavailable on current host; install or use another capable machine. Clean `docker compose up --build` is a mandatory academic acceptance gate. |
+| Docker / WSL | Fresh-volume Compose startup and `test/docker-smoke.mjs` passed on 11 Dec, including Mailpit delivery. Repeat on a second clean machine for course acceptance. |
 | GitHub | Professor's course-org access pending; keep local Git, local board, real feature branches and commits. |
 | Neon | Project `raspy-bar-86741297`, org `org-soft-sky-16702639`. Development branch `selmidental-dev` returned `SELECT 1`; reported expiration **17 Dec 2026 20:20 Tunis time**. Verify/extend or recreate a development branch if needed; local API still uses local DB. |
 | Vercel | CLI authenticated and read one team; hosted MCP OAuth and deployment pending. |
 | Cloudflare R2 | Account created; storage integration not verified. |
-| Resend / Google Cloud | Resend integration is pending. Owner confirms Google sign-in works; client ID and selected admin email remain only in ignored `backend/.env.local`. No current Google OAuth blocker reported. |
+| Resend / Google Cloud | Resend integration is pending. Owner reports Google sign-in restored. Keep OAuth configuration in ignored local environment files; no production OAuth recheck in this sprint. |
 | Domain | Not purchased; defer. |
 | Lab approvals | Workflow, booking assumptions, equipment/photo rights, privacy and commercial cloud arrangements before real launch. |
 
@@ -149,10 +149,8 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 ## 8. Next action
 
-1. Review the SD-026 first milestone: a verified CLIENT opens `/compte`, records a fictional physical or digital work request and receives a unique case reference. Staff creation/read is API-only in this slice.
-2. Finish SD-021 private storage before marking SD-026 complete. No file uploader, file URLs or received-scan claim is provided.
-3. Next Sprint 6 issue: SD-027 transitions/history, then SD-028 case list/detail and SD-029 dashboard. REQUESTED is the only implemented status; later migration must replace the initial status CHECK constraint.
-4. Deferred SD-013/014 and SD-019/020/021 remain open. Docker/Mailpit clean acceptance still needs a Docker-capable host.
+1. Review the implemented Sprint 6 flow and focused evidence; do not mark issues formally complete until owner/course review.
+2. Keep SD-013/014 and SD-019/020 deferred. Stop before Sprint 7 or 3D work.
 
 ## 9. Where to read and what to update
 
@@ -199,10 +197,10 @@ Use the current README for startup commands. Servers must be running; these URLs
 | 2026-12-11 | Started Sprint 6 with SD-026 submission only; uploads remain unavailable pending SD-021. | Owner requested Sprint 6; preserve deferred storage boundary and report partial acceptance honestly. | SD-026, case API/form, context/backlog |
 | 2026-12-11 | Minimize repeated tests and large tool outputs. | Owner requested lower token use; initial regression checks passed. | Session workflow and test evidence |
 
-### Latest handoff
+### Latest handoff (11 December 2026)
 
-- Branch `feature/sd-026-case-submission`, based on `ba0c19e`; migration `0004_case_submission` applied locally. Implementation commit `ff90788`; detailed evidence in DEVELOPMENT-STATUS.md.
-- Completed in this milestone: schema/API, clinic ownership checks, validation, creation audit, bilingual submission form, focused tests and screenshots. SD-026 remains `En cours` because attachments are missing; SD-027?029 are unstarted. No new item marked Termin?.
-- Earlier review count remains 15/44. Baseline tests were rerun; external OAuth remains owner-confirmed only. Real Mailpit/Docker acceptance is still missing.
-- Next: SD-027; resolve SD-021 before final SD-026 acceptance. No cloud resources, deployment or remote PR created.
-- Local DB contains fictional browser-test accounts, canceled demo appointments and two demo case requests; API-test fixtures clean themselves up. Never load real patient data.
+- Branch `feature/sd-027-case-history`; SD-026, SD-027, SD-028 and SD-029 moved to `En revue` in `backlog.json` after implementation. SD-021 was already in review. No issue was marked formally complete; owner/course review remains. Do not start Sprint 7 or 3D work.
+- Case history migration `0006_case_history` applied by the Compose API startup to its existing demo volume. Staff transitions have an allowed graph, stale-status check, reason requirement and atomic history/audit. Digital receipt requires a finalized STL. Dentist list and detail enforce clinic membership; staff dashboard counts use current case records. Private synthetic upload/download is available in submission and detail.
+- Checks: frontend and backend builds passed; Compose rebuilt and started without resetting volumes; `docker compose exec -T api node --test test/cases.test.mjs` passed 1/1 after correcting a test assumption about existing demo cases; focused Chrome `E2E_COMPOSE=1` case flow passed 1/1 after fixing the status button and test navigation. Portal and dashboard screenshots in `docs/screenshots/cases/` were visually inspected. Earlier failed commands/runs are not counted as passes. Native PostgreSQL on port 5433 was unavailable; all DB integration checks used Compose.
+- Owner reports Google sign-in restored and Docker working. Focused test used ignored local demo staff configuration via `docker compose --env-file backend/.env.local`; no secrets were written to tracked files. Browser runs left fictional demo cases/accounts in the local DB. No remote PR, production mutation or real email.
+- Next: review Sprint 6 acceptance and the committed diff; stop at this milestone. Sprint 7 remains untouched.

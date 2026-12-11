@@ -18,7 +18,7 @@ export class CreateCasePipe implements PipeTransform<unknown, CreateCaseDto> {
     const body = value as Record<string, unknown>;
     const fields = ['clinicId', 'serviceId', 'referenceCode', 'material', 'inputKind', 'instructions', 'dueAt'];
     if (Object.keys(body).some(key => !fields.includes(key))) {
-      throw new BadRequestException('Unknown case field. Attachments are not supported yet.');
+      throw new BadRequestException('Unknown case field. Attach files through the authorized upload endpoints.');
     }
     const clinicId = text(body.clinicId, 'clinicId', 36, 36);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clinicId)) throw new BadRequestException('clinicId must be a UUID.');

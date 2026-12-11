@@ -8,15 +8,16 @@ if (existsSync(localEnv)) loadEnvFile(localEnv);
 
 const webPort = process.env.E2E_WEB_PORT ?? '4210';
 const apiPort = process.env.E2E_API_PORT ?? '5100';
+const compose = process.env.E2E_COMPOSE === '1';
 
 export default defineConfig({
   testDir: './e2e',
   workers: 1,
   use: {
-    baseURL: `http://127.0.0.1:${webPort}`,
+    baseURL: `http://127.0.0.1:${compose ? '4200' : webPort}`,
     channel: process.env.PW_CHANNEL || undefined,
   },
-  webServer: [
+  webServer: compose ? undefined : [
     {
       command: `npm start -- --port ${webPort} --proxy-config proxy.e2e.conf.mjs`,
       url: `http://127.0.0.1:${webPort}`,

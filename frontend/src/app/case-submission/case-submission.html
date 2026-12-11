@@ -10,6 +10,7 @@
       <p class="case-code" translate="no">{{ result.code }}</p>
       <p>{{ copy().pending }}</p>
     </div>
+    <sd-case-files [caseId]="result.id" />
     <button type="button" class="secondary-button" (click)="reset()">{{ copy().another }}</button>
   } @else if (loading()) {
     <p role="status">{{ copy().loading }}</p>

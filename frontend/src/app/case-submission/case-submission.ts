@@ -7,10 +7,11 @@ import { CatalogEntry, CatalogService, ServiceTitle } from '../catalog';
 import { CasesService, SavedCase, caseDeadline, futureCaseDateValidator } from '../cases';
 import { LanguageService } from '../locale';
 import { caseCopy } from './case-copy';
+import { CaseFiles } from '../case-files';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, ServiceTitle],
+  imports: [ReactiveFormsModule, ServiceTitle, CaseFiles],
   selector: 'sd-case-submission',
   styleUrl: './case-submission.css',
   templateUrl: './case-submission.html',

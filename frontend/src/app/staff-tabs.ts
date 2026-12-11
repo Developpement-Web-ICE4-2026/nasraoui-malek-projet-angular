@@ -31,5 +31,6 @@ export function staffTabs(copy: { adminTitle: string; usersNav: string; appointm
     { path: '/admin/services', label: copy.adminTitle },
     { path: '/admin/utilisateurs', label: copy.usersNav },
     { path: '/admin/rendez-vous', label: copy.appointmentsNav },
+    { path: '/admin/dossiers', label: 'Dossiers / Cases' },
   ];
 }

@@ -58,8 +58,8 @@ Run the API integration tests with `npm run test:db` from `backend` (or `test:ca
 
 Codex assisted with the tooling audit, scaffold, tests and documentation. The student should reproduce the checks, explain the code and follow the professor's AI disclosure requirements. Report and presentation materials are scheduled for Sprint 9.
 
-## Sprint 6: case submission (partial SD-026)
+## Sprint 6: case tracking (SD-026–029 in review)
 
 After rebuilding/restarting the API and running `npm run db:migrate` in `backend`, a verified CLIENT can submit a fictional physical or digital work request from `/compte`. The API checks clinic membership, assigns a unique code and records creation atomically. Staff may create/read through Swagger. Requested dates mean end of day in Tunis, subject to lab confirmation.
 
-Private uploads await SD-021; digital requests have no scan attached. Transitions, case portal and dashboard (SD-027?029) remain pending. Focused checks: backend `npm run test:cases`; frontend `npm test -- --include=src/app/case-submission/case-submission.spec.ts` and `npm run e2e -- e2e/cases.spec.ts`. [Submission screenshot](docs/screenshots/cases/submission-fr-1440.png)
+Verified clients can attach synthetic private PNG, JPEG, PDF or STL files after submission and track their own cases at `/dossiers` and `/dossiers/:id`. Staff use `/admin/dossiers` for live workload counts, status filters and authorized transitions. Digital work may enter RECEIVED only after a finalized STL is attached. The transition timeline records actor and time; rejection, cancellation and rework require a reason. These demo workflows remain in owner/course review. Focused checks: `docker compose exec -T api node --test test/cases.test.mjs` and, from `frontend`, `E2E_COMPOSE=1 PW_CHANNEL=chrome npm run e2e -- e2e/cases.spec.ts` (set environment variables using your shell). [Portal screenshot](docs/screenshots/cases/portal-en-1440.png) · [Dashboard screenshot](docs/screenshots/cases/dashboard-fr-1440.png)
