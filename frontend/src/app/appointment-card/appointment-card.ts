@@ -51,7 +51,7 @@ export interface DecisionEvent {
       @if (open) {
         <div class="appointment-actions">
           @if (mode === 'staff' && appointment.status === 'PENDING') {
-            <button class="primary-button" type="button" [disabled]="busy" (click)="decision.emit({ decision: 'ACCEPT' })">{{ copy.accept }}</button>
+            <button class="primary-button" type="button" [disabled]="busy" (click)="decision.emit({ decision: 'ACCEPT' })"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6" /></svg>{{ copy.accept }}</button>
             <button class="text-button" type="button" [disabled]="busy" (click)="decision.emit({ decision: 'REJECT' })">{{ copy.reject }}</button>
           }
           @if (mode === 'staff') {
@@ -64,7 +64,7 @@ export interface DecisionEvent {
                   }
                 </select>
                 <button class="secondary-button" type="button" [disabled]="busy"
-                        (click)="decision.emit({ decision: 'RESCHEDULE', slotId: target.value })">{{ copy.rescheduleApply }}</button>
+                        (click)="decision.emit({ decision: 'RESCHEDULE', slotId: target.value })"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2v4m10-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /></svg>{{ copy.rescheduleApply }}</button>
               </span>
             } @else {
               <p class="field-hint">{{ copy.noFreeSlot }}</p>

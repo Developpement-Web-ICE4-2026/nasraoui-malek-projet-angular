@@ -2,7 +2,7 @@
 
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
-> Baseline (11 December 2026): Sprint 6 implementation is in review. Case submission, private local attachments, transitions/history, dentist portal and staff dashboard are implemented and focused checks passed. Google sign-in is restored per owner; Docker works. No 3D work or deployment was done.
+> Baseline (11 December 2026): Sprint 6 remains in review. The pre-Sprint-7 marketing and UX refinement is implemented on `feature/marketing-ux-refinement` for visual review. The homepage has an interactive licensed dental cast, illustrative equipment photos, and updated emerald/ivory design; staff navigation, action hierarchy, pending counters, and service cover/gallery selection were improved. Google sign-in remains owner-confirmed and Docker works. Sprint 7 and deployment remain untouched.
 
 ## 1. Project and scope
 
@@ -35,7 +35,7 @@
 
 **21 / 44 issues are `En revue`; none is formally complete.** This is an equal-item count, not an effort measure. Sprint 6 issues await owner/course review.
 
-Current milestone: **Sprint 6 dental cases in review** on `feature/sd-027-case-history`. SD-021 private attachments and SD-026–029 case features are implemented. Compose/Mailpit acceptance passed locally. SD-013/014 and the 3D portion of Sprint 4 remain deferred.
+Current milestone: **marketing and UX refinement in visual review** on `feature/marketing-ux-refinement`. Sprint 6 case features remain in review. The homepage uses a 3D cast; the deferred Sprint 4 portfolio viewer/CRUD is still open. SD-013 technology editing and SD-014 contact remain open.
 
 | Issue | Work | Latest reported status / evidence |
 |---|---|---|
@@ -49,9 +49,9 @@ Current milestone: **Sprint 6 dental cases in review** on `feature/sd-027-case-h
 | SD-008 | Docker Compose | In progress — six-service Compose and Dockerfiles statically validated; runtime test blocked. |
 | SD-009 | Swagger and API conventions | En revue — Swagger executes health endpoint. |
 | SD-010 | FR/EN shell | En revue — language persistence, navigation and browser tests. |
-| SD-011 | Homepage and about page | En revue — bilingual homepage and standalone laboratory page. |
-| SD-012 | Services CRUD | En revue — published public catalog and protected local staff create/update/archive, bilingual forms; database-backed tests. Verify/document delete semantics for academic CRUD. Last reported commit `c2e1e95`, branch `feature/sd-012-public-catalog`. |
-| SD-013 | Technology showcase and CRUD | Backlog — deferred when Sprint 3 started; still open. |
+| SD-011 | Homepage and about page | En revue — premium responsive 3D hero, illustrative technology photos, bilingual laboratory page; Chrome screenshots at 375/768/1440 px. Visual approval and image rights pending. |
+| SD-012 | Services CRUD | En revue — public catalog, protected staff editing/archive, curated cover and multiple gallery photos; focused DB and Chrome tests passed. Arbitrary uploads are not part of this milestone. |
+| SD-013 | Technology showcase and CRUD | Backlog — visual photo showcase added, but editable technology records remain open. |
 | SD-014 | Contact form and acknowledgment | Backlog — deferred when Sprint 3 started; still open. |
 | SD-015 | Google identity and local demo login | En revue — DB-backed local login/registration, scrypt, 429 throttling, local-only; server Google ID-token verifier tested with local keys. Owner reports real Google sign-in works. Client ID and selected owner email remain only in ignored `backend/.env.local`. |
 | SD-016 | Roles and client verification | En revue — USER default, verification request, staff approve/reject → CLIENT, ADMIN-only role changes (no ADMIN grant, no self-change), audit events. |
@@ -199,8 +199,8 @@ Use the current README for startup commands. Servers must be running; these URLs
 
 ### Latest handoff (11 December 2026)
 
-- Branch `feature/sd-027-case-history`; SD-026, SD-027, SD-028 and SD-029 moved to `En revue` in `backlog.json` after implementation. SD-021 was already in review. No issue was marked formally complete; owner/course review remains. Do not start Sprint 7 or 3D work.
+- Branch `feature/marketing-ux-refinement`; Sprint 6 SD-026–029 and SD-021 remain `En revue`. Marketing SD-011/012 are extended for visual review. SD-013/014 and Sprint 4 portfolio 3D remain open. Stop before Sprint 7.
 - Case history migration `0006_case_history` applied by the Compose API startup to its existing demo volume. Staff transitions have an allowed graph, stale-status check, reason requirement and atomic history/audit. Digital receipt requires a finalized STL. Dentist list and detail enforce clinic membership; staff dashboard counts use current case records. Private synthetic upload/download is available in submission and detail.
-- Checks: frontend and backend builds passed; Compose rebuilt and started without resetting volumes; `docker compose exec -T api node --test test/cases.test.mjs` passed 1/1 after correcting a test assumption about existing demo cases; focused Chrome `E2E_COMPOSE=1` case flow passed 1/1 after fixing the status button and test navigation. Portal and dashboard screenshots in `docs/screenshots/cases/` were visually inspected. Earlier failed commands/runs are not counted as passes. Native PostgreSQL on port 5433 was unavailable; all DB integration checks used Compose.
-- Owner reports Google sign-in restored and Docker working. Focused test used ignored local demo staff configuration via `docker compose --env-file backend/.env.local`; no secrets were written to tracked files. Browser runs left fictional demo cases/accounts in the local DB. No remote PR, production mutation or real email.
-- Next: review Sprint 6 acceptance and the committed diff; stop at this milestone. Sprint 7 remains untouched.
+- Marketing checks: frontend and backend builds passed; Compose rebuilt on existing volumes and migration `0007_service_photos` applied. Catalog API test passed 1/1, focused frontend component tests 5/5, Chrome marketing journeys 2/2 at 375/768/1440 px. Screenshots in `docs/screenshots/marketing/` were inspected. Two published synthetic `e2e-marketing-*` services from earlier test attempts were archived through the staff API. No full regression suite was repeated.
+- Owner reports Google sign-in restored and Docker working. Only local demo configuration was used; no secrets, real patient data, production mutation, real email, or remote PR. Source 100 MB STL stays locally in ignored `brand/models/originals/`; the reproducible 5 MB optimized copy and CC BY 3.0 attribution are public. Equipment photo rights and exact models require lab confirmation before production.
+- Next: owner reviews marketing visuals and image rights; Sprint 7 remains untouched.

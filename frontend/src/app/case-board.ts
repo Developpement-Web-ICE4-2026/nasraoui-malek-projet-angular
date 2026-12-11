@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Auth } from './auth';
 import { CasesService, SavedCase } from './cases';
 import { LanguageService } from './locale';
+import { StaffTabs, staffTabs } from './staff-tabs';
 
 @Pipe({ name: 'caseRemaining', standalone: true, pure: true })
 export class CaseRemainingPipe implements PipeTransform {
@@ -16,9 +17,10 @@ export class CaseRemainingPipe implements PipeTransform {
 }
 
 @Component({
-  standalone: true, imports: [RouterLink, CaseRemainingPipe],
+  standalone: true, imports: [RouterLink, CaseRemainingPipe, StaffTabs],
   template: `
     <section class="staff-page wrap case-board" aria-labelledby="case-board-title">
+      @if (staff()) { <sd-staff-tabs [tabs]="tabs()" current="/admin/dossiers" [label]="locale.copy().staffNavLabel" /> }
       <div class="staff-heading"><div>
         <h1 id="case-board-title">{{ staff() ? (en() ? 'Production dashboard' : 'Tableau de production') : (en() ? 'My cases' : 'Mes dossiers') }}</h1>
         <p class="staff-intro">{{ en() ? 'Fictional work requests and current laboratory status.' : 'Demandes fictives et état actuel au laboratoire.' }}</p>
@@ -49,6 +51,7 @@ export class CaseRemainingPipe implements PipeTransform {
 })
 export class CaseBoard {
   readonly locale = inject(LanguageService);
+  readonly tabs = computed(() => staffTabs(this.locale.copy()));
   private readonly auth = inject(Auth);
   private readonly api = inject(CasesService);
   private readonly destroyRef = inject(DestroyRef);

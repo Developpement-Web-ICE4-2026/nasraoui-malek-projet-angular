@@ -20,3 +20,4 @@ backend/src/generated/prisma/
 playwright-report/
 test-results/
 __pycache__/
+brand/models/originals/*.stl

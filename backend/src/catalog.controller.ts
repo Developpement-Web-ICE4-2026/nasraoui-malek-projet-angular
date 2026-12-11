@@ -8,13 +8,15 @@ class PublicService {
   @ApiProperty({ example: 'zirconia' }) slug!: string;
   @ApiProperty({ example: 'Prothèses en zircone' }) titleFr!: string;
   @ApiProperty({ example: 'Zirconia prostheses' }) titleEn!: string;
+  @ApiProperty({ nullable: true }) coverPhoto!: string | null;
+  @ApiProperty({ type: [String] }) galleryPhotos!: string[];
 }
 
 class ManagedService extends PublicService {
   @ApiProperty({ example: true }) active!: boolean;
 }
 
-const publicFields = { slug: true, titleFr: true, titleEn: true } as const;
+const publicFields = { slug: true, titleFr: true, titleEn: true, coverPhoto: true, galleryPhotos: true } as const;
 const managedFields = { ...publicFields, active: true } as const;
 
 @ApiTags('Services')
@@ -59,7 +61,8 @@ export class CatalogController {
   async create(@Body(new CreateServicePipe()) body: CreateServiceDto): Promise<ManagedService> {
     try {
       return await this.database.db.service.create({
-        data: { slug: body.slug, titleFr: body.titleFr, titleEn: body.titleEn, active: body.active ?? true },
+        data: { slug: body.slug, titleFr: body.titleFr, titleEn: body.titleEn, active: body.active ?? true,
+          coverPhoto: body.coverPhoto ?? null, galleryPhotos: body.galleryPhotos ?? [] },
         select: managedFields,
       });
     } catch (error) {
@@ -78,10 +81,12 @@ export class CatalogController {
     @Body(new UpdateServicePipe()) body: UpdateServiceDto,
   ): Promise<ManagedService> {
     this.assertSlug(slug);
-    const data: { titleFr?: string; titleEn?: string; active?: boolean } = {};
+    const data: { titleFr?: string; titleEn?: string; active?: boolean; coverPhoto?: string | null; galleryPhotos?: string[] } = {};
     if (body.titleFr !== undefined) data.titleFr = body.titleFr;
     if (body.titleEn !== undefined) data.titleEn = body.titleEn;
     if (body.active !== undefined) data.active = body.active;
+    if (body.coverPhoto !== undefined) data.coverPhoto = body.coverPhoto;
+    if (body.galleryPhotos !== undefined) data.galleryPhotos = body.galleryPhotos;
     try {
       return await this.database.db.service.update({ where: { slug }, data, select: managedFields });
     } catch (error) {

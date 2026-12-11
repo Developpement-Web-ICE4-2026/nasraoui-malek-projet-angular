@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
-import { CatalogService, ServiceTitle } from './catalog';
+import { CatalogService, ServiceTitle, servicePhotoUrl } from './catalog';
 import { LanguageService } from './locale';
 
 @Component({
@@ -17,6 +17,14 @@ import { LanguageService } from './locale';
           <p class="eyebrow">{{ locale.copy().services }}</p>
           <h1>{{ state.service | serviceTitle:locale.language() }}</h1>
           <p class="lead">{{ locale.copy().serviceIntro }}</p>
+          @if (state.service.coverPhoto; as photo) {
+            <figure class="service-detail-cover"><img [src]="photoUrl(photo)" width="900" height="720" [alt]="locale.language() === 'fr' ? 'Photographie illustrative de technologie dentaire' : 'Illustrative dental technology photo'"><figcaption>{{ locale.language() === 'fr' ? 'Image illustrative · modèle non confirmé' : 'Illustrative image · model unconfirmed' }}</figcaption></figure>
+          }
+          @if (state.service.galleryPhotos?.length) {
+            <div class="service-detail-gallery" [attr.aria-label]="locale.language() === 'fr' ? 'Galerie de la prestation' : 'Service gallery'">
+              @for (photo of state.service.galleryPhotos; track photo) { <img [src]="photoUrl(photo)" width="900" height="720" loading="lazy" [alt]="locale.language() === 'fr' ? 'Photographie illustrative de technologie dentaire' : 'Illustrative dental technology photo'"> }
+            </div>
+          }
           <a class="explore" routerLink="/laboratoire">{{ locale.copy().overview }} <span aria-hidden="true">↗</span></a>
         } @else if (state.kind === 'missing') {
           <h1 class="status-heading">{{ locale.copy().missingService }}</h1>
@@ -29,6 +37,7 @@ import { LanguageService } from './locale';
 })
 export class ServiceDetail {
   readonly locale = inject(LanguageService);
+  readonly photoUrl = servicePhotoUrl;
   private readonly catalog = inject(CatalogService);
   readonly state$ = inject(ActivatedRoute).paramMap.pipe(
     switchMap(params => this.catalog.detail(params.get('slug') ?? '').pipe(

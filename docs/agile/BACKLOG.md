@@ -138,7 +138,7 @@ Present the laboratory, workflow and approved photography in both languages.
 
 Acceptance: Approved logo, emerald hero, factual bilingual copy, mobile and desktop.
 Dependencies: SD-010.
-Evidence: Bilingual laboratory overview and standalone about page with approved branding and responsive layouts. Playwright coverage passed at 375, 768 and 1440 pixels.
+Evidence: Bilingual laboratory overview and standalone about page. 11 Dec 2026 marketing refinement: premium emerald/ivory responsive hero with interactive, optimized, attributed CC BY 3.0 dental cast; equipment imagery and laboratory presentation labeled illustrative/unconfirmed. Focused Chrome Playwright passed at 375, 768 and 1440 px; screenshots in docs/screenshots/marketing. Visual approval and image rights remain pending.
 
 ### SD-012 — Implement services CRUD
 
@@ -150,7 +150,7 @@ Connect staff service editing to the public catalog.
 
 Acceptance: Full API CRUD, validation, forms, reusable service card, @Input/@Output.
 Dependencies: SD-007, SD-009.
-Evidence: Published-only public catalog, staff list/create/update/archive API, local-only guarded demo auth, validated bilingual forms and reusable service card. API DB integration passed; Playwright passed at 375, 768 and 1440 pixels.
+Evidence: Published-only public catalog, staff list/create/update/archive API, validated bilingual forms and reusable service card. 11 Dec 2026: optional cover and multiple gallery photos selected from a curated local demo library; migration 0007 preserves existing services, API validates photo IDs, and focused DB/Chrome tests passed. Arbitrary uploads and image rights approval are outside this refinement milestone.
 
 ### SD-013 — Technology showcase and CRUD
 
@@ -162,6 +162,7 @@ Manage equipment entries with editable translations and model confirmation.
 
 Acceptance: White-stage assets, unknown models labeled, editable content.
 Dependencies: SD-012.
+Evidence: 11 Dec 2026 partial visual showcase: illustrative equipment photography and honest model disclaimers on public pages. Editable technology records/translations are still pending; SD-013 remains in Backlog.
 
 ### SD-014 — Contact form and acknowledgment
 

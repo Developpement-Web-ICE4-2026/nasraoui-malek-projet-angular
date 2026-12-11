@@ -6,7 +6,17 @@ export interface CatalogEntry {
   slug: string;
   titleFr: string;
   titleEn: string;
+  coverPhoto?: string | null;
+  galleryPhotos?: string[];
 }
+
+export const servicePhotos = [
+  { id: 'milling-machine', fr: 'Usinage numérique', en: 'Digital milling' },
+  { id: 'resin-printer-1', fr: 'Impression résine', en: 'Resin printing' },
+  { id: 'resin-printer-2', fr: 'Seconde imprimante', en: 'Second printer' },
+  { id: 'intraoral-scanner', fr: 'Numérisation intra-orale', en: 'Intraoral scanning' },
+] as const;
+export function servicePhotoUrl(id: string): string { return `/assets/equipment/${id}.webp`; }
 
 export interface ManagedCatalogEntry extends CatalogEntry {
   active: boolean;
@@ -17,12 +27,16 @@ export interface NewCatalogEntry {
   titleFr: string;
   titleEn: string;
   active: boolean;
+  coverPhoto?: string | null;
+  galleryPhotos?: string[];
 }
 
 export interface CatalogChanges {
   titleFr?: string;
   titleEn?: string;
   active?: boolean;
+  coverPhoto?: string | null;
+  galleryPhotos?: string[];
 }
 
 @Injectable({ providedIn: 'root' })

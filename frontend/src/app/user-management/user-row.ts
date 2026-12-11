@@ -31,7 +31,7 @@ export interface RowCopy {
       </div>
       <div class="service-admin-actions">
         @if (mode === 'verification') {
-          <button class="primary-button" type="button" [disabled]="busy" (click)="decision.emit('APPROVE')">{{ copy.approve }}</button>
+          <button class="primary-button" type="button" [disabled]="busy" (click)="decision.emit('APPROVE')"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 12 5 5L20 6" /></svg>{{ copy.approve }}</button>
           <button class="text-button" type="button" [disabled]="busy" (click)="decision.emit('REJECT')">{{ copy.reject }}</button>
         } @else if (canChangeRole && user.role !== 'ADMIN') {
           <label class="visually-hidden" [for]="'role-' + user.id">{{ copy.roleFor }} {{ user.displayName }}</label>

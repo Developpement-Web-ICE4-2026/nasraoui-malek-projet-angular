@@ -5,7 +5,7 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators, Validati
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Auth } from '../auth';
-import { CatalogService, ManagedCatalogEntry } from '../catalog';
+import { CatalogService, ManagedCatalogEntry, servicePhotos, servicePhotoUrl } from '../catalog';
 import { LanguageService } from '../locale';
 import { StaffTabs, staffTabs } from '../staff-tabs';
 
@@ -41,6 +41,7 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
           <div class="inventory-heading">
             <h2 id="inventory-heading">{{ locale.copy().adminInventory }}</h2>
             <button class="secondary-button" type="button" (click)="startNew()">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
               {{ locale.copy().adminNew }}
             </button>
           </div>
@@ -49,6 +50,7 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
           } @else if (!loadError()) {
             @for (service of services(); track service.slug) {
               <article class="service-admin-row">
+                @if (service.coverPhoto) { <img class="service-admin-thumb" [src]="photoUrl(service.coverPhoto)" alt="" width="92" height="74" loading="lazy"> }
                 <div class="service-admin-copy">
                   <h3>{{ service.titleFr }}</h3>
                   <p>{{ service.titleEn }}</p>
@@ -59,6 +61,7 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
                 </div>
                 <div class="service-admin-actions">
                   <button class="text-button" type="button" (click)="edit(service)">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m16 4 4 4-11 11-5 1 1-5L16 4Z" /></svg>
                     {{ locale.copy().adminEdit }}
                   </button>
                   @if (archiveCandidate() === service.slug) {
@@ -141,8 +144,26 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
               <input id="service-active" name="active" type="checkbox" formControlName="active">
               <span>{{ locale.copy().servicePublish }}</span>
             </label>
+            <div class="service-photo-editor">
+              <h3>{{ locale.language() === 'fr' ? 'Images de la prestation' : 'Service imagery' }}</h3>
+              <p class="field-hint">{{ locale.language() === 'fr' ? 'Photographies illustratives issues de la bibliothèque de démonstration. Les modèles présentés ne sont pas confirmés pour le laboratoire.' : 'Illustrative photos from the demo library. The equipment models shown are not confirmed for the laboratory.' }}</p>
+              <label for="service-cover">{{ locale.language() === 'fr' ? 'Photo de couverture' : 'Cover photo' }}</label>
+              <select id="service-cover" formControlName="coverPhoto">
+                <option value="">{{ locale.language() === 'fr' ? 'Sans photo' : 'No photo' }}</option>
+                @for (photo of photoOptions; track photo.id) { <option [value]="photo.id">{{ locale.language() === 'fr' ? photo.fr : photo.en }}</option> }
+              </select>
+              <fieldset><legend>{{ locale.language() === 'fr' ? 'Galerie (plusieurs photos)' : 'Gallery (multiple photos)' }}</legend>
+                <div class="service-photo-grid">@for (photo of photoOptions; track photo.id) {
+                  <label class="service-photo-choice"><input type="checkbox" [checked]="form.controls.galleryPhotos.value.includes(photo.id)" (change)="togglePhoto(photo.id, $any($event.target).checked)">
+                    <img [src]="photoUrl(photo.id)" alt="" width="160" height="128" loading="lazy">
+                    <span>{{ locale.language() === 'fr' ? photo.fr : photo.en }}</span>
+                  </label>
+                }</div>
+              </fieldset>
+            </div>
             <div class="form-actions">
               <button class="primary-button" type="submit" [disabled]="saving()">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12l3 3v13H4V4h1Zm3 0v6h8V4M8 20v-7h8v7" /></svg>
                 {{ saving()
                   ? locale.copy().adminSaving
                   : selectedSlug() ? locale.copy().adminSaveChanges : locale.copy().adminCreate }}
@@ -161,6 +182,8 @@ export function serviceSlugValidator(control: AbstractControl<string>): Validati
 })
 export class ServiceManagement {
   readonly locale = inject(LanguageService);
+  readonly photoOptions = servicePhotos;
+  readonly photoUrl = servicePhotoUrl;
   readonly tabs = computed(() => staffTabs(this.locale.copy()));
   private readonly catalog = inject(CatalogService);
   private readonly auth = inject(Auth);
@@ -183,6 +206,8 @@ export class ServiceManagement {
     titleFr: ['', [Validators.required, Validators.maxLength(120)]],
     titleEn: ['', [Validators.required, Validators.maxLength(120)]],
     active: [true],
+    coverPhoto: [''],
+    galleryPhotos: this.formBuilder.nonNullable.control<string[]>([]),
   });
 
   constructor() {
@@ -212,7 +237,7 @@ export class ServiceManagement {
     this.formError.set('');
     this.notice.set('');
     this.form.enable();
-    this.form.reset({ slug: '', titleFr: '', titleEn: '', active: true });
+    this.form.reset({ slug: '', titleFr: '', titleEn: '', active: true, coverPhoto: '', galleryPhotos: [] });
   }
 
   edit(service: ManagedCatalogEntry): void {
@@ -227,6 +252,8 @@ export class ServiceManagement {
       titleFr: service.titleFr,
       titleEn: service.titleEn,
       active: service.active,
+      coverPhoto: service.coverPhoto ?? '',
+      galleryPhotos: service.galleryPhotos ?? [],
     });
     this.form.controls.slug.disable();
   }
@@ -240,10 +267,11 @@ export class ServiceManagement {
     }
 
     const values = this.form.getRawValue();
+    const photoValues = { coverPhoto: values.coverPhoto || null, galleryPhotos: values.galleryPhotos };
     const slug = this.selectedSlug();
     const request = slug
-      ? this.catalog.update(slug, { titleFr: values.titleFr, titleEn: values.titleEn, active: values.active })
-      : this.catalog.create(values);
+      ? this.catalog.update(slug, { titleFr: values.titleFr, titleEn: values.titleEn, active: values.active, ...photoValues })
+      : this.catalog.create({ ...values, ...photoValues });
 
     this.saving.set(true);
     request.pipe(
@@ -267,6 +295,11 @@ export class ServiceManagement {
             : this.locale.copy().serviceSaveError);
       },
     });
+  }
+
+  togglePhoto(id: string, checked: boolean): void {
+    const current = this.form.controls.galleryPhotos.value;
+    this.form.controls.galleryPhotos.setValue(checked ? [...current, id] : current.filter(photo => photo !== id));
   }
 
   archive(service: ManagedCatalogEntry): void {

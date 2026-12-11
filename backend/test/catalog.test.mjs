@@ -1,13 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { createApp } from '../dist/app.js';
 import { DatabaseService } from '../dist/database.service.js';
 
 test('public API includes published services and conceals unpublished records', async () => {
+  if (existsSync('/run/app-db/password')) process.env.DATABASE_URL = `postgresql://selmi:${readFileSync('/run/app-db/password', 'utf8').trim()}@db:5432/selmi`;
   const url = new URL(process.env.DATABASE_URL);
   assert.equal(process.env.APP_MODE, 'local');
-  assert.ok(['localhost', '127.0.0.1'].includes(url.hostname));
+  assert.ok(['localhost', '127.0.0.1'].includes(url.hostname) || (url.hostname === 'db' && existsSync('/run/app-db/password')));
   const previousEmail = process.env.DEMO_STAFF_EMAIL;
   const previousPassword = process.env.DEMO_STAFF_PASSWORD;
   const previousMode = process.env.APP_MODE;
@@ -61,6 +63,10 @@ test('public API includes published services and conceals unpublished records', 
       authorization: `Bearer ${session.token}`,
       'content-type': 'application/json',
     };
+    assert.equal((await fetch(origin + '/api/v1/dashboard/pending')).status, 401);
+    const counts = await fetch(origin + '/api/v1/dashboard/pending', { headers });
+    assert.equal(counts.status, 200);
+    assert.deepEqual(Object.keys(await counts.json()).sort(), ['appointments', 'cases', 'verification']);
 
     const response = await fetch(origin + '/api/v1/services');
     assert.equal(response.status, 200);
@@ -69,7 +75,7 @@ test('public API includes published services and conceals unpublished records', 
     assert.ok(!list.some(item => item.slug === hiddenSlug));
     const detail = await fetch(origin + '/api/v1/services/' + slug);
     assert.equal(detail.status, 200);
-    assert.deepEqual(await detail.json(), { slug, titleFr: 'Test public', titleEn: 'Published test' });
+    assert.deepEqual(await detail.json(), { slug, titleFr: 'Test public', titleEn: 'Published test', coverPhoto: null, galleryPhotos: [] });
     for (const missing of [hiddenSlug, 'missing', 'invalid!']) {
       assert.equal((await fetch(origin + '/api/v1/services/' + missing)).status, 404);
     }
@@ -89,7 +95,7 @@ test('public API includes published services and conceals unpublished records', 
     });
     assert.equal(create.status, 201);
     assert.deepEqual(await create.json(), {
-      slug: managedSlug, titleFr: 'Service français', titleEn: 'English service', active: true,
+      slug: managedSlug, titleFr: 'Service français', titleEn: 'English service', active: true, coverPhoto: null, galleryPhotos: [],
     });
     assert.equal((await fetch(origin + '/api/v1/services', {
       method: 'POST', headers,
@@ -105,6 +111,17 @@ test('public API includes published services and conceals unpublished records', 
     });
     assert.equal(update.status, 200);
     assert.equal((await update.json()).titleEn, 'Updated English service');
+    assert.equal((await fetch(origin + '/api/v1/services/' + managedSlug, {
+      method: 'PATCH', headers, body: JSON.stringify({ coverPhoto: '/private/leak.png' }),
+    })).status, 400);
+    assert.equal((await fetch(origin + '/api/v1/services/' + managedSlug, {
+      method: 'PATCH', headers, body: JSON.stringify({ galleryPhotos: ['milling-machine', 'milling-machine'] }),
+    })).status, 400);
+    const photoUpdate = await fetch(origin + '/api/v1/services/' + managedSlug, {
+      method: 'PATCH', headers, body: JSON.stringify({ coverPhoto: 'milling-machine', galleryPhotos: ['resin-printer-1', 'intraoral-scanner'] }),
+    });
+    assert.equal(photoUpdate.status, 200);
+    assert.deepEqual((await photoUpdate.json()).galleryPhotos, ['resin-printer-1', 'intraoral-scanner']);
     assert.equal((await fetch(origin + '/api/v1/services/' + managedSlug)).status, 200);
 
     const archive = await fetch(origin + '/api/v1/services/' + managedSlug, {

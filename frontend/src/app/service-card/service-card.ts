@@ -8,6 +8,7 @@ import type { Locale } from '../locale';
   imports: [ServiceTitle],
   template: `
     <a class="service-row" [href]="href" (click)="open($event)">
+      @if (service.coverPhoto) { <img class="service-row-photo" [src]="photoUrl(service.coverPhoto)" width="100" height="80" loading="lazy" alt=""> }
       <span>{{ service | serviceTitle:language }}</span>
       <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
         <path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor"
@@ -20,6 +21,7 @@ export class ServiceCard {
   @Input({ required: true }) service!: CatalogEntry;
   @Input({ required: true }) language!: Locale;
   @Output() readonly serviceSelected = new EventEmitter<string>();
+  photoUrl(id: string): string { return `/assets/equipment/${id}.webp`; }
 
   get href(): string {
     return `/services/${encodeURIComponent(this.service.slug)}`;

@@ -14,11 +14,12 @@ import { MailService } from './mail.service.js';
 import { CasesController } from './cases.controller.js';
 import { StorageController } from './storage.controller.js';
 import { StorageService } from './storage.service.js';
+import { DashboardController } from './dashboard.controller.js';
 
 @Module({
   controllers: [
     HealthController, CatalogController, AuthController, UsersController,
-    AvailabilityController, AppointmentsController, OutboxController, CasesController, StorageController,
+    AvailabilityController, AppointmentsController, OutboxController, CasesController, StorageController, DashboardController,
   ],
   providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard, MailService, BookingService, StorageService],
 })
