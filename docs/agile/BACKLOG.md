@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-021, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-027, SD-028, SD-029, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
 - **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-026, SD-039
-- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-022, SD-023, SD-024, SD-025, SD-035
+- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-035
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -246,7 +246,7 @@ Dependencies: SD-019.
 
 ### SD-021 — Implement object storage adapters
 
-Sprint 4 | P0 | Portfolio | Backlog | 5 points
+Sprint 4 | P0 | Portfolio | En revue | 5 points
 
 As staff I want safe files.
 
@@ -254,6 +254,7 @@ Authorize private object transfers and validate finalized uploads.
 
 Acceptance: MinIO local; signed upload/download; size and type checks; private/public separation.
 Dependencies: SD-007, SD-016.
+Evidence: 11 Dec: private MinIO adapter; migration 0005; 120s signed PUT, 60s signed download, type/content/10 MiB checks, quarantine to immutable private key, ownership rechecked. Local storage integration 1/1 passed after correcting community MinIO CORS. Backend build passed. R2/public portfolio and 3D deferred.
 
 ### SD-022 — Manage available appointment slots
 

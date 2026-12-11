@@ -16,6 +16,8 @@
     "db:seed": "node --env-file-if-exists=.env.local prisma/seed.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1189.0",
+    "@aws-sdk/s3-request-presigner": "3.1189.0",
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",

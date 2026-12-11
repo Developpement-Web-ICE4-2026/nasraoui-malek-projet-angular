@@ -89,3 +89,7 @@ The Vercel CLI authenticated and read one team. A Neon SQL smoke check returned 
 
 SD-008: `docker compose up --build -d` passed on fresh generated volumes; database migrations/seed and all advertised entry points started without cloud credentials. `docker compose exec -T api node test/docker-smoke.mjs` passed readiness, Swagger, frontend proxy/deep route, MinIO live endpoint, one seeded zirconia service and real FR/EN SMTP delivery into Mailpit. Repeated delivery retained two messages and one attempt per row. No external mail sent. Initial sandbox Docker denial required approved runtime access; no application blocker found in the existing baseline.
 
+# SD-021 private attachments — 11 December 2026
+
+Implemented pinned AWS S3 SDK 3.1189.0 (registry engine >=20; existing Node 22 retained), private MinIO signing/finalization/download, migration 0005, authorization checks and immutable final keys. `npm --prefix backend run build` passed. `docker compose exec -T api node --test test/private-files.test.mjs` passed 1/1: 401/403/404, metadata limits, invalid content, anonymous denial, private namespace, finalization idempotency, PUT replay isolation and fail-closed local sessions. Initial test returned 503 because community MinIO does not implement bucket CORS; changed to restricted server-wide CORS, rerun passed. [MinIO source configuration](https://github.com/minio/minio/blob/master/docs/config/README.md). Test file was copied into the container after its build snapshot. No R2 or public-media/3D work performed.
+

@@ -86,10 +86,27 @@ model DentalCase {
   clinic        Clinic        @relation(fields: [clinicId], references: [id], onDelete: Restrict)
   creator       User          @relation(fields: [creatorId], references: [id], onDelete: Restrict)
   service       Service       @relation(fields: [serviceId], references: [slug], onDelete: Restrict)
+  files         MediaFile[]
 
   @@index([clinicId, createdAt])
   @@index([creatorId, createdAt])
   @@index([status, dueAt])
+}
+
+/// Uploads are quarantined until validated; only immutable finalized objects can be downloaded.
+model MediaFile {
+  id          String     @id @default(uuid())
+  caseId      String
+  ownerId     String
+  name        String
+  mime        String
+  size        Int
+  key         String     @unique
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+  finalizedAt DateTime?  @db.Timestamptz(3)
+  dentalCase  DentalCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
 }
 
 model ClinicMembership {

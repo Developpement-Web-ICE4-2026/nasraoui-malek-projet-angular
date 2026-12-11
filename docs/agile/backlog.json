@@ -384,17 +384,17 @@
     "title": "Implement object storage adapters",
     "user_story": "As staff I want safe files",
     "acceptance_criteria": "MinIO local; signed upload/download; size and type checks; private/public separation",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
-    "branch": "feature/sd-021",
+    "branch": "feature/sd-021-private-storage",
     "description": "Authorize private object transfers and validate finalized uploads.",
     "estimate_points": 5,
     "dependencies": [
       "SD-007",
       "SD-016"
     ],
-    "evidence": ""
+    "evidence": "11 Dec: private MinIO adapter; migration 0005; 120s signed PUT, 60s signed download, type/content/10 MiB checks, quarantine to immutable private key, ownership rechecked. Local storage integration 1/1 passed after correcting community MinIO CORS. Backend build passed. R2/public portfolio and 3D deferred."
   },
   {
     "id": "SD-022",

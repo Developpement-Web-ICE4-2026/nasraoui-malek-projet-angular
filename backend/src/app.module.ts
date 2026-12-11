@@ -12,12 +12,14 @@ import { AppointmentsController, AvailabilityController, OutboxController } from
 import { BookingService } from './booking.service.js';
 import { MailService } from './mail.service.js';
 import { CasesController } from './cases.controller.js';
+import { StorageController } from './storage.controller.js';
+import { StorageService } from './storage.service.js';
 
 @Module({
   controllers: [
     HealthController, CatalogController, AuthController, UsersController,
-    AvailabilityController, AppointmentsController, OutboxController, CasesController,
+    AvailabilityController, AppointmentsController, OutboxController, CasesController, StorageController,
   ],
-  providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard, MailService, BookingService],
+  providers: [DatabaseService, SessionService, AuthService, GoogleTokenVerifier, SessionGuard, MailService, BookingService, StorageService],
 })
 export class AppModule {}
