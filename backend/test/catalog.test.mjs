@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { createApp } from '../dist/app.js';
+import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 
 test('public API includes published services and conceals unpublished records', async () => {

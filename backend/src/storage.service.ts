@@ -11,42 +11,55 @@ export const maxFileSize = 10 * 1024 * 1024;
 const types: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', pdf: 'application/pdf', stl: 'model/stl' };
 export interface UploadInput { caseId: string; name: string; mime: string; size: number }
 
-/** Local-only S3 adapter. Cloud configuration stays disabled until explicitly approved. */
+/** Private S3-compatible storage: MinIO locally, a pre-created R2 bucket in hosted mode. */
 @Injectable()
 export class StorageService {
-  private clients?: { internal: S3Client; browser: S3Client; bucket: string };
+  private clients?: { internal: S3Client; browser: S3Client; bucket: string; hosted: boolean };
   private ready?: Promise<void>;
   constructor(private readonly database: DatabaseService) {}
 
   private config() {
     if (this.clients) return this.clients;
+    const hosted = process.env.APP_MODE === 'hosted';
+    if (!hosted && process.env.APP_MODE !== 'local') throw new ServiceUnavailableException('Private storage is not configured.');
     const endpoint = process.env.STORAGE_ENDPOINT;
-    if (process.env.APP_MODE !== 'local' || !endpoint) throw new ServiceUnavailableException('Local storage is not configured.');
+    if (!endpoint) throw new ServiceUnavailableException('Private storage is not configured.');
     const browserEndpoint = process.env.STORAGE_PUBLIC_ENDPOINT || endpoint;
     for (const value of [endpoint, browserEndpoint]) {
       const url = new URL(value);
-      if (!['localhost', '127.0.0.1', 'minio'].includes(url.hostname) || url.username || url.password) throw new ServiceUnavailableException('Only local storage is enabled.');
+      if (url.username || url.password || url.search || url.hash || url.pathname !== '/') throw new ServiceUnavailableException('Invalid storage endpoint.');
+      if (hosted) {
+        if (url.protocol !== 'https:' || !/^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(url.hostname)) {
+          throw new ServiceUnavailableException('Hosted storage requires the private R2 S3 endpoint.');
+        }
+      } else if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', 'minio'].includes(url.hostname)) {
+        throw new ServiceUnavailableException('Only local MinIO storage is enabled in local mode.');
+      }
     }
-    const secretAccessKey = process.env.STORAGE_SECRET_KEY || (process.env.STORAGE_SECRET_FILE ? readFileSync(process.env.STORAGE_SECRET_FILE, 'utf8').trim() : '');
-    if (!secretAccessKey || !process.env.STORAGE_ACCESS_KEY) throw new ServiceUnavailableException('Local storage credentials unavailable.');
+    if (hosted && (browserEndpoint !== endpoint || process.env.STORAGE_REGION !== 'auto' || !process.env.STORAGE_BUCKET || process.env.STORAGE_SECRET_FILE)) {
+      throw new ServiceUnavailableException('Hosted R2 storage configuration is incomplete.');
+    }
+    const secretAccessKey = process.env.STORAGE_SECRET_KEY || (!hosted && process.env.STORAGE_SECRET_FILE ? readFileSync(process.env.STORAGE_SECRET_FILE, 'utf8').trim() : '');
+    if (!secretAccessKey || !process.env.STORAGE_ACCESS_KEY) throw new ServiceUnavailableException('Private storage credentials unavailable.');
     const options = { region: process.env.STORAGE_REGION || 'us-east-1', forcePathStyle: true,
       credentials: { accessKeyId: process.env.STORAGE_ACCESS_KEY, secretAccessKey }, requestChecksumCalculation: 'WHEN_REQUIRED' as const };
     this.clients = { internal: new S3Client({ ...options, endpoint }), browser: new S3Client({ ...options, endpoint: browserEndpoint }),
-      bucket: process.env.STORAGE_BUCKET || 'selmi-private' };
+      bucket: process.env.STORAGE_BUCKET || 'selmi-private', hosted };
     return this.clients;
   }
 
   private async ensureBucket() {
-    const { internal, bucket } = this.config();
+    const { internal, bucket, hosted } = this.config();
     this.ready ??= (async () => {
       try { await internal.send(new HeadBucketCommand({ Bucket: bucket })); }
       catch (error) {
         if ((error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode !== 404) throw error;
+        if (hosted) throw new ServiceUnavailableException('Hosted private bucket is unavailable.');
         try { await internal.send(new CreateBucketCommand({ Bucket: bucket })); }
         catch (e) { if (!['BucketAlreadyOwnedByYou', 'BucketAlreadyExists'].includes((e as Error).name)) throw e; }
       }
       // Community MinIO configures CORS server-wide via Compose, not PutBucketCors.
-    })().catch(() => { this.ready = undefined; throw new ServiceUnavailableException('Local storage unavailable. Retry later.'); });
+    })().catch(() => { this.ready = undefined; throw new ServiceUnavailableException('Private storage unavailable. Retry later.'); });
     await this.ready;
     return this.config();
   }

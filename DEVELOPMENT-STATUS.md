@@ -1,5 +1,15 @@
 # SelmiDental development status
 
+## Sprint 6.5 · Cloud Integration (14 December 2026)
+
+Branch `feature/sd-039-cloud-integration`; SD-039 remains **En cours**. Persistent one-hour bearer sessions now store only SHA-256 token hashes in PostgreSQL, re-read current roles and support logout revocation (`4375197`). New migration `0008_persistent_sessions` passed local `db:migrate`; focused local auth test passed 1/1, including cross-instance resolution and revocation. The academic Compose topology was not changed or rebuilt.
+
+The approved Neon `selmidental-dev` branch was empty, answered `SELECT 1` on PostgreSQL 18.7, and now has all eight checked-in migrations plus one synthetic zirconia service. Its expiry was extended from 17 to **21 December 2026 20:20 Tunis**; Neon rejected the requested 14 January date as exceeding its maximum. Hosted migrations and catalog seeding run explicitly through guarded scripts on a direct TLS connection. Runtime uses a pooled TLS connection with a two-connection limit per instance. No local data was copied.
+
+The separate Vercel `selmidental-api` project uses native NestJS and Node 22.x, with approved Preview environment settings for hosted mode, pooled Neon and Google. Vercel first selected the shared `src/app.ts` instead of `src/main.ts`, then required a direct NestJS import in `main.ts`; both issues were fixed. An unintended first Production build was removed immediately. The owner approved a no-domain protected bootstrap; the resulting [protected API Preview]([protected API Preview URL withheld]/) is READY. Live authenticated checks returned readiness OK, one synthetic catalog service, Google configured/local sign-in false and 35 Swagger paths; an unauthenticated health request returned HTTP 302 to SSO. The Vercel automation check created a project protection bypass secret, whose value was neither printed nor committed; it should be revoked after integration checks.
+
+The full Angular Vercel build/routing configuration and hosted private R2 adapter are implemented locally. Backend `npm run build` and two focused hosted CORS/storage tests passed; frontend `npm run build` passed after route configuration. The Cloudflare dashboard is signed out, so no private R2 bucket or scoped keys were created, and no hosted attachment flow was tested. The frontend still serves the old protected marketing-only Preview; no same-origin online journey, real Google hosted sign-in, responsive/browser check or public Production deployment is verified. External SMTP remains disabled; hosted outbox messages are unsent. Sprint 7 untouched.
+
 ## Sprint 1 · local application foundation
 
 The French-first Angular homepage and NestJS health API run locally. Swagger UI executes the current endpoint. The approved artwork is copied unchanged into the frontend. System sans-serif is the fallback for the proposed Manrope family.

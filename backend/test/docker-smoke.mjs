@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 assert.equal(process.env.APP_MODE, 'local');
 assert.equal(process.env.SMTP_HOST, 'mailpit');
 process.env.DATABASE_URL = `postgresql://selmi:${readFileSync('/run/app-db/password', 'utf8').trim()}@db:5432/selmi`;
-const { createApp } = await import('../dist/app.js');
+const { createApp } = await import('../dist/application.js');
 const { DatabaseService } = await import('../dist/database.service.js');
 const { MailService } = await import('../dist/mail.service.js');
 const app = await createApp();

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:net';
 import { randomUUID } from 'node:crypto';
-import { createApp } from '../dist/app.js';
+import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { MailService, SmtpTransport } from '../dist/mail.service.js';
 

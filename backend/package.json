@@ -13,6 +13,8 @@
     "test:cases": "node --env-file=.env.local --test test/cases.test.mjs",
     "test:db": "node --env-file=.env.local --test --test-concurrency=1 test/catalog.test.mjs test/auth.test.mjs test/booking.test.mjs test/cases.test.mjs",
     "db:migrate": "prisma migrate deploy",
+    "db:migrate:hosted": "node scripts/migrate-hosted.mjs",
+    "db:seed:hosted": "node scripts/seed-hosted-catalog.mjs",
     "db:seed": "node --env-file-if-exists=.env.local prisma/seed.mjs"
   },
   "dependencies": {

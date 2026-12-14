@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, createSign, generateKeyPairSync, randomUUID } from 'node:crypto';
-import { createApp } from '../dist/app.js';
+import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { GoogleTokenVerifier } from '../dist/google-token.verifier.js';
 import { SessionService } from '../dist/session.service.js';

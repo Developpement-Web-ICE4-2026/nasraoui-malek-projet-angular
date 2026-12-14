@@ -1,10 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "angular",
-  "buildCommand": "npm run build:preview",
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist/selmidental/browser",
-  "rewrites": [
-    { "source": "/laboratoire", "destination": "/index.html" },
-    { "source": "/services/:slug", "destination": "/index.html" }
+  "routes": [
+    { "src": "/api/(.*)", "dest": "${BACKEND_URL}/api/$1", "env": ["BACKEND_URL"] },
+    { "src": "/swagger(.*)", "dest": "${BACKEND_URL}/swagger$1", "env": ["BACKEND_URL"] },
+    { "handle": "filesystem" },
+    { "src": "/.*", "dest": "/index.html" }
   ]
 }

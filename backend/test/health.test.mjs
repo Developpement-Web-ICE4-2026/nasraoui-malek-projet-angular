@@ -1,6 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp } from '../dist/app.js';
+import { createApp } from '../dist/application.js';
 
 let app;
 let origin;

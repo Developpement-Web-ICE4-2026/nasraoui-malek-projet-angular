@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { createApp } from '../dist/app.js';
+import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { SessionService } from '../dist/session.service.js';
 

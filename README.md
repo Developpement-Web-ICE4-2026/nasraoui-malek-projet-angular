@@ -22,7 +22,7 @@ This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic emai
 
 ## Professional online environment
 
-The existing Vercel URL is a protected, frontend-only Preview. It redirects visitors to Vercel sign-in, and there is currently **no public working-app URL**. The full Angular/NestJS application still runs in the academic Compose environment. See the [professional deployment plan](docs/deployment/PROFESSIONAL-PLAN.md) for the hosted API, database, sessions and private storage work required before a functional online release. The supplied equipment photos may be published with the owner's permission; their exact models are still unconfirmed. No real patient data belongs in either demo.
+The existing Vercel frontend URL is a protected, frontend-only Preview. A separate [protected API Preview]([protected API Preview URL withheld]/) now serves NestJS against a migrated Neon development branch, with database-backed sessions. There is still **no public working-app URL**. Sprint 6.5 also adds a full Angular build configuration and an R2 storage adapter. Hosted end-to-end operation remains pending R2 bucket/credentials, frontend-to-API routing, Google origin setup and browser verification. See the [professional deployment record](docs/deployment/PROFESSIONAL-PLAN.md) for exact boundaries and configuration. The academic Compose stack does not use Neon, Vercel or R2. Use synthetic records only; do not upload patient data.
 
 ### Native development without Compose
 
