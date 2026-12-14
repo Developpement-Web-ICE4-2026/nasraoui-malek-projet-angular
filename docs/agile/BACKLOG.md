@@ -114,7 +114,7 @@ Expose the versioned API through a documented OpenAPI contract.
 
 Acceptance: All initial endpoints have DTOs, params, codes; /swagger works.
 Dependencies: SD-006.
-Evidence: HTTP contract checks executed. Swagger UI executed the PostgreSQL readiness endpoint and returned 200; screenshot in README.
+Evidence: Swagger UI executed PostgreSQL readiness (README screenshot). 14 Dec 2026: API build passed; generated OpenAPI has 43/43 operation summaries and response sets, all body-bearing POST/PUT/PATCH routes document 400, and the focused health/OpenAPI suite passed 4/4. Still En revue pending course review.
 
 ### SD-010 — Create FR/EN shell and design tokens
 
@@ -464,7 +464,7 @@ Inspect approved development infrastructure and verify compatibility before prev
 
 Acceptance: Approved cloud resources only; synthetic data; storage and email adapters.
 Dependencies: SD-008.
-Evidence: Neon development branch previously returned SELECT 1. Vercel project selmidental-preview has a READY, SSO-protected frontend Preview (https://selmidental-preview-dxiqrytat-selmi-dental.vercel.app/); production bootstrap has no domain alias. No backend/Neon, storage or email integration; remains En cours.
+Evidence: 14 Dec 2026: Vercel project selmidental-preview has a READY, SSO-protected frontend Preview. Unauthenticated / returns 302 to SSO; default production domain returns 404 and alias list is empty. Authenticated vercel curl returned 200 for /, /laboratoire, /services/zirconia, four equipment WebPs and cast STL; rendered behavior remains unverified. Local public-only preview build passed, but owner requested a full working online app instead of publishing marketing alone. Existing backend has local-only storage/email, in-memory sessions and no Vercel function entry point. Hosted API/data plan in docs/deployment/PROFESSIONAL-PLAN.md; no cloud mutation or public URL yet. Owner confirmed publication permission for four illustrative equipment photos. Remains En cours.
 
 ### SD-040 — Complete README and requirement traceability
 

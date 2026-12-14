@@ -20,6 +20,10 @@ docker compose exec -T api node test/docker-smoke.mjs
 
 This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic email delivery to Mailpit. Stop with `Ctrl+C` followed by `docker compose down`; keep volumes to preserve the local demo database. A fresh-volume build and smoke check passed on 11 December 2026; repeat on a second clean machine for course acceptance.
 
+## Professional online environment
+
+The existing Vercel URL is a protected, frontend-only Preview. It redirects visitors to Vercel sign-in, and there is currently **no public working-app URL**. The full Angular/NestJS application still runs in the academic Compose environment. See the [professional deployment plan](docs/deployment/PROFESSIONAL-PLAN.md) for the hosted API, database, sessions and private storage work required before a functional online release. The supplied equipment photos may be published with the owner's permission; their exact models are still unconfirmed. No real patient data belongs in either demo.
+
 ### Native development without Compose
 
 Use Node 22.23.1, npm and a local PostgreSQL database. Configure only local values in ignored `backend/.env.local` (see `.env.example`). From `backend`, run `npm ci`, `npm run build`, `npm run db:migrate`, `npm run db:seed`, then `npm start`. From a separate terminal in `frontend`, run `npm ci` and `npm start`. This route needs a running local PostgreSQL instance; the Compose path above supplies all demo dependencies.
