@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
-import { ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiPropertyOptional, ApiServiceUnavailableResponse, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiPropertyOptional, ApiServiceUnavailableResponse, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { AuthenticatedRequest, Authorize } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { DemoLoginDto, DemoLoginPipe, DemoRegisterDto, DemoRegisterPipe, GoogleLoginDto, GoogleLoginPipe } from './demo-auth.dto.js';
@@ -51,6 +51,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Sign in with a local demonstration account (APP_MODE=local only)' })
   @ApiOkResponse({ type: SessionResponse })
+  @ApiBadRequestResponse({ description: 'Invalid email, password or request body.' })
   @ApiUnauthorizedResponse({ description: 'The email or password is invalid.' })
   @ApiNotFoundResponse({ description: 'Local sign-in is disabled outside local mode.' })
   @ApiTooManyRequestsResponse({ description: 'Too many failed attempts for this email and client.' })
@@ -62,6 +63,7 @@ export class AuthController {
   @Post('demo/register')
   @ApiOperation({ summary: 'Create a local demonstration account with the default USER role' })
   @ApiCreatedResponse({ type: SessionResponse })
+  @ApiBadRequestResponse({ description: 'Invalid email, password, display name or request body.' })
   @ApiConflictResponse({ description: 'An account with this email already exists.' })
   @ApiNotFoundResponse({ description: 'Local registration is disabled outside local mode.' })
   register(@Body(new DemoRegisterPipe()) body: DemoRegisterDto): Promise<IssuedSession> {
@@ -72,6 +74,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Exchange a server-verified Google ID token for an application session' })
   @ApiOkResponse({ type: SessionResponse })
+  @ApiBadRequestResponse({ description: 'Missing or malformed credential.' })
   @ApiUnauthorizedResponse({ description: 'The token signature, issuer, audience, expiry or email is invalid.' })
   @ApiServiceUnavailableResponse({ description: 'GOOGLE_CLIENT_ID is not configured or Google keys are unreachable.' })
   google(@Body(new GoogleLoginPipe()) body: GoogleLoginDto): Promise<IssuedSession> {

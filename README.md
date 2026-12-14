@@ -1,25 +1,28 @@
 # SelmiDental
 
-SelmiDental is a bilingual platform for a Tunisian dental prosthetics laboratory and an individual Angular coursework project. The first slice includes a French-first laboratory overview, a persistent English switch and a versioned NestJS API. [Development status](DEVELOPMENT-STATUS.md) tracks implemented features and outstanding work.
+SelmiDental is a bilingual platform for a Tunisian dental prosthetics laboratory and an individual Angular coursework project. The academic demo runs locally with Docker Compose. The separate online marketing preview contains no private portal, API or patient data. [Development status](DEVELOPMENT-STATUS.md) tracks implemented features and outstanding work.
 
-## Run locally
+## Academic demo: one-command Docker launch
 
-Use Node 22.23.1 and npm. Start each application in a separate terminal from the repository root. The first installation downloads the locked packages.
+Install Docker Desktop with Compose, then run this from the repository root:
 
-```powershell
-cd frontend
-npm ci
-npm start
+```sh
+docker compose up --build
 ```
 
-```powershell
-cd backend
-npm ci
-npm run build
-npm start
+The first run needs network access for images and locked npm packages; it needs no cloud account or credentials. Compose generates local database and storage credentials, waits for PostgreSQL and MinIO, applies Prisma migrations, seeds the demo catalog, and starts Angular/Nginx, NestJS and Mailpit. Keep this terminal open. If ports 4200 or 5000 are already occupied, stop the other process first. Optional staff/admin demo credentials can be placed in a root `.env` copied from `.env.example`; empty values disable those accounts. Demo accounts work only with `APP_MODE=local`.
+
+Open the [app](http://127.0.0.1:4200/), [Swagger](http://127.0.0.1:5000/swagger), [database readiness](http://127.0.0.1:5000/api/v1/health/ready), and [Mailpit](http://127.0.0.1:8025/). MinIO is on loopback port 9000. Run the existing smoke check from a second terminal:
+
+```sh
+docker compose exec -T api node test/docker-smoke.mjs
 ```
 
-Open the [laboratory overview](http://127.0.0.1:4200/) and the [API health response](http://127.0.0.1:5000/api/v1/health). The first route renders the approved wordmark and emerald background. The second returns `{"status":"ok"}`.
+This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic email delivery to Mailpit. Stop with `Ctrl+C` followed by `docker compose down`; keep volumes to preserve the local demo database. A fresh-volume build and smoke check passed on 11 December 2026; repeat on a second clean machine for course acceptance.
+
+### Native development without Compose
+
+Use Node 22.23.1, npm and a local PostgreSQL database. Configure only local values in ignored `backend/.env.local` (see `.env.example`). From `backend`, run `npm ci`, `npm run build`, `npm run db:migrate`, `npm run db:seed`, then `npm start`. From a separate terminal in `frontend`, run `npm ci` and `npm start`. This route needs a running local PostgreSQL instance; the Compose path above supplies all demo dependencies.
 
 ![French laboratory overview at 1440 pixels](docs/screenshots/foundation/fr-1440.png)
 
@@ -42,9 +45,7 @@ Sign-in and registration are at `/connexion`, the dentist account (profile, clin
 
 For local Google sign-in, set `GOOGLE_CLIENT_ID` in the ignored `backend/.env.local`; the client ID is public and no Google client secret belongs in this app. To give one verified Google account the `ADMIN` role, also set `GOOGLE_ADMIN_EMAIL` to that account's exact email. Other Google accounts are created as `USER`. Register `http://localhost:4200` as an authorized JavaScript origin in Google Cloud, restart the API after changing its environment, and visit `http://localhost:4200/connexion` (use `localhost`, not `127.0.0.1`). The button appears when `/api/v1/auth/config` reports the client ID. Google test-user and consent-screen settings still apply.
 
-The Docker entry point is `docker compose up --build`. Compose generates local database credentials, applies migrations, seeds the catalog, serves Angular through Nginx and starts MinIO and Mailpit. Set the optional demo staff credentials in the root `.env` to enable `/admin/services`; without them, staff sign-in remains disabled. Stop other processes using ports 4200 and 5000 before starting Compose. A fresh-volume build and startup passed on 11 December 2026, without cloud credentials. Open the app on 4200, API/Swagger on 5000, Mailpit on 8025 and local MinIO on 9000. [Compose definition](docker-compose.yml)
-
-Run `docker compose exec -T api node test/docker-smoke.mjs` to check readiness, Swagger, Nginx proxy/SPA, MinIO, seeded catalog and actual localized Mailpit delivery with outbox idempotency. Only synthetic mail is sent to the local catcher; no external provider is enabled. API details: [Mailpit documentation](https://mailpit.axllent.org/docs/api-v1/).
+The [Compose definition](docker-compose.yml) is the academic environment. It uses local Mailpit only; no external mail provider is enabled. The online marketing environment is built separately and does not connect to this local database.
 
 Run the API integration tests with `npm run test:db` from `backend` (or `test:catalog` / `test:auth` separately); it requires the local database settings in `backend/.env.local` and checks that the database host is loopback before writing temporary test records. `npm run e2e` from `frontend` starts the API on port 5100 and the Angular app on 4210 for the browser checks (override with `E2E_API_PORT`/`E2E_WEB_PORT`; use `PW_CHANNEL=chrome` to use installed Chrome). Set `DEMO_STAFF_EMAIL`/`DEMO_STAFF_PASSWORD` and `DEMO_ADMIN_EMAIL`/`DEMO_ADMIN_PASSWORD` in the environment or local backend file to run the staff and admin flows.
 

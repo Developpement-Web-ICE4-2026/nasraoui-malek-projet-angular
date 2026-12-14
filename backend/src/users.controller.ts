@@ -105,6 +105,7 @@ export class UsersController {
   @ApiOperation({ summary: 'List accounts with their clinic, optionally filtered by verification state' })
   @ApiQuery({ name: 'verification', required: false, enum: verificationFilters })
   @ApiOkResponse({ type: ManagedUser, isArray: true })
+  @ApiBadRequestResponse({ description: 'Invalid verification filter.' })
   async users(@Query('verification') verification?: string): Promise<ManagedUser[]> {
     if (verification !== undefined && !verificationFilters.includes(verification as ClientVerification)) {
       throw new BadRequestException('verification must be NONE, PENDING, APPROVED or REJECTED.');
@@ -127,6 +128,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Approve (role becomes CLIENT) or reject a pending dentist verification' })
   @ApiParam({ name: 'id', format: 'uuid' })
   @ApiOkResponse({ type: UserProfile })
+  @ApiBadRequestResponse({ description: 'Invalid account UUID or verification decision.' })
   @ApiNotFoundResponse({ description: 'The account does not exist.' })
   @ApiConflictResponse({ description: 'The account has no pending request.' })
   decide(
@@ -156,6 +158,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Change another account’s role (ADMIN only; ADMIN accounts and self excluded)' })
   @ApiParam({ name: 'id', format: 'uuid' })
   @ApiOkResponse({ type: UserProfile })
+  @ApiBadRequestResponse({ description: 'Invalid account UUID or assignable role.' })
   @ApiNotFoundResponse({ description: 'The account does not exist.' })
   changeRole(
     @Req() request: AuthenticatedRequest,

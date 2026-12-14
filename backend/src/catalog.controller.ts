@@ -1,5 +1,5 @@
 import { Body, ConflictException, Controller, Delete, Get, HttpCode, HttpException, HttpStatus, Logger, NotFoundException, Param, Patch, Post, ServiceUnavailableException } from '@nestjs/common';
-import { ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiProperty, ApiServiceUnavailableResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiConflictResponse, ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiProperty, ApiServiceUnavailableResponse, ApiTags } from '@nestjs/swagger';
 import { CreateServiceDto, CreateServicePipe, UpdateServiceDto, UpdateServicePipe } from './catalog.dto.js';
 import { DatabaseService } from './database.service.js';
 import { Authorize } from './auth.guard.js';
@@ -58,6 +58,8 @@ export class CatalogController {
   @Authorize('STAFF', 'ADMIN')
   @ApiOperation({ summary: 'Create a service as staff' })
   @ApiCreatedResponse({ type: ManagedService })
+  @ApiBadRequestResponse({ description: 'Invalid slug, title, active flag or photo selection.' })
+  @ApiConflictResponse({ description: 'A service with this slug already exists.' })
   async create(@Body(new CreateServicePipe()) body: CreateServiceDto): Promise<ManagedService> {
     try {
       return await this.database.db.service.create({
@@ -76,6 +78,7 @@ export class CatalogController {
   @ApiNotFoundResponse({ description: 'The service does not exist.' })
   @ApiOperation({ summary: 'Update a service as staff' })
   @ApiOkResponse({ type: ManagedService })
+  @ApiBadRequestResponse({ description: 'Invalid or empty update body.' })
   async update(
     @Param('slug') slug: string,
     @Body(new UpdateServicePipe()) body: UpdateServiceDto,
