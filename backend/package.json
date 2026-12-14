@@ -10,6 +10,7 @@
     "test:catalog": "node --env-file=.env.local --test test/catalog.test.mjs",
     "test:auth": "node --env-file=.env.local --test test/auth.test.mjs",
     "test:hosted-email": "node --test test/hosted-email.test.mjs",
+    "test:website": "node --env-file=.env.local --test test/website.test.mjs",
     "test:booking": "node --env-file=.env.local --test test/booking.test.mjs",
     "test:cases": "node --env-file=.env.local --test test/cases.test.mjs",
     "test:db": "node --env-file=.env.local --test --test-concurrency=1 test/catalog.test.mjs test/auth.test.mjs test/booking.test.mjs test/cases.test.mjs",

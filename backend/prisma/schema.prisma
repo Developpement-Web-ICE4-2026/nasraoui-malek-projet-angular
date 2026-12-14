@@ -72,6 +72,26 @@ model AuthRateLimit {
   expiresAt DateTime @db.Timestamptz(3)
 }
 
+/// Public website copy and verified contact details. Empty values are not rendered.
+model WebsiteSetting {
+  key       String @id @db.VarChar(60)
+  value     String @db.VarChar(500)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// Public product photography is separate from private case media.
+model Technology {
+  id            String @id @db.VarChar(60)
+  titleFr       String @db.VarChar(120)
+  titleEn       String @db.VarChar(120)
+  descriptionFr String @db.VarChar(500)
+  descriptionEn String @db.VarChar(500)
+  photo         String @db.VarChar(60)
+  published     Boolean @default(true)
+  position      Int
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+}
+
 model Clinic {
   id          String             @id @default(uuid())
   name        String

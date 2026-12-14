@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { createApp } from '../dist/application.js';
+import { DatabaseService } from '../dist/database.service.js';
+
+test('website settings and equipment edits require ADMIN and update public reads', async () => {
+  if (existsSync('/run/app-db/password')) process.env.DATABASE_URL = `postgresql://selmi:${readFileSync('/run/app-db/password', 'utf8').trim()}@db:5432/selmi`;
+  const dbUrl = new URL(process.env.DATABASE_URL);
+  assert.equal(process.env.APP_MODE, 'local');
+  assert.ok(['localhost', '127.0.0.1'].includes(dbUrl.hostname) || (dbUrl.hostname === 'db' && existsSync('/run/app-db/password')));
+  const originalEmail = process.env.DEMO_ADMIN_EMAIL;
+  const originalPassword = process.env.DEMO_ADMIN_PASSWORD;
+  const originalStaffEmail = process.env.DEMO_STAFF_EMAIL;
+  const originalStaffPassword = process.env.DEMO_STAFF_PASSWORD;
+  const email = `website-admin-${randomUUID()}@example.local`;
+  const password = `website-${randomUUID()}`;
+  const staffEmail = `website-staff-${randomUUID()}@example.local`;
+  const staffPassword = `website-${randomUUID()}`;
+  process.env.DEMO_ADMIN_EMAIL = email;
+  process.env.DEMO_ADMIN_PASSWORD = password;
+  process.env.DEMO_STAFF_EMAIL = staffEmail;
+  process.env.DEMO_STAFF_PASSWORD = staffPassword;
+  const app = await createApp();
+  const database = app.get(DatabaseService);
+  const previous = await database.db.technology.findUniqueOrThrow({ where: { id: 'accufab-d1s' } });
+  const key = 'heroTitleFr';
+  const oldSetting = await database.db.websiteSetting.findUnique({ where: { key } });
+  try {
+    await app.listen(0, '127.0.0.1');
+    const root = (await app.getUrl()) + '/api/v1';
+    const json = { 'content-type': 'application/json' };
+    assert.equal((await fetch(root + '/website')).status, 200);
+    assert.equal((await fetch(root + '/website', { method: 'PATCH', headers: json, body: JSON.stringify({ [key]: 'Unauthorized' }) })).status, 401);
+    const staffLogin = await fetch(root + '/auth/demo/login', { method: 'POST', headers: json, body: JSON.stringify({ email: staffEmail, password: staffPassword }) });
+    assert.equal(staffLogin.status, 200);
+    const staffToken = (await staffLogin.json()).token;
+    assert.equal((await fetch(root + '/website', { method: 'PATCH', headers: { ...json, authorization: `Bearer ${staffToken}` }, body: JSON.stringify({ [key]: 'Staff cannot edit' }) })).status, 403);
+    const login = await fetch(root + '/auth/demo/login', { method: 'POST', headers: json, body: JSON.stringify({ email, password }) });
+    assert.equal(login.status, 200);
+    const { token } = await login.json();
+    const headers = { ...json, authorization: `Bearer ${token}` };
+    assert.equal((await fetch(root + '/website', { method: 'PATCH', headers, body: JSON.stringify({ facebook: 'javascript:alert(1)' }) })).status, 400);
+    assert.equal((await fetch(root + '/website', { method: 'PATCH', headers, body: JSON.stringify({ labPhoto: 'private-case-file' }) })).status, 400);
+    assert.equal((await fetch(root + '/website', { method: 'PATCH', headers, body: JSON.stringify({ [key]: 'Titre de test' }) })).status, 200);
+    assert.equal((await (await fetch(root + '/website')).json())[key], 'Titre de test');
+    assert.equal((await fetch(root + '/technologies/accufab-d1s', { method: 'PATCH', headers, body: JSON.stringify({ photo: 'https://remote.example/image.jpg' }) })).status, 400);
+    assert.equal((await fetch(root + '/technologies/accufab-d1s', { method: 'PATCH', headers, body: JSON.stringify({ published: false }) })).status, 200);
+    assert.ok(!(await (await fetch(root + '/technologies')).json()).some(row => row.id === 'accufab-d1s'));
+    assert.ok((await (await fetch(root + '/technologies/manage', { headers })).json()).some(row => row.id === 'accufab-d1s' && !row.published));
+  } finally {
+    await database.db.technology.update({ where: { id: previous.id }, data: { titleFr: previous.titleFr, titleEn: previous.titleEn, descriptionFr: previous.descriptionFr, descriptionEn: previous.descriptionEn, photo: previous.photo, published: previous.published, position: previous.position } });
+    if (oldSetting) await database.db.websiteSetting.update({ where: { key }, data: { value: oldSetting.value } });
+    else await database.db.websiteSetting.deleteMany({ where: { key } });
+    await database.db.user.deleteMany({ where: { provider: 'local', email } });
+    await database.db.user.deleteMany({ where: { provider: 'local', email: staffEmail } });
+    await app.close();
+    if (originalEmail === undefined) delete process.env.DEMO_ADMIN_EMAIL; else process.env.DEMO_ADMIN_EMAIL = originalEmail;
+    if (originalPassword === undefined) delete process.env.DEMO_ADMIN_PASSWORD; else process.env.DEMO_ADMIN_PASSWORD = originalPassword;
+    if (originalStaffEmail === undefined) delete process.env.DEMO_STAFF_EMAIL; else process.env.DEMO_STAFF_EMAIL = originalStaffEmail;
+    if (originalStaffPassword === undefined) delete process.env.DEMO_STAFF_PASSWORD; else process.env.DEMO_STAFF_PASSWORD = originalStaffPassword;
+  }
+});

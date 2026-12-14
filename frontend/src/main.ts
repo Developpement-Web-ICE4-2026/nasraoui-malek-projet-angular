@@ -16,11 +16,16 @@ import { UserManagement } from './app/user-management/user-management';
 import { CaseBoard } from './app/case-board';
 import { CaseDetailPage } from './app/case-detail';
 import { environment } from './environments/environment';
+import { WebsiteManagement } from './app/website-management';
+import { ContactPage, LegalPage, NotFoundPage, PrivacyPage } from './app/public-pages';
 
 const publicRoutes: Routes = [
   { path: '', component: LabOverview },
   { path: 'laboratoire', component: About },
   { path: 'services/:slug', component: ServiceDetail },
+  { path: 'contact', component: ContactPage },
+  { path: 'mentions-legales', component: LegalPage },
+  { path: 'confidentialite', component: PrivacyPage },
 ];
 const privateRoutes: Routes = [
   { path: 'connexion', component: SignIn },
@@ -34,12 +39,13 @@ const privateRoutes: Routes = [
   { path: 'admin/utilisateurs', component: UserManagement, canActivate: [staffGuard] },
   { path: 'admin/dossiers', component: CaseBoard, canActivate: [staffGuard] },
   { path: 'admin/dossiers/:id', component: CaseDetailPage, canActivate: [staffGuard] },
+  { path: 'admin/site-web', component: WebsiteManagement, canActivate: [roleGuard('ADMIN')] },
 ];
 
 bootstrapApplication(App, {
   providers: [provideHttpClient(withInterceptors([authInterceptor, sessionErrorInterceptor])), provideRouter([
     ...publicRoutes,
     ...(environment.publicPreview ? [] : privateRoutes),
-    { path: '**', redirectTo: '' },
+    { path: '**', component: NotFoundPage },
   ], withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }))],
 }).catch(error => console.error(error));

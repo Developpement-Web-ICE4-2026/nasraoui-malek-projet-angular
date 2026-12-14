@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /compte
+Disallow: /dossiers
+Sitemap: https://selmidental-preview.vercel.app/sitemap.xml
