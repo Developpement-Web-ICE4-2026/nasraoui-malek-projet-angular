@@ -6,7 +6,7 @@ const keyLength = 64;
 // Used when an account does not exist, so a miss costs the same time as a wrong password.
 const decoyHash = `scrypt$${randomBytes(16).toString('base64url')}$${randomBytes(keyLength).toString('base64url')}`;
 
-/** Local demonstration accounts only: production identities come from Google. */
+/** Scrypt hashes for local demonstrations and hosted email/password identities. */
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
   const key = await scrypt(password, salt, keyLength);

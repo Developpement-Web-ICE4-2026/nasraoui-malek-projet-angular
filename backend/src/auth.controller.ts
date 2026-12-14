@@ -15,7 +15,7 @@ export class UserProfile implements SessionUser {
   @ApiProperty({ enum: roles, example: 'USER' }) role!: SessionUser['role'];
   @ApiProperty({ enum: verificationStates, example: 'NONE' }) verification!: SessionUser['verification'];
   @ApiProperty({ enum: ['fr', 'en'], example: 'fr' }) locale!: string;
-  @ApiProperty({ enum: ['local', 'google'], example: 'local' }) provider!: string;
+  @ApiProperty({ enum: ['local', 'email', 'google'], example: 'email' }) provider!: string;
 }
 
 class AuthConfig {
@@ -33,6 +33,13 @@ class SessionResponse implements IssuedSession {
 interface ClientRequest {
   ip?: string;
   socket?: { remoteAddress?: string };
+  headers: { 'x-vercel-forwarded-for'?: string };
+}
+
+function clientKey(request: ClientRequest): string {
+  return process.env.APP_MODE === 'hosted'
+    ? request.headers['x-vercel-forwarded-for'] ?? request.ip ?? 'unknown'
+    : request.ip ?? request.socket?.remoteAddress ?? 'unknown';
 }
 
 @ApiTags('Authentication')
@@ -57,7 +64,19 @@ export class AuthController {
   @ApiTooManyRequestsResponse({ description: 'Too many failed attempts for this email and client.' })
   @ApiServiceUnavailableResponse({ description: 'The matching bootstrap account has no password configured.' })
   login(@Body(new DemoLoginPipe()) body: DemoLoginDto, @Req() request: ClientRequest): Promise<IssuedSession> {
-    return this.auth.loginLocal(body.email, body.password, request.ip ?? request.socket?.remoteAddress ?? 'unknown');
+    return this.auth.loginLocal(body.email, body.password, clientKey(request));
+  }
+
+  @Post('email/login')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Sign in with an email/password account; local bootstrap accounts work only in local mode' })
+  @ApiOkResponse({ type: SessionResponse })
+  @ApiBadRequestResponse({ description: 'Invalid email, password or request body.' })
+  @ApiUnauthorizedResponse({ description: 'Invalid credentials.' })
+  @ApiTooManyRequestsResponse({ description: 'Too many failed attempts.' })
+  @ApiServiceUnavailableResponse({ description: 'Hosted authentication is not configured.' })
+  emailLogin(@Body(new DemoLoginPipe()) body: DemoLoginDto, @Req() request: ClientRequest): Promise<IssuedSession> {
+    return this.auth.loginEmail(body.email, body.password, clientKey(request));
   }
 
   @Post('demo/register')
@@ -68,6 +87,17 @@ export class AuthController {
   @ApiNotFoundResponse({ description: 'Local registration is disabled outside local mode.' })
   register(@Body(new DemoRegisterPipe()) body: DemoRegisterDto): Promise<IssuedSession> {
     return this.auth.registerLocal(body.email, body.password, body.displayName);
+  }
+
+  @Post('email/register')
+  @ApiOperation({ summary: 'Create an unverified USER email/password account; clinic access still requires staff approval' })
+  @ApiCreatedResponse({ type: SessionResponse })
+  @ApiBadRequestResponse({ description: 'Invalid email, password, display name or request body.' })
+  @ApiConflictResponse({ description: 'An account with this email already exists.' })
+  @ApiTooManyRequestsResponse({ description: 'Too many registration attempts from this client.' })
+  @ApiServiceUnavailableResponse({ description: 'Hosted authentication is not configured.' })
+  emailRegister(@Body(new DemoRegisterPipe()) body: DemoRegisterDto, @Req() request: ClientRequest): Promise<IssuedSession> {
+    return this.auth.registerEmail(body.email, body.password, body.displayName, clientKey(request));
   }
 
   @Post('google')

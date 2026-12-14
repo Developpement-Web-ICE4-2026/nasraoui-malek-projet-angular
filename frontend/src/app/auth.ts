@@ -12,7 +12,7 @@ export interface UserProfile {
   role: Role;
   verification: ClientVerification;
   locale: 'fr' | 'en';
-  provider: 'local' | 'google';
+  provider: 'local' | 'email' | 'google';
 }
 
 export interface Session {
@@ -46,7 +46,7 @@ export class Auth {
   }
 
   login(email: string, password: string): Observable<UserProfile> {
-    return this.http.post<Session>('/api/v1/auth/demo/login', { email, password }).pipe(
+    return this.http.post<Session>('/api/v1/auth/email/login', { email, password }).pipe(
       tap(session => this.currentSession.set(session)),
       map(session => session.user),
     );
@@ -66,7 +66,7 @@ export class Auth {
   }
 
   register(displayName: string, email: string, password: string): Observable<UserProfile> {
-    return this.http.post<Session>('/api/v1/auth/demo/register', { displayName, email, password }).pipe(
+    return this.http.post<Session>('/api/v1/auth/email/register', { displayName, email, password }).pipe(
       tap(session => this.currentSession.set(session)),
       map(session => session.user),
     );

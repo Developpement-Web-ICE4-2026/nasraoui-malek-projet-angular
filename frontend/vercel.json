@@ -5,8 +5,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/selmidental/browser",
   "routes": [
-    { "src": "/api/(.*)", "dest": "${BACKEND_URL}/api/$1", "env": ["BACKEND_URL"] },
-    { "src": "/swagger(.*)", "dest": "${BACKEND_URL}/swagger$1", "env": ["BACKEND_URL"] },
+    { "src": "/api/(.*)", "dest": "${BACKEND_URL}/api/$1", "env": ["BACKEND_URL"],
+      "transforms": [{ "type": "request.headers", "op": "set", "target": { "key": "x-vercel-protection-bypass" }, "args": "$BACKEND_BYPASS", "env": ["BACKEND_BYPASS"] }] },
+    { "src": "/swagger(.*)", "dest": "${BACKEND_URL}/swagger$1", "env": ["BACKEND_URL"],
+      "transforms": [{ "type": "request.headers", "op": "set", "target": { "key": "x-vercel-protection-bypass" }, "args": "$BACKEND_BYPASS", "env": ["BACKEND_BYPASS"] }] },
     { "handle": "filesystem" },
     { "src": "/.*", "dest": "/index.html" }
   ]

@@ -66,6 +66,12 @@ model AuthSession {
   @@index([expiresAt])
 }
 
+model AuthRateLimit {
+  key       String   @id @db.Char(64)
+  attempts  Int
+  expiresAt DateTime @db.Timestamptz(3)
+}
+
 model Clinic {
   id          String             @id @default(uuid())
   name        String

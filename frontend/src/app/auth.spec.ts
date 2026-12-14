@@ -23,7 +23,7 @@ beforeEach(() => {
 
 function signIn(auth: Auth, http: HttpTestingController, user = dentist): void {
   auth.login(user.email, 'a-long-local-demo-password').subscribe();
-  http.expectOne('/api/v1/auth/demo/login').flush({
+  http.expectOne('/api/v1/auth/email/login').flush({
     token: 'ephemeral-token', expiresAt: new Date(Date.now() + 60_000).toISOString(), user,
   });
 }

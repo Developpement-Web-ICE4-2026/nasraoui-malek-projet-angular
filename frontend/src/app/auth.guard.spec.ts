@@ -15,7 +15,7 @@ function setup(role?: Role): Router {
   TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
   if (role) {
     TestBed.inject(Auth).login('x@example.local', 'a-long-password-1').subscribe();
-    TestBed.inject(HttpTestingController).expectOne('/api/v1/auth/demo/login').flush({
+    TestBed.inject(HttpTestingController).expectOne('/api/v1/auth/email/login').flush({
       token: 't', expiresAt: '', user: { id: '1', email: 'x@example.local', displayName: 'X', role, verification: 'NONE', locale: 'fr', provider: 'local' },
     });
   }
