@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from './database.service.js';
 import type { ClientVerification, Role } from './generated/prisma/client.js';
@@ -26,41 +26,44 @@ export const sessionUserFields = {
 const sessionLifetimeMs = 60 * 60 * 1000;
 
 /**
- * Opaque, short-lived bearer sessions kept in API memory. The user row is re-read on every
- * request so a role change or verification decision takes effect immediately.
+ * Only a hash of each opaque bearer token is stored in PostgreSQL. Sessions remain valid
+ * across API instances; the user row is re-read so role changes take effect immediately.
  */
 @Injectable()
 export class SessionService {
-  private readonly sessions = new Map<string, { userId: string; provider: string; expiresAt: number }>();
-
   constructor(private readonly database: DatabaseService) {}
 
-  issue(user: SessionUser): IssuedSession {
-    const now = Date.now();
-    for (const [token, session] of this.sessions) {
-      if (session.expiresAt <= now) this.sessions.delete(token);
-    }
+  async issue(user: SessionUser): Promise<IssuedSession> {
     const token = randomBytes(32).toString('base64url');
-    const expiresAt = now + sessionLifetimeMs;
-    this.sessions.set(token, { userId: user.id, provider: user.provider, expiresAt });
-    return { token, expiresAt: new Date(expiresAt).toISOString(), user };
+    const expiresAt = new Date(Date.now() + sessionLifetimeMs);
+    await this.database.db.authSession.create({ data: {
+      tokenHash: hashToken(token), userId: user.id, provider: user.provider, expiresAt,
+    } });
+    return { token, expiresAt: expiresAt.toISOString(), user };
   }
 
   async resolve(token: string): Promise<SessionUser | null> {
-    const session = this.sessions.get(token);
+    const tokenHash = hashToken(token);
+    const session = await this.database.db.authSession.findUnique({ where: { tokenHash }, select: {
+      userId: true, provider: true, expiresAt: true,
+    } });
     if (!session) return null;
-    if (session.expiresAt <= Date.now()) {
-      this.sessions.delete(token);
+    if (session.expiresAt.getTime() <= Date.now()) {
+      await this.database.db.authSession.deleteMany({ where: { tokenHash } });
       return null;
     }
     // Local demonstration identities stop working as soon as the API leaves local mode.
     if (session.provider === 'local' && process.env.APP_MODE !== 'local') return null;
     const user = await this.database.db.user.findUnique({ where: { id: session.userId }, select: sessionUserFields });
-    if (!user) this.sessions.delete(token);
+    if (!user) await this.database.db.authSession.deleteMany({ where: { tokenHash } });
     return user;
   }
 
-  revoke(token: string): void {
-    this.sessions.delete(token);
+  async revoke(token: string): Promise<void> {
+    await this.database.db.authSession.deleteMany({ where: { tokenHash: hashToken(token) } });
   }
+}
+
+function hashToken(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
 }

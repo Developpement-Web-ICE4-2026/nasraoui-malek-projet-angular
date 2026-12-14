@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSign, generateKeyPairSync, randomUUID } from 'node:crypto';
+import { createHash, createSign, generateKeyPairSync, randomUUID } from 'node:crypto';
 import { createApp } from '../dist/app.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { GoogleTokenVerifier } from '../dist/google-token.verifier.js';
+import { SessionService } from '../dist/session.service.js';
 
 const savedEnv = { ...process.env };
 
@@ -66,6 +67,16 @@ test('roles, client verification, clinic ownership, audit and Google token verif
     const me = await call('GET', '/auth/me', dentist);
     assert.equal(me.status, 200);
     assert.equal(me.body.email, dentistEmail);
+    const independentSessions = new SessionService(database);
+    assert.equal((await independentSessions.resolve(dentist)).id, dentistId);
+    const tokenHash = createHash('sha256').update(dentist).digest('hex');
+    const stored = await database.db.authSession.findUnique({ where: { tokenHash } });
+    assert.equal(stored.userId, dentistId);
+    assert.ok(!JSON.stringify(stored).includes(dentist));
+    const extra = await independentSessions.issue(me.body);
+    assert.equal((await call('GET', '/auth/me', extra.token)).status, 200);
+    assert.equal((await call('POST', '/auth/logout', extra.token)).status, 204);
+    assert.equal((await call('GET', '/auth/me', extra.token)).status, 401);
     assert.equal((await call('GET', '/auth/me')).status, 401);
     assert.equal((await call('PATCH', '/me', dentist, { locale: 'en' })).body.locale, 'en');
 

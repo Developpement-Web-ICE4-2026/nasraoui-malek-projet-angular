@@ -94,7 +94,7 @@ export class AuthController {
   @Authorize()
   @ApiOperation({ summary: 'Revoke the current session' })
   @ApiNoContentResponse()
-  logout(@Req() request: AuthenticatedRequest): void {
-    this.sessions.revoke(request.sessionToken);
+  logout(@Req() request: AuthenticatedRequest): Promise<void> {
+    return this.sessions.revoke(request.sessionToken);
   }
 }

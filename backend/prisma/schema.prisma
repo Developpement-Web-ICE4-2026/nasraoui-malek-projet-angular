@@ -48,9 +48,22 @@ model User {
   memberships     ClinicMembership[]
   appointments    Appointment[]
   cases           DentalCase[]
+  sessions        AuthSession[]
 
   @@unique([provider, providerSubject])
   @@index([verification])
+}
+
+model AuthSession {
+  tokenHash String   @id @db.Char(64)
+  userId    String
+  provider  String
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model Clinic {
