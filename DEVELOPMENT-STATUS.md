@@ -1,5 +1,13 @@
 # SelmiDental development status
 
+## Production authentication repair (14 December 2026)
+
+Branch `fix/production-auth`, commit `034a766`. Public Production previously routed `/api/*` to Angular HTML because frontend Production lacked backend rewrite variables; API Production lacked configuration. The owner authorized public password registration without email verification. Hosted email registration/login now creates USER/NONE identities, uses scrypt and persistent database throttling, and preserves local-only demo identities. Migration 0009 was applied explicitly to separate Neon development and production branches. Production received all nine checked-in migrations and one synthetic service; there were no pre-existing users and test accounts were removed.
+
+Frontend Production now rewrites `/api/*` to the no-domain, SSO-protected API Production deployment with a server-side protection bypass. Direct anonymous backend requests return 302; public same-origin readiness returns JSON 200, anonymous `/me` returns 401. Production API has hosted mode, pooled Neon URL, exact public CORS origin, Google client ID and rate-limit key; no Google admin email. Live API checks passed registration 201, login 200, `/me` 200, logout 204, revoked token 401, role escalation 400 and invalid Google credential 401. No application session cookie was issued. CORS echoed the exact public origin and omitted the allow-origin header for an untrusted origin.
+
+Backend build, local auth test 1/1, hosted email test against Neon development 1/1, frontend build and focused auth component tests 7/7 passed. Headless Chrome on the public site passed desktop registration/logout and Pixel 7 login/logout with no horizontal overflow. Google Identity Services rendered its button without console errors, but no real Google account round trip or Google Cloud authorized-origin review was performed. Private R2 uploads and external email remain unavailable. The academic Compose architecture and Sprint 7 were untouched.
+
 ## Sprint 6.5 · Cloud Integration (14 December 2026)
 
 Branch `feature/sd-039-cloud-integration`; SD-039 remains **En cours**. Persistent one-hour bearer sessions now store only SHA-256 token hashes in PostgreSQL, re-read current roles and support logout revocation (`4375197`). New migration `0008_persistent_sessions` passed local `db:migrate`; focused local auth test passed 1/1, including cross-instance resolution and revocation. The academic Compose topology was not changed or rebuilt.
