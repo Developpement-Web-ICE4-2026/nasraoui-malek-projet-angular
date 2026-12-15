@@ -228,7 +228,7 @@
     "title": "Technology showcase and CRUD",
     "user_story": "As staff I want equipment content",
     "acceptance_criteria": "White-stage assets, unknown models labeled, editable content",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-013",
@@ -237,7 +237,7 @@
     "dependencies": [
       "SD-012"
     ],
-    "evidence": "11 Dec 2026 partial visual showcase: illustrative equipment photography and honest model disclaimers on public pages. Editable technology records/translations are still pending; SD-013 remains in Backlog."
+    "evidence": "15 Dec 2026 Sprint 6.6: four owner-approved optimized product WebPs; bilingual technology rows persisted by migration 0010; ADMIN-only edit of names, descriptions, photo choice, order and publication. Public API serves published rows. Local website authorization test 1/1 and Playwright desktop/tablet/mobile review passed. Create/delete and arbitrary photo upload are not implemented; visual owner review remains."
   },
   {
     "id": "SD-014",
@@ -746,7 +746,7 @@
     "dependencies": [
       "SD-008"
     ],
-    "evidence": "14 Dec 2026: public full Angular Production at selmidental-preview.vercel.app; initial /api fallback to Angular HTML fixed with Production rewrite variables and server-side bypass to separate no-domain, SSO-protected API. Hosted email registration/login (commit 034a766), scrypt, DB throttling and persistent revocable sessions; owner approved registration without email verification. Separate Neon production migrated 0001-0009 and seeded with one synthetic service; no pre-existing accounts, test accounts deleted. Live API and Chrome desktop/mobile auth flows passed. Google button rendered but real hosted Google sign-in and authorized-origin review remain; private R2 and external mail remain unavailable. Academic Compose unchanged; SD-039 remains En cours."
+    "evidence": "14 Dec 2026: public full Angular Production at selmidental-preview.vercel.app with synthetic catalog, hosted password auth and directly protected API. 15 Dec Sprint 6.6: separate frontend/API Previews READY against Neon development branch migrated through 0010; owner-approved frontend deployment Share setting permits anyone with its link, while direct API keeps SSO. Isolated Playwright loaded the share link; public technology/website APIs returned 200 and anonymous /auth/me returned 401. Production was not promoted. Google login, private R2 uploads and external mail remain outstanding; Neon development branch expires 21 Dec 2026 20:20 Tunis."
   },
   {
     "id": "SD-040",

@@ -1,6 +1,6 @@
 # Professional online environment: deployment plan
 
-Prepared 14 December 2026 for owner review. This is a plan, not an online release. The academic `docker compose up --build` stack remains independent and unchanged. Use synthetic records only until the privacy, hosting and lab workflow reviews in `SECURITY.md` are complete.
+Originally prepared 14 December 2026 for owner review. Current deployed Preview results are recorded at the end; earlier sections document prior planning states. The academic `docker compose up --build` stack remains independent and unchanged. Use synthetic records only until the privacy, hosting and lab workflow reviews in `SECURITY.md` are complete.
 
 ## Production authentication repair · 14 December 2026
 
@@ -49,3 +49,6 @@ Live synthetic API checks passed: role escalation 400, registration 201 USER/NON
 4. Present the tested deployment, database/storage boundaries, costs and privacy limits for owner approval. Only then assign a public Production domain or relax access protection. Do not treat the existing protected Preview URL as a public link.
 
 No Vercel settings, aliases, deployments, Neon resources, R2 buckets or external mail were changed while preparing this plan.
+# Current Sprint 6.6 Preview (15 December 2026)
+
+The premium full Angular build was deployed to the existing `selmidental-preview` project as deployment `dpl_2CvrxqC9QFR3FaTq62gf27NXy1EE`, targeting **Preview**. Its same-origin `/api/v1` routes reach the separate READY NestJS API Preview `selmidental-i1dpztpz5-selmi-dental.vercel.app` on the Neon development branch after explicit migration `0010_website_management`. The API remains directly protected by Vercel SSO. The owner approved changing **only this frontend Preview deployment** to “Anyone with the link”; Vercel generated a deployment-specific share link, kept out of Git. A fresh isolated Playwright browser loaded the share link without Vercel login and received 200 JSON from public `/api/v1/technologies` and `/api/v1/website`, and 401 from anonymous `/api/v1/auth/me`. Production still serves the earlier design. The development branch expires 21 December 2026 at 20:20 Tunis time. Real hosted Google sign-in, arbitrary public photo uploads, private hosted R2 uploads, and external email were not verified or enabled. Earlier dated sections below describe prior states.

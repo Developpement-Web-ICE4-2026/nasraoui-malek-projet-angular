@@ -1,6 +1,6 @@
 # SelmiDental
 
-SelmiDental is a bilingual platform for a Tunisian dental prosthetics laboratory and an individual Angular coursework project. The academic demo runs locally with Docker Compose. The separate online marketing preview contains no private portal, API or patient data. [Development status](DEVELOPMENT-STATUS.md) tracks implemented features and outstanding work.
+SelmiDental is a bilingual platform for a Tunisian dental prosthetics laboratory and an individual Angular coursework project. The academic demo runs locally with Docker Compose. The separate online environment hosts the full Angular application and a protected NestJS API with synthetic data only. [Development status](DEVELOPMENT-STATUS.md) tracks implemented features and outstanding work.
 
 ## Academic demo: one-command Docker launch
 
@@ -22,7 +22,7 @@ This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic emai
 
 ## Professional online environment
 
-The existing Vercel frontend URL is a protected, frontend-only Preview. A separate [protected API Preview]([protected API Preview URL withheld]/) now serves NestJS against a migrated Neon development branch, with database-backed sessions. There is still **no public working-app URL**. Sprint 6.5 also adds a full Angular build configuration and an R2 storage adapter. Hosted end-to-end operation remains pending R2 bucket/credentials, frontend-to-API routing, Google origin setup and browser verification. See the [professional deployment record](docs/deployment/PROFESSIONAL-PLAN.md) for exact boundaries and configuration. The academic Compose stack does not use Neon, Vercel or R2. Use synthetic records only; do not upload patient data.
+The [public full application](https://selmidental-preview.vercel.app/) serves Angular and routes `/api/v1` to a separate, directly SSO-protected NestJS deployment. Password registration/login, persistent sessions and the synthetic service catalog work online. The Sprint 6.6 redesign is deployed as a **Preview** in the same Vercel frontend project, backed by a separate directly SSO-protected API Preview and the Neon development branch. Open its deployment in Vercel and use **Share → Copy Link** to obtain the current public review link; anyone with that link can view the marketing site, while private app routes still require SelmiDental login. The development branch expires 21 December 2026 at 20:20 Tunis time. Production has **not** been promoted to the Sprint 6.6 design. Real hosted Google sign-in remains unverified. Hosted private R2 uploads and external email remain unavailable. See the [deployment record](docs/deployment/PROFESSIONAL-PLAN.md) for boundaries. The academic Compose stack does not use Neon, Vercel or R2. Use synthetic records only; do not upload patient data.
 
 ### Native development without Compose
 
@@ -39,7 +39,7 @@ Open [Swagger UI](http://127.0.0.1:5000/swagger) and expand the health operation
 ![Swagger UI executing the live health endpoint](docs/screenshots/foundation/swagger-health.png)
 
 ## Assets
-`brand/logos/` approved original, transparent PNGs and traced SVGs; `brand/icons/`; `brand/backgrounds/` original emerald/ivory WebP; `brand/guidelines/` brand rules, previews and reference-only images; `brand/equipment/` supplied real photos, optimized white-stage versions and source catalog. Only use publication-approved assets on live site. Manufacturer alternate sources documented; downloads not included. No real STL scans included. Create a synthetic demo model in development, not a clinical artifact.
+`brand/logos/` contains the approved SelmiDental identity; `brand/equipment/SOURCES.md` records the owner-approved equipment product photos and their local optimized WebP copies. The Creality model name is withheld pending confirmation. No authentic laboratory interior or technician photographs have been supplied yet. The public cast model is attributed next to its viewer and is separate from private case files. [Before](docs/screenshots/marketing/pre-sprint-6-6-desktop.png) and [after desktop](docs/screenshots/marketing/sprint-6-6-desktop-local.png), [tablet](docs/screenshots/marketing/sprint-6-6-tablet-local.png), [mobile](docs/screenshots/marketing/sprint-6-6-mobile-local.png) and [admin](docs/screenshots/marketing/sprint-6-6-admin-local.png) captures show the local Sprint 6.6 build.
 
 ## Local and production infrastructure
 

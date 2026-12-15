@@ -2,9 +2,9 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-013, SD-014, SD-019, SD-020, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-014, SD-019, SD-020, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-039
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-013, SD-039
 - **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-035
 - **Terminé** · —
 
@@ -154,7 +154,7 @@ Evidence: Published-only public catalog, staff list/create/update/archive API, v
 
 ### SD-013 — Technology showcase and CRUD
 
-Sprint 2 | P0 | Marketing | Backlog | 3 points
+Sprint 2 | P0 | Marketing | En cours | 3 points
 
 As staff I want equipment content.
 
@@ -162,7 +162,7 @@ Manage equipment entries with editable translations and model confirmation.
 
 Acceptance: White-stage assets, unknown models labeled, editable content.
 Dependencies: SD-012.
-Evidence: 11 Dec 2026 partial visual showcase: illustrative equipment photography and honest model disclaimers on public pages. Editable technology records/translations are still pending; SD-013 remains in Backlog.
+Evidence: 15 Dec 2026 Sprint 6.6: four owner-approved optimized product WebPs; bilingual technology rows persisted by migration 0010; ADMIN-only edit of names, descriptions, photo choice, order and publication. Public API serves published rows. Local website authorization test 1/1 and Playwright desktop/tablet/mobile review passed. Create/delete and arbitrary photo upload are not implemented; visual owner review remains.
 
 ### SD-014 — Contact form and acknowledgment
 
@@ -464,7 +464,7 @@ Inspect approved development infrastructure and verify compatibility before prev
 
 Acceptance: Approved cloud resources only; synthetic data; storage and email adapters.
 Dependencies: SD-008.
-Evidence: 14 Dec 2026: public full Angular Production at selmidental-preview.vercel.app; initial /api fallback to Angular HTML fixed with Production rewrite variables and server-side bypass to separate no-domain, SSO-protected API. Hosted email registration/login (commit 034a766), scrypt, DB throttling and persistent revocable sessions; owner approved registration without email verification. Separate Neon production migrated 0001-0009 and seeded with one synthetic service; no pre-existing accounts, test accounts deleted. Live API and Chrome desktop/mobile auth flows passed. Google button rendered but real hosted Google sign-in and authorized-origin review remain; private R2 and external mail remain unavailable. Academic Compose unchanged; SD-039 remains En cours.
+Evidence: 14 Dec 2026: public full Angular Production at selmidental-preview.vercel.app with synthetic catalog, hosted password auth and directly protected API. 15 Dec Sprint 6.6: separate frontend/API Previews READY against Neon development branch migrated through 0010; owner-approved frontend deployment Share setting permits anyone with its link, while direct API keeps SSO. Isolated Playwright loaded the share link; public technology/website APIs returned 200 and anonymous /auth/me returned 401. Production was not promoted. Google login, private R2 uploads and external mail remain outstanding; Neon development branch expires 21 Dec 2026 20:20 Tunis.
 
 ### SD-040 — Complete README and requirement traceability
 
