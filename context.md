@@ -1,5 +1,7 @@
 # SelmiDental — Shared project context
 
+> 17 December 2026 academic sprint checkpoint: `fix/academic-swagger-assets` adds explicit hosted Swagger static-asset inclusion, descriptive OpenAPI parameters and a Chrome-rendered Swagger check/screenshot. Local Angular build (28 tests), API build (5 tests), Swagger Chrome and Compose config passed. Fresh Compose runtime is blocked by the stopped Docker engine; database-backed regression and hosted Preview verification remain open. No remote, deployment or production data changed. See `docs/academic-compliance.md` and `docs/agile/GITHUB-PUBLICATION-PLAN.md`. Earlier history below remains as recorded.
+
 > Purpose: compact handoff between Claude Code, Codex and the project owner. Read this first in a new session. It records durable decisions and the latest reported progress, not a replacement for the backlog or source code.
 >
 > Current checkpoint (15 December 2026): Sprint 6.6 marketing redesign is implemented and deployed to a full-app Vercel Preview. Its deployment-specific Share link is accessible without Vercel authentication; private SelmiDental routes retain app authentication and the direct API Preview retains Vercel SSO. Production still serves the earlier design. Academic Docker remains independent; Sprint 7 is untouched. Older entries below are chronological history.

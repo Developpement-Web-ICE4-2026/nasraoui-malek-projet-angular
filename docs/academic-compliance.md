@@ -1,5 +1,42 @@
 # Academic compliance audit
 
+## Technical sprint checkpoint — 17 December 2026
+
+Status is based on current source and executed checks, not on course acceptance. The denominator below is the 26 rows in this checkpoint; the deferred report and presentation are excluded. Before this sprint, 19/26 had current PASS evidence (73.1%). After local changes, 21/26 do (80.8%). PARTIAL and BLOCKED receive no credit. The earlier audit below is historical and its `VERIFIED` labels do not supersede this checkpoint.
+
+| Professor requirement | Status | Source file evidence | Test evidence | Remaining action |
+|---|---|---|---|---|
+| Angular standalone + TypeScript | PASS | `frontend/src/app/app.ts`, `frontend/package.json` | `npm run build` passed | Explain architecture in defense. |
+| Reusable components | PASS | `frontend/src/app/appointment-card/appointment-card.ts`, `service-card/service-card.ts` | 28 Angular tests passed | None. |
+| Explicit `@Input` / `@Output` | PASS | `frontend/src/app/language-switch.ts`, `appointment-card/appointment-card.ts` | Component specs passed | None. |
+| `@if` / `@for` structural control flow | PASS | `frontend/src/app/service-detail.ts`, `language-switch.ts` | Angular build passed | None. |
+| Useful custom pipe | PASS | `frontend/src/app/catalog.ts` (`ServiceTitle`), `booking.ts` (`LabDatePipe`) | `booking.spec.ts` passed | None. |
+| Services and DI | PASS | `frontend/src/app/catalog.ts`, `locale.ts` | Angular tests passed | None. |
+| Parameterized Router | PASS | `frontend/src/main.ts`, `app/service-detail.ts`, `case-detail.ts` | Angular build passed | None. |
+| Reactive forms | PASS | `frontend/src/app/service-management/service-management.ts`, `appointment-management/appointment-management.ts` | Angular build passed | None. |
+| Custom validator | PASS | `frontend/src/app/booking.ts`, `account.ts` | Validator specs passed | None. |
+| HttpClient integration | PASS | `frontend/src/app/catalog.ts`, `booking.ts` | Service test with HTTP controller passed | None. |
+| Complete CRUD: services | PASS | `frontend/src/app/service-management/service-management.ts`, `backend/src/catalog.controller.ts` | Existing catalog integration test; current Angular/API builds passed | Recheck database flow in isolated setup. DELETE logically unpublishes. |
+| Complete CRUD: availability | PASS | `frontend/src/app/appointment-management/appointment-management.ts`, `backend/src/booking.controller.ts` | Existing booking integration test; current Angular/API builds passed | Recheck database flow in isolated setup. Only free slots can be deleted. |
+| Service/Signal state | PASS | `frontend/src/app/locale.ts`, `appointment-management/appointment-management.ts` | Angular tests passed | None. |
+| Meaningful service unit test | PASS | `frontend/src/app/booking.spec.ts` | 28/28 frontend tests passed | None. |
+| Meaningful component unit test | PASS | `frontend/src/app/appointment-card/appointment-card.spec.ts` | 28/28 frontend tests passed | None. |
+| Route guards | PASS | `frontend/src/app/auth.guard.ts`, `main.ts` | Frontend guard spec passed | DB-backed manual check pending. |
+| HTTP interceptors | PASS | `frontend/src/app/auth.interceptor.ts`, `main.ts` | Frontend auth spec passed | None. |
+| REST/Swagger operation and parameter contract | PASS | `backend/src/*controller.ts`, `backend/src/application.ts`, `backend/test/health.test.mjs` | API 5/5 passed; every generated operation has a summary, described parameter and response; body-bearing actions and successful JSON responses have schemas | Extend schema checks as endpoints evolve. |
+| Actual local Swagger UI and screenshot | PASS | `frontend/scripts/check-swagger.mjs`, `docs/screenshots/foundation/swagger-ui-current.png`, `README.md` | Chrome rendered operations without page errors | None locally. |
+| Hosted Swagger UI asset repair | BLOCKED | `backend/vercel.json` includes `swagger-ui-dist` files for native NestJS function | Local HTTP assets and Chrome passed; hosted not redeployed | Obtain deployment approval, then verify Preview bundle and rendered UI. |
+| Docker/Compose configuration | PASS | `frontend/Dockerfile`, `backend/Dockerfile`, `docker-compose.yml`, `.env.example`, both `.dockerignore` files | `docker compose config -q` passed | None for static configuration. |
+| Clean Docker startup and smoke | BLOCKED | `backend/docker-local.sh`, `backend/test/docker-smoke.mjs` | `docker compose up --build` failed: Docker engine pipe absent; 11 Dec historical smoke passed | Start Docker Desktop and rerun on isolated volumes. |
+| Complete README and real Swagger image | PASS | `README.md`, current Chrome screenshot | Links and commands reviewed locally | Revise hosted status after Preview test. |
+| Full current regression (CRUD/auth/FR-EN/portals) | PARTIAL | `frontend/e2e/`, `backend/test/{catalog,auth,booking,cases}.test.mjs` | Current unit/build/Swagger passed; DB/e2e suites not run this sprint | Run against synthetic isolated database and review UI. |
+| Professor GitHub repo, genuine PRs | BLOCKED | Local Git history and `docs/agile/GITHUB-PUBLICATION-PLAN.md` | No remote; `gh` unavailable; account/org access unverified | Confirm org and account, approve remote publication. |
+| Five-status Project and issues | PARTIAL | `docs/agile/backlog.json`, `GITHUB-PUBLICATION-PLAN.md` | 44 local issue drafts with statuses; remote board absent | Confirm actual deadlines and scope, then approve publication. |
+
+Current commands and results: `npm.cmd --prefix frontend run build` PASS; `npm.cmd --prefix frontend test` PASS (28/28); `npm.cmd --prefix backend test` PASS (5/5, includes build and OpenAPI/asset checks); `npm.cmd --prefix frontend run test:swagger-ui` PASS in Chrome; `docker compose config -q` PASS; `docker compose up --build` BLOCKED (engine unavailable). The first new browser selector check failed because its text locator was too strict; after correcting the selector the rendered UI check passed. The first new OpenAPI contract check failed on 18 undocumented parameters; all were described and the rerun passed. No database integration suite or full E2E suite was run in this checkpoint.
+
+**Submission readiness:** technical submission is not yet verified. A clean Docker startup, isolated database/CRUD and regression checks, and hosted Swagger Preview check remain. GitHub publication and course organization access are separate approval/access steps. No production deployment or database mutation was made.
+
 Audited 14 December 2026 against the checked-in source and generated NestJS OpenAPI document. `VERIFIED` means the implementation is visible in source (and cited tests exist); it does not mean the professor has accepted it. `PARTIAL` means some required evidence or coverage remains. `BLOCKED` depends on course access or an external review. No patient data or cloud service was used for this audit.
 
 | Requirement | Status | Implementation | File path | Evidence | Remaining action |
