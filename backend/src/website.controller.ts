@@ -125,7 +125,7 @@ export class TechnologyController {
   @Patch(':id')
   @Authorize('ADMIN')
   @ApiOperation({ summary: 'Edit equipment names, descriptions, photograph and visibility' })
-  @ApiParam({ name: 'id', enum: technologyIds })
+  @ApiParam({ name: 'id', enum: technologyIds, description: 'Curated equipment record ID to edit.' })
   @ApiBody({ schema: { type: 'object', properties: { titleFr: { type: 'string' }, titleEn: { type: 'string' }, descriptionFr: { type: 'string' }, descriptionEn: { type: 'string' }, photo: { type: 'string', enum: [...photoIds] }, published: { type: 'boolean' }, position: { type: 'integer' } }, additionalProperties: false } })
   @ApiOkResponse({ type: ManagedTechnology })
   @ApiBadRequestResponse({ description: 'Invalid field, value or photo selection.' })

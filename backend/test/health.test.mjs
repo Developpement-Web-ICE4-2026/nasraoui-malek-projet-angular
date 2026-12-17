@@ -46,4 +46,42 @@ test('the published OpenAPI contract describes the actual health result', async 
   const ui = await fetch(origin + '/swagger');
   assert.equal(ui.status, 200);
   assert.match(await ui.text(), /swagger-ui/);
+  const bundle = await fetch(origin + '/swagger/swagger-ui-bundle.js');
+  assert.equal(bundle.status, 200);
+  assert.match(bundle.headers.get('content-type') ?? '', /javascript/);
+  assert.match(await bundle.text(), /SwaggerUIBundle/);
+  const initializer = await fetch(origin + '/swagger/swagger-ui-init.js');
+  assert.equal(initializer.status, 200);
+  assert.match(await initializer.text(), /SwaggerUIBundle/);
+});
+
+test('every published operation has a summary, responses and described parameters', async () => {
+  const document = await (await fetch(origin + '/swagger-json')).json();
+  const missing = [];
+  const bodylessActions = new Set([
+    'POST /api/v1/auth/logout', 'POST /api/v1/me/client-verification',
+    'PATCH /api/v1/appointments/{id}/cancel', 'POST /api/v1/outbox/retry',
+    'POST /api/v1/uploads/{id}/complete',
+  ]);
+  for (const [path, methods] of Object.entries(document.paths)) {
+    for (const [method, operation] of Object.entries(methods)) {
+      const label = `${method.toUpperCase()} ${path}`;
+      if (!operation.summary?.trim()) missing.push(`${label}: summary`);
+      if (!Object.keys(operation.responses ?? {}).length) missing.push(`${label}: responses`);
+      for (const [status, response] of Object.entries(operation.responses ?? {})) {
+        if (!response.description?.trim()) missing.push(`${label}: ${status} response description`);
+        if (/^2/.test(status) && status !== '204' && !response.content?.['application/json']?.schema) {
+          missing.push(`${label}: ${status} response schema`);
+        }
+      }
+      for (const parameter of operation.parameters ?? []) {
+        if (!parameter.description?.trim()) missing.push(`${label}: ${parameter.in} ${parameter.name} description`);
+      }
+      if (['post', 'put', 'patch'].includes(method) && !bodylessActions.has(label) &&
+          !operation.requestBody?.content?.['application/json']?.schema) {
+        missing.push(`${label}: request schema`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
 });

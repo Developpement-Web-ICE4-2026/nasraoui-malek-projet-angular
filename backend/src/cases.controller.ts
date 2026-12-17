@@ -64,7 +64,7 @@ export class CasesController {
   @Post(':id/transitions')
   @Authorize('STAFF', 'ADMIN')
   @ApiOperation({ summary: 'Atomically change case status and record history; rework and rejection require a reason' })
-  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiParam({ name: 'id', format: 'uuid', description: 'Case ID to transition; clinic membership or staff access required.' })
   @ApiCreatedResponse({ type: CaseResponse })
   @ApiBadRequestResponse({ description: 'Invalid status, note or UUID.' })
   @ApiConflictResponse({ description: 'Stale status, forbidden transition or missing finalized digital STL.' })
@@ -75,7 +75,7 @@ export class CasesController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Read a case as its clinic member or laboratory staff' })
-  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiParam({ name: 'id', format: 'uuid', description: 'Case ID; clinic members may read only their own cases.' })
   @ApiOkResponse({ type: CaseResponse })
   @ApiBadRequestResponse({ description: 'Invalid case UUID.' })
   @ApiNotFoundResponse({ description: 'Case does not exist or is outside the client’s clinic.' })

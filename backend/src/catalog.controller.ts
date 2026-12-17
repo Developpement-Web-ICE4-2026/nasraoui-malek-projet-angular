@@ -74,7 +74,7 @@ export class CatalogController {
 
   @Patch(':slug')
   @Authorize('STAFF', 'ADMIN')
-  @ApiParam({ name: 'slug', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
+  @ApiParam({ name: 'slug', description: 'Unique service slug from the catalog.', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
   @ApiNotFoundResponse({ description: 'The service does not exist.' })
   @ApiOperation({ summary: 'Update a service as staff' })
   @ApiOkResponse({ type: ManagedService })
@@ -100,7 +100,7 @@ export class CatalogController {
   @Delete(':slug')
   @HttpCode(HttpStatus.NO_CONTENT)
   @Authorize('STAFF', 'ADMIN')
-  @ApiParam({ name: 'slug', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
+  @ApiParam({ name: 'slug', description: 'Unique service slug to unpublish.', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
   @ApiNotFoundResponse({ description: 'The service does not exist or is already unpublished.' })
   @ApiOperation({ summary: 'Unpublish a service without removing its record' })
   @ApiNoContentResponse()
@@ -118,7 +118,7 @@ export class CatalogController {
 
   @Get(':slug')
   @ApiOperation({ summary: 'Read a published service' })
-  @ApiParam({ name: 'slug', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
+  @ApiParam({ name: 'slug', description: 'Slug of a currently published service.', schema: { type: 'string', example: 'zirconia', maxLength: 100 } })
   @ApiOkResponse({ type: PublicService })
   @ApiNotFoundResponse({ description: 'The service does not exist or is unpublished.' })
   async detail(@Param('slug') slug: string): Promise<PublicService> {

@@ -27,6 +27,20 @@ export function configureApp(app: INestApplication) {
     .setVersion('1.0')
     .addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'Session token' })
     .build();
-  SwaggerModule.setup('swagger', app, () => SwaggerModule.createDocument(app, config));
+  SwaggerModule.setup('swagger', app, () => {
+    const document = SwaggerModule.createDocument(app, config);
+    for (const pathItem of Object.values(document.paths)) {
+      for (const method of ['get', 'put', 'post', 'delete', 'patch', 'options', 'head', 'trace'] as const) {
+        const operation = pathItem?.[method];
+        if (!operation) continue;
+        for (const response of Object.values(operation.responses ?? {})) {
+          if (response && !('$ref' in response) && !response.description) {
+            response.description = operation.summary ?? 'Operation completed.';
+          }
+        }
+      }
+    }
+    return document;
+  });
   return app;
 }

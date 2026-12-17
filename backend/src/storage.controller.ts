@@ -44,14 +44,14 @@ export class StorageController {
   }
 
   @Post('uploads/:id/complete')
-  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiParam({ name: 'id', format: 'uuid', description: 'ID of the quarantined upload to finalize.' })
   @ApiOperation({ summary: 'Validate and freeze a quarantined upload before attaching it' })
   @ApiCreatedResponse({ type: FileResult })
   @ApiConflictResponse({ description: 'Upload expired.' })
   complete(@Req() req: AuthenticatedRequest, @Param('id', new ParseUUIDPipe()) id: string) { return this.storage.complete(req.user, id); }
 
   @Get('files/:id/download')
-  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiParam({ name: 'id', format: 'uuid', description: 'Private file ID; access requires case ownership or staff role.' })
   @ApiOperation({ summary: 'Authorize an attachment-only download (60 seconds)' })
   @ApiOkResponse({ type: SignedTransfer })
   @ApiConflictResponse({ description: 'File has not been finalized.' })
