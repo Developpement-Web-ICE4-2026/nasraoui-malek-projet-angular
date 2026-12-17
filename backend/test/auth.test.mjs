@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, createSign, generateKeyPairSync, randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { GoogleTokenVerifier } from '../dist/google-token.verifier.js';
@@ -16,9 +17,11 @@ function signGoogleToken(privateKey, kid, claims) {
 }
 
 test('roles, client verification, clinic ownership, audit and Google token verification', async () => {
+  const compose = existsSync('/run/app-db/password');
+  if (compose) process.env.DATABASE_URL = `postgresql://selmi:${readFileSync('/run/app-db/password', 'utf8').trim()}@db:5432/selmi`;
   const url = new URL(process.env.DATABASE_URL);
   assert.equal(process.env.APP_MODE, 'local');
-  assert.ok(['localhost', '127.0.0.1'].includes(url.hostname));
+  assert.ok((compose ? ['db'] : ['localhost', '127.0.0.1']).includes(url.hostname));
   const run = randomUUID();
   const adminEmail = `admin-${run}@example.local`;
   const staffEmail = `staff-${run}@example.local`;

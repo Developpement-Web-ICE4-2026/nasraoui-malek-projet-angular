@@ -13,7 +13,7 @@ for (const width of [375, 768, 1440]) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Zirconia prostheses');
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Zirconia prostheses');
-    await page.getByRole('link', { name: 'The laboratory', exact: true }).click();
+    await page.getByRole('contentinfo').getByRole('link', { name: 'The laboratory', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('The laboratory');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({ path: `../docs/screenshots/foundation/laboratory-${width}.png`, fullPage: true });

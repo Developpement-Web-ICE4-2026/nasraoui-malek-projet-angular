@@ -12,7 +12,7 @@ Install Docker Desktop with Compose and start its engine. Allow the first image 
 docker compose up --build
 ```
 
-The first run needs network access for images and locked npm packages; it needs no cloud account or credentials. Compose generates local database and storage credentials, waits for PostgreSQL and MinIO, applies Prisma migrations, seeds the demo catalog, and starts Angular/Nginx, NestJS and Mailpit. Keep this terminal open. If ports 4200 or 5000 are already occupied, stop the other process first. Optional staff/admin demo credentials can be placed in a root `.env` copied from `.env.example`; empty values disable those accounts. Demo accounts work only with `APP_MODE=local`.
+The first run needs network access for images and locked npm packages; it needs no cloud account or credentials. Compose generates local database and storage credentials, waits for PostgreSQL and MinIO, applies Prisma migrations, seeds the demo catalog, and starts Angular/Nginx, NestJS and Mailpit. Keep this terminal open. If ports 4200 or 5000 are already occupied, stop the other process first. Optional staff/admin demo credentials can be placed in a root `.env` copied from `.env.example`; empty values disable those accounts. Demo accounts work only with `APP_MODE=local`. If parallel image builds overload the npm connection, set `COMPOSE_PARALLEL_LIMIT=1` and rerun the same command.
 
 Open the [frontend](http://127.0.0.1:4200/), [API health](http://127.0.0.1:5000/api/v1/health), [Swagger](http://127.0.0.1:5000/swagger), [database readiness](http://127.0.0.1:5000/api/v1/health/ready), and [Mailpit](http://127.0.0.1:8025/). MinIO is on loopback port 9000. Run the existing smoke check from a second terminal:
 
@@ -20,7 +20,7 @@ Open the [frontend](http://127.0.0.1:4200/), [API health](http://127.0.0.1:5000/
 docker compose exec -T api node test/docker-smoke.mjs
 ```
 
-This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic email delivery to Mailpit. Stop with `Ctrl+C` followed by `docker compose down`; keep volumes to preserve the local demo database. A fresh-volume build and smoke check passed on 11 December 2026. On 17 December the Compose configuration parsed, but a new runtime check was blocked because Docker Desktop's engine was not running.
+This checks readiness, Swagger, Nginx routes, MinIO, the seed and synthetic email delivery to Mailpit. Stop with `Ctrl+C` followed by `docker compose down`; keep volumes to preserve the local demo database. A second isolated fresh-volume `up --build -d`, smoke, four database suites and 22 Chrome browser cases passed on 17 December 2026. The first two parallel build attempts had npm `ECONNRESET`; sequential image builds succeeded without dependency changes.
 
 ## Professional online environment
 
@@ -59,7 +59,7 @@ The [Compose definition](docker-compose.yml) is the academic environment. It use
 
 Run `npm test` and `npm run build` in `frontend`; run `npm test`, `npm run test:db` and `npm run build` in `backend`. Database integration tests require an isolated local PostgreSQL database and `APP_MODE=local`; do not point them at hosted data. Browser regression tests run from `frontend` with `PW_CHANNEL=chrome npm run e2e` after configuring a local test database. `npm run test:swagger-ui` checks the actual documentation page with Chrome. `frontend/src/app/` contains views, reusable components, services and pipes; `backend/src/` contains controllers, auth and business services; `backend/prisma/` contains the schema and migrations; `docs/` contains architecture, backlog and screenshots.
 
-Known limitations: hosted Swagger UI requires a new approved Preview verification, current Docker startup requires a running local engine, and the professor's GitHub organization/access and repository naming remain unverified. Some portfolio, logistics and newsletter work remains on the backlog. Use fictional case references and files only.
+Known limitations: hosted Swagger UI requires a new approved Preview verification, and the professor's GitHub organization/access and repository naming remain unverified. Some portfolio, logistics and newsletter work remains on the backlog. Use fictional case references and files only.
 
 Run the API integration tests with `npm run test:db` from `backend` (or `test:catalog` / `test:auth` separately); it requires the local database settings in `backend/.env.local` and checks that the database host is loopback before writing temporary test records. `npm run e2e` from `frontend` starts the API on port 5100 and the Angular app on 4210 for the browser checks (override with `E2E_API_PORT`/`E2E_WEB_PORT`; use `PW_CHANNEL=chrome` to use installed Chrome). Set `DEMO_STAFF_EMAIL`/`DEMO_STAFF_PASSWORD` and `DEMO_ADMIN_EMAIL`/`DEMO_ADMIN_PASSWORD` in the environment or local backend file to run the staff and admin flows.
 

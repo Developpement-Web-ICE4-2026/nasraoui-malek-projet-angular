@@ -14,8 +14,9 @@
 - `npm.cmd --prefix backend test`: 5/5 passed, including OpenAPI parameter, request/response schema, descriptions and JavaScript asset checks.
 - `npm.cmd --prefix frontend run test:swagger-ui`: passed in Chrome; Swagger page displayed the health operation and had no page errors.
 - `npm.cmd --prefix frontend test`: 28/28 passed; `npm.cmd --prefix frontend run build`: passed.
-- `docker compose config -q`: passed. `docker compose up --build`: blocked because Docker Desktop engine was unavailable.
+- `COMPOSE_PARALLEL_LIMIT=1 docker compose -p selmidental_academic_clean_20261217 up --build -d`: passed with newly created volumes; smoke passed, four database suites passed and Swagger HTTP/UI asset routes returned 200. Two earlier parallel image builds failed at npm `ECONNRESET`; no dependency versions changed.
+- `E2E_COMPOSE=1 PW_CHANNEL=chrome npm.cmd --prefix frontend run e2e`: 22/22 passed on the clean isolated project with local demo accounts. Test fixtures were updated for asynchronous session issuance, current navigation/content and lazy images.
 
 ## Review before merge
 
-Deploy to an approved isolated Preview and check `/swagger`, `/swagger/swagger-ui-bundle.js` and browser rendering. Run clean Compose and synthetic CRUD/auth/case regression with the engine available. Keep the PR in review until those checks pass. Do not infer that production Swagger is repaired from local tests alone.
+Deploy to an approved isolated Preview and check `/swagger`, `/swagger/swagger-ui-bundle.js` and browser rendering. Local Compose, CRUD/auth/booking/case and browser acceptance now pass; keep the hosted fix in review until that separate Preview check passes. Do not infer that production Swagger is repaired from local tests alone.

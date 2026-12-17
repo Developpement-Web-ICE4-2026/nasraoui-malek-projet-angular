@@ -23,7 +23,7 @@ test('case submission validates fields, isolates clinics and records creation at
       const email = `case-${randomUUID()}@example.local`;
       const user = await db.user.create({ data: { provider: 'local', providerSubject: email,
         email, displayName: 'Case demo', role, verification: role === 'CLIENT' ? 'APPROVED' : 'NONE' } });
-      users.push({ ...user, token: sessions.issue(user).token });
+      users.push({ ...user, token: (await sessions.issue(user)).token });
     }
     for (const user of users.slice(0, 2)) {
       clinics.push(await db.clinic.create({ data: { name: 'Fictional case clinic', addressLine: 'Demo address',

@@ -9,7 +9,7 @@ for (const [width, height] of [[375, 812], [768, 1024], [1440, 900]]) {
     page.on('pageerror', error => errors.push(error.message));
 
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('La précision,dans chaque détail.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('La précision, dans chaque détail.');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     expect(await page.locator('header img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -25,9 +25,9 @@ for (const [width, height] of [[375, 812], [768, 1024], [1440, 900]]) {
     await expect(english).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('in every detail.');
-    await page.getByRole('link', { name: 'Explore the laboratory' }).click();
-    await expect(page).toHaveURL(/#laboratoire$/);
-    await expect(page.getByRole('heading', { name: 'Our craft' })).toBeInViewport();
+    await page.getByRole('contentinfo').getByRole('link', { name: 'The laboratory' }).click();
+    await expect(page).toHaveURL(/laboratoire$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('The laboratory');
     await page.getByRole('button', { name: 'Français' }).click();
     await page.goto('/');
     await expect(page.getByRole('button', { name: 'Français' })).toHaveAttribute('aria-pressed', 'true');

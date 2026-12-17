@@ -42,7 +42,7 @@ Prepare the local history and the five-state board for later course-org synchron
 
 Acceptance: Org invitation verified; five columns; issue template; actual branches and PRs.
 Dependencies: None.
-Evidence: Local starter commit 1ec3600; remote organization access pending.
+Evidence: Local Git history, templates and 44 five-status issue drafts remain ready for review. No remote is configured. On 17 Dec 2026 gh was absent, the GitHub connector was not installed and browser access was unavailable; course organization identity, membership and permission remain unverified.
 
 ### SD-004 — Install and verify skills and MCPs
 
@@ -102,7 +102,7 @@ Compose the local database, storage, mail catcher, API and web server.
 
 Acceptance: docker compose up --build; frontend 4200; API 5000; health checks; MinIO and Mailpit.
 Dependencies: SD-006, SD-007.
-Evidence: 11 Dec 2026: fresh-volume docker compose up --build -d succeeded without cloud credentials. test/docker-smoke.mjs passed readiness, Swagger, Nginx API proxy and SPA deep route, MinIO, seed count, actual FR/EN Mailpit capture and outbox duplicate prevention. Runtime evidence recorded in DEVELOPMENT-STATUS.md.
+Evidence: 17 Dec 2026: a second isolated project (selmidental_academic_clean_20261217) ran docker compose up --build -d on newly created PostgreSQL, MinIO and credential volumes. All services became healthy; test/docker-smoke.mjs passed readiness, Swagger, SPA/proxy, seed and FR/EN Mailpit delivery. Four DB suites and 22 Chrome cases passed. Two earlier parallel npm installs hit ECONNRESET; sequential Compose build succeeded. No prior containers or volumes were deleted.
 
 ### SD-009 — Set up Swagger and API conventions
 
@@ -114,7 +114,7 @@ Expose the versioned API through a documented OpenAPI contract.
 
 Acceptance: All initial endpoints have DTOs, params, codes; /swagger works.
 Dependencies: SD-006.
-Evidence: Swagger UI executed PostgreSQL readiness (README screenshot). 14 Dec 2026: API build passed; generated OpenAPI has 43/43 operation summaries and response sets, all body-bearing POST/PUT/PATCH routes document 400, and the focused health/OpenAPI suite passed 4/4. Still En revue pending course review.
+Evidence: 17 Dec 2026: generated OpenAPI contract and local Chrome Swagger UI passed; fresh Docker /swagger, /swagger-json and /swagger/swagger-ui-bundle.js returned 200. Hosted Preview asset fix still needs approved deployment and browser verification; no remote PR exists.
 
 ### SD-010 — Create FR/EN shell and design tokens
 
@@ -185,7 +185,7 @@ Identify returning users and isolate demo access by environment.
 
 Acceptance: Server verifies token; demo only local; auth tests.
 Dependencies: SD-006, SD-007.
-Evidence: Local login is now backed by the database: ADMIN/STAFF bootstrap accounts come from local env only, self-registration always creates USER, scrypt hashes, login throttling (429), 1-hour in-memory bearer sessions, all local identities disabled outside APP_MODE=local. POST /auth/google verifies the RS256 signature against Google keys plus issuer, audience, expiry and verified email; tested with locally generated keys. Google Identity Services popup is implemented on /connexion. On 11 Dec 2026 the owner-supplied client ID and selected owner email were added only to ignored backend/.env.local. Owner reports that real Google sign-in now succeeds and appointment booking works. Previously verified: API config reports Google enabled, sign-in button renders at localhost:4200, API readiness HTTP 200, and the 19-test Chrome suite passed. Marked En revue for owner/course review; real Mailpit delivery remains unverified because Docker is unavailable.
+Evidence: Local DB-backed login/registration, scrypt, throttling, one-hour hashed sessions and local-only demo endpoints are tested. Google ID-token verification is covered with generated local keys; the owner previously reported real Google sign-in working. On 17 Dec 2026 the isolated auth DB suite and Chrome registration, staff and admin flows passed. Hosted Google sign-in remains unverified.
 
 ### SD-016 — Roles and client verification
 
@@ -303,7 +303,7 @@ Deliver localized messages with retryable, uniquely keyed outbox events.
 
 Acceptance: Mailpit demo; FR/EN; idempotency; failure logged; no sensitive data.
 Dependencies: SD-007.
-Evidence: EmailOutbox with unique eventKey (idempotent enqueue in the same transaction as the booking change), claim-before-send, attempts/lastError, max 5 attempts; GET /outbox and POST /outbox/retry (staff); sent rows never resent. FR/EN templates in Tunis time, no dentist free text in emails. Dependency-free SMTP adapter for Mailpit, enabled only when APP_MODE=local and SMTP_HOST is set. Tested against an in-test SMTP server (delivery, failure on closed port, retry). Real Mailpit delivery NOT verified: Docker unavailable on this host.
+Evidence: EmailOutbox idempotency, retry, failure visibility and FR/EN templates are covered by the booking DB suite. On 17 Dec 2026 the fresh isolated Compose smoke test delivered FR/EN synthetic messages to Mailpit and confirmed one attempt per row. No external email was sent.
 
 ### SD-026 — Create dental case from physical or digital inputs
 
@@ -418,7 +418,7 @@ Exercise component behavior and injected services in isolation.
 
 Acceptance: Actual executed test output; meaningful cases.
 Dependencies: SD-006.
-Evidence: Reverified 11 Dec 2026: existing frontend suite 26 tests across 11 files passed before Sprint 6 edits. New focused CaseSubmission component/service/validator checks: 2/2 passed after edits. Full suite was not rerun after edits, at owner request to minimize testing.
+Evidence: 17 Dec 2026: frontend unit suite passed 28/28 in the preceding academic checkpoint; on freshly built isolated Compose images, four DB suites and all 22 Chrome browser tests passed with no skips. Component/service and authorization/booking/case coverage is mapped in docs/academic-compliance.md.
 
 ### SD-036 — API authorization and booking concurrency tests
 
@@ -430,7 +430,7 @@ Verify permission boundaries and simultaneous reservations against the API and d
 
 Acceptance: IDOR denial, invalid transition, duplicate slot, error codes.
 Dependencies: SD-016, SD-023.
-Evidence: Partial (Sprint 5): booking concurrency, duplicate slot, IDOR 403, invalid transition 409 and error codes covered in backend/test/booking.test.mjs; case-transition tests wait for Sprint 6. 11 Dec 2026: existing catalog/auth/booking DB suites rerun (3/3); new case suite proves 401/403, cross-clinic creation denial, cross-clinic reads concealed with 404, revoked membership, invalid/unsupported fields, and atomic creation audit. Case-transition tests still pending SD-027.
+Evidence: 17 Dec 2026: isolated catalog/auth/booking/cases DB suites passed 4/4, covering CRUD, role and object authorization, booking contention and case transitions. Broader security review and course acceptance remain pending; this issue stays in Backlog.
 
 ### SD-037 — Playwright visual and functional audit
 

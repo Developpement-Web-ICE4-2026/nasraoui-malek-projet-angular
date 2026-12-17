@@ -7,8 +7,11 @@ test('premium homepage renders the licensed cast and illustrative photography re
     await page.goto('/');
     await expect(page.locator('.model-stage canvas')).toBeVisible({ timeout: 25_000 });
     await expect(page.locator('.model-message')).toHaveCount(0);
-    await expect(page.locator('.equipment-layout img')).toHaveCount(3);
-    await page.evaluate(() => Promise.all(Array.from(document.querySelectorAll<HTMLImageElement>('.equipment-layout img')).map(image => image.decode())));
+    await expect(page.locator('.equipment-layout img')).toHaveCount(4);
+    for (const photo of await page.locator('.equipment-layout img').all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({ path: `../docs/screenshots/marketing/home-fr-${width}.png`, fullPage: true });
   }
@@ -19,7 +22,7 @@ test('premium homepage renders the licensed cast and illustrative photography re
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByRole('button', { name: 'Reset view' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset view' }).click();
-  await page.getByRole('link', { name: 'The laboratory', exact: true }).click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'The laboratory', exact: true }).click();
   await expect(page.locator('.laboratory-visual img')).toHaveCount(2);
   await page.locator('.laboratory-visual').scrollIntoViewIfNeeded();
   await page.evaluate(() => Promise.all(Array.from(document.querySelectorAll<HTMLImageElement>('.laboratory-visual img')).map(image => image.decode())));

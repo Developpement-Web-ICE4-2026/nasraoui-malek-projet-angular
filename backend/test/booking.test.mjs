@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:net';
 import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { createApp } from '../dist/application.js';
 import { DatabaseService } from '../dist/database.service.js';
 import { MailService, SmtpTransport } from '../dist/mail.service.js';
@@ -44,9 +45,11 @@ function parseMime(raw) {
 }
 
 test('availability CRUD, atomic booking, expiry, decisions, ownership and email outbox', async () => {
+  const compose = existsSync('/run/app-db/password');
+  if (compose) process.env.DATABASE_URL = `postgresql://selmi:${readFileSync('/run/app-db/password', 'utf8').trim()}@db:5432/selmi`;
   const url = new URL(process.env.DATABASE_URL);
   assert.equal(process.env.APP_MODE, 'local');
-  assert.ok(['localhost', '127.0.0.1'].includes(url.hostname));
+  assert.ok((compose ? ['db'] : ['localhost', '127.0.0.1']).includes(url.hostname));
   const run = randomUUID();
   const staffEmail = `staff-${run}@example.local`;
   const password = `local-test-${run}`;

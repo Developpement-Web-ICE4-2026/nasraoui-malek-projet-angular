@@ -23,8 +23,7 @@ for (const width of [375, 768, 1440]) {
     const email = `e2e-dentist-${Date.now()}-${width}@example.local`;
     await page.setViewportSize({ width, height: 900 });
 
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Connexion' }).click();
+    await page.goto('/connexion');
     await page.getByRole('button', { name: 'Créer un compte' }).click();
     await page.getByLabel('Nom affiché').fill('Dr Démo E2E');
     await page.getByLabel('Adresse e-mail').fill(email);
