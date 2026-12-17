@@ -42,7 +42,7 @@ Prepare the local history and the five-state board for later course-org synchron
 
 Acceptance: Org invitation verified; five columns; issue template; actual branches and PRs.
 Dependencies: None.
-Evidence: Local Git history, templates and 44 five-status issue drafts remain ready for review. No remote is configured. On 17 Dec 2026 gh was absent, the GitHub connector was not installed and browser access was unavailable; course organization identity, membership and permission remain unverified.
+Evidence: Local Git history, templates and 44 five-status issue drafts are ready. On 17 Dec 2026 the owner authorized course publication, but no remote was created: browser access and direct API were unavailable, Git Credential Manager had no stored credential, and the CLI download did not complete. Genuine history contains a private SSO-protected API Preview URL, so publication is blocked pending security remediation. Account, organization membership, assigned repository and professor access remain unverified.
 
 ### SD-004 — Install and verify skills and MCPs
 
