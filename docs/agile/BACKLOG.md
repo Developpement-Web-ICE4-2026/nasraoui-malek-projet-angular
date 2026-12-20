@@ -2,10 +2,10 @@
 
 Local board for **Suivi du projet - SelmiDental**. Estimates are relative story points. Edit backlog.json and run `python docs/agile/render_backlog.py` to refresh both views.
 
-- **Backlog** · SD-014, SD-019, SD-020, SD-030, SD-031, SD-032, SD-033, SD-034, SD-036, SD-037, SD-038, SD-040, SD-041, SD-042, SD-043, SD-044
+- **Backlog** · SD-014, SD-019, SD-020, SD-030, SD-031, SD-032, SD-033, SD-034, SD-041, SD-042, SD-043, SD-044
 - **À faire** · —
-- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-013, SD-039
-- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-035
+- **En cours** · SD-001, SD-002, SD-003, SD-004, SD-005, SD-013, SD-037, SD-039
+- **En revue** · SD-006, SD-007, SD-008, SD-009, SD-010, SD-011, SD-012, SD-015, SD-016, SD-017, SD-018, SD-021, SD-022, SD-023, SD-024, SD-025, SD-026, SD-027, SD-028, SD-029, SD-035, SD-036, SD-038, SD-040
 - **Terminé** · —
 
 ### SD-001 — Confirm lab requirements and release boundaries
@@ -42,7 +42,7 @@ Prepare the local history and the five-state board for later course-org synchron
 
 Acceptance: Org invitation verified; five columns; issue template; actual branches and PRs.
 Dependencies: None.
-Evidence: Local Git history, templates and 44 five-status issue drafts are ready. On 17 Dec 2026 the owner authorized course publication, but no remote was created: browser access and direct API were unavailable, Git Credential Manager had no stored credential, and the CLI download did not complete. Genuine history contains a private SSO-protected API Preview URL, so publication is blocked pending security remediation. Account, organization membership, assigned repository and professor access remain unverified.
+Evidence: GitHub repository maleknas/SelmiDental is public. All 25 genuine branch tips were published after the protected Preview URL was sanitized from reachable history; authenticated GitHub API reports main as the default branch. Issue, Project and professor-access verification remain in progress.
 
 ### SD-004 — Install and verify skills and MCPs
 
@@ -422,7 +422,7 @@ Evidence: 17 Dec 2026: frontend unit suite passed 28/28 in the preceding academi
 
 ### SD-036 — API authorization and booking concurrency tests
 
-Sprint 8 | P0 | Quality | Backlog | 5 points
+Sprint 8 | P0 | Quality | En revue | 5 points
 
 As a client I want privacy.
 
@@ -430,11 +430,11 @@ Verify permission boundaries and simultaneous reservations against the API and d
 
 Acceptance: IDOR denial, invalid transition, duplicate slot, error codes.
 Dependencies: SD-016, SD-023.
-Evidence: 17 Dec 2026: isolated catalog/auth/booking/cases DB suites passed 4/4, covering CRUD, role and object authorization, booking contention and case transitions. Broader security review and course acceptance remain pending; this issue stays in Backlog.
+Evidence: 17 Dec 2026: isolated catalog/auth/booking/cases DB suites passed 4/4, covering CRUD, role and object authorization, booking contention and case transitions. Broader security review and course acceptance remain pending.
 
 ### SD-037 — Playwright visual and functional audit
 
-Sprint 8 | P0 | Quality | Backlog | 5 points
+Sprint 8 | P0 | Quality | En cours | 5 points
 
 As a user I want accessible UX.
 
@@ -442,10 +442,11 @@ Exercise both locales at all three target viewport widths.
 
 Acceptance: 375/768/1440 screenshots, keyboard, FR/EN, loading/errors, anti-slop.
 Dependencies: SD-010.
+Evidence: 17 Dec 2026: isolated clean Compose regression passed 22/22 Chrome browser cases with no skips, including FR/EN and responsive flows. A whole-app keyboard, loading/error and visual review is still pending.
 
 ### SD-038 — Fresh Docker acceptance test
 
-Sprint 8 | P0 | Quality | Backlog | 3 points
+Sprint 8 | P0 | Quality | En revue | 3 points
 
 As a professor I want a clean launch.
 
@@ -453,6 +454,7 @@ Start the stack with fresh isolated volumes and validate its advertised entry po
 
 Acceptance: Clean compose build, demo flows, no external account, Swagger screenshot.
 Dependencies: SD-008, SD-009.
+Evidence: 17 Dec 2026: a fresh isolated docker compose up --build -d launched all six services with generated credentials and no cloud account; smoke, four database suites and 22/22 Chrome cases passed. Swagger routes returned 200. Course acceptance remains pending.
 
 ### SD-039 — Configure development Neon and Vercel preview
 
@@ -468,7 +470,7 @@ Evidence: 14 Dec 2026: public full Angular Production at selmidental-preview.ver
 
 ### SD-040 — Complete README and requirement traceability
 
-Sprint 9 | P0 | Docs | Backlog | 3 points
+Sprint 9 | P0 | Docs | En revue | 3 points
 
 As a professor I want reproducibility.
 
@@ -476,6 +478,7 @@ Cross-reference coursework with reproducible commands, screenshots and committed
 
 Acceptance: Commands, URLs, source attribution, Swagger screenshot, actual evidence.
 Dependencies: SD-006, SD-009.
+Evidence: README documents clean Compose launch, URLs, assets and checks; Swagger screenshot is included. docs/academic-compliance.md maps requirements to actual source and verified tests. Professor review remains pending.
 
 ### SD-041 — Write French report and presentation
 
