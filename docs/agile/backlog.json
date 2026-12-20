@@ -48,7 +48,7 @@
     "description": "Prepare the local history and the five-state board for later course-org synchronization.",
     "estimate_points": 2,
     "dependencies": [],
-    "evidence": "Local Git history, templates and 44 five-status issue drafts are ready. On 17 Dec 2026 the owner authorized course publication, but no remote was created: browser access and direct API were unavailable, Git Credential Manager had no stored credential, and the CLI download did not complete. Genuine history contains a private SSO-protected API Preview URL, so publication is blocked pending security remediation. Account, organization membership, assigned repository and professor access remain unverified."
+    "evidence": "GitHub repository maleknas/SelmiDental is public. All 25 genuine branch tips were published after the protected Preview URL was sanitized from reachable history; authenticated GitHub API reports main as the default branch. Issue, Project and professor-access verification remain in progress."
   },
   {
     "id": "SD-004",
@@ -678,7 +678,7 @@
     "title": "API authorization and booking concurrency tests",
     "user_story": "As a client I want privacy",
     "acceptance_criteria": "IDOR denial, invalid transition, duplicate slot, error codes",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-036",
@@ -688,7 +688,7 @@
       "SD-016",
       "SD-023"
     ],
-    "evidence": "17 Dec 2026: isolated catalog/auth/booking/cases DB suites passed 4/4, covering CRUD, role and object authorization, booking contention and case transitions. Broader security review and course acceptance remain pending; this issue stays in Backlog."
+    "evidence": "17 Dec 2026: isolated catalog/auth/booking/cases DB suites passed 4/4, covering CRUD, role and object authorization, booking contention and case transitions. Broader security review and course acceptance remain pending."
   },
   {
     "id": "SD-037",
@@ -698,7 +698,7 @@
     "title": "Playwright visual and functional audit",
     "user_story": "As a user I want accessible UX",
     "acceptance_criteria": "375/768/1440 screenshots, keyboard, FR/EN, loading/errors, anti-slop",
-    "status": "Backlog",
+    "status": "En cours",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-037",
@@ -707,7 +707,7 @@
     "dependencies": [
       "SD-010"
     ],
-    "evidence": ""
+    "evidence": "17 Dec 2026: isolated clean Compose regression passed 22/22 Chrome browser cases with no skips, including FR/EN and responsive flows. A whole-app keyboard, loading/error and visual review is still pending."
   },
   {
     "id": "SD-038",
@@ -717,7 +717,7 @@
     "title": "Fresh Docker acceptance test",
     "user_story": "As a professor I want a clean launch",
     "acceptance_criteria": "Clean compose build, demo flows, no external account, Swagger screenshot",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-038",
@@ -727,7 +727,7 @@
       "SD-008",
       "SD-009"
     ],
-    "evidence": ""
+    "evidence": "17 Dec 2026: a fresh isolated docker compose up --build -d launched all six services with generated credentials and no cloud account; smoke, four database suites and 22/22 Chrome cases passed. Swagger routes returned 200. Course acceptance remains pending."
   },
   {
     "id": "SD-039",
@@ -756,7 +756,7 @@
     "title": "Complete README and requirement traceability",
     "user_story": "As a professor I want reproducibility",
     "acceptance_criteria": "Commands, URLs, source attribution, Swagger screenshot, actual evidence",
-    "status": "Backlog",
+    "status": "En revue",
     "assignee": "Malek Nasraoui",
     "deadline": "TBD",
     "branch": "feature/sd-040",
@@ -766,7 +766,7 @@
       "SD-006",
       "SD-009"
     ],
-    "evidence": ""
+    "evidence": "README documents clean Compose launch, URLs, assets and checks; Swagger screenshot is included. docs/academic-compliance.md maps requirements to actual source and verified tests. Professor review remains pending."
   },
   {
     "id": "SD-041",
