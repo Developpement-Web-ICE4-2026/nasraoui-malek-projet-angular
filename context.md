@@ -4,7 +4,7 @@ Updated 20 December 2026. This is the current handoff; historical milestone deta
 
 ## Current checkpoint
 
-- The authenticated GitHub API confirms the public repository and `main` as default. All 44 reviewed SD issues were created with assignee `maleknas`, priority/epic labels and Sprint milestones; unconfirmed due dates remain unset. Genuine PR [#45](https://github.com/maleknas/SelmiDental/pull/45) merged the Angular filter, publication notes and evidence-based backlog updates. Local and remote `main` match at `f9bbc87c77552b256cfb9d19e29bebbb52dfe85d`. The GitHub Project remains blocked because the current token lacks Projects v2 scope; professor access is unverified.
+- The authenticated GitHub API confirms the public repository and `main` as default. All 44 reviewed SD issues were created with assignee `maleknas`, priority/epic labels and Sprint milestones; unconfirmed due dates remain unset. Genuine PRs [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) merged the reviewed work. The GitHub Project remains blocked because the current token lacks Projects v2 scope; professor access is unverified.
 
 - Active working branch: `fix/academic-swagger-assets`. `origin` is `https://github.com/maleknas/SelmiDental.git`; all 25 local branches are published. Local `main` tracks remote `main`. The preexisting untracked `.playwright-mcp/` directory is excluded from publication.
 - Academic 26-row technical checkpoint: **23/26 PASS (88.5%)**. Hosted Swagger remains broken, the GitHub Project and professor access are unverified, and all due dates are unconfirmed. Report and presentation are excluded by owner instruction.

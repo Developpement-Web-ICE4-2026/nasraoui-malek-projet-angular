@@ -2,7 +2,7 @@
 
 ## 20 December checkpoint
 
-The authenticated GitHub API confirms that the repository is public, `main` is the default branch, and 44 SD issues exist. PR [#45](https://github.com/maleknas/SelmiDental/pull/45) merged genuine commits; local and remote `main` match at `f9bbc87c77552b256cfb9d19e29bebbb52dfe85d`. The reviewed issue distribution is 12 Backlog, 8 En cours, 24 En revue, 0 Terminé. All due dates remain unset because none were confirmed. The existing Git Credential Manager token has `repo` but lacks Projects v2 scope (`INSUFFICIENT_SCOPES`); no GitHub Project exists yet. Professor access has not been verified.
+The authenticated GitHub API confirms that the repository is public, `main` is the default branch, and 44 SD issues exist. PRs [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) merged genuine commits. The reviewed issue distribution is 12 Backlog, 8 En cours, 24 En revue, 0 Terminé. All due dates remain unset because none were confirmed. The existing Git Credential Manager token has `repo` but lacks Projects v2 scope (`INSUFFICIENT_SCOPES`); no GitHub Project exists yet. Professor access has not been verified.
 
 The next authorized step is a `project`-scoped GitHub login or token for Projects v2. Then create `Suivi du projet - SelmiDental`, add the five specified status options, link the repository and 44 issues, and verify professor access. Never place a token in Git or chat.
 
