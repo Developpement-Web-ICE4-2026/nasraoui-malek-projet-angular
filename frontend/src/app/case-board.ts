@@ -1,6 +1,7 @@
 import { Pipe, PipeTransform, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Auth } from './auth';
 import { CasesService, SavedCase } from './cases';
 import { LanguageService } from './locale';
@@ -17,7 +18,7 @@ export class CaseRemainingPipe implements PipeTransform {
 }
 
 @Component({
-  standalone: true, imports: [RouterLink, CaseRemainingPipe, StaffTabs],
+  standalone: true, imports: [RouterLink, FormsModule, CaseRemainingPipe, StaffTabs],
   template: `
     <section class="staff-page wrap case-board" aria-labelledby="case-board-title">
       @if (staff()) { <sd-staff-tabs [tabs]="tabs()" current="/admin/dossiers" [label]="locale.copy().staffNavLabel" /> }
@@ -33,7 +34,7 @@ export class CaseRemainingPipe implements PipeTransform {
         </div>
       }
       <label for="case-filter">{{ en() ? 'Filter by status' : 'Filtrer par statut' }}</label>
-      <select id="case-filter" [value]="filter()" (change)="filter.set($any($event.target).value)">
+      <select id="case-filter" [(ngModel)]="statusFilter">
         <option value="ALL">{{ en() ? 'All statuses' : 'Tous les statuts' }}</option>
         @for (status of statuses; track status) { <option [value]="status">{{ status.replaceAll('_', ' ') }}</option> }
       </select>
@@ -57,6 +58,8 @@ export class CaseBoard {
   private readonly destroyRef = inject(DestroyRef);
   readonly cases = signal<SavedCase[]>([]);
   readonly filter = signal('ALL');
+  get statusFilter(): string { return this.filter(); }
+  set statusFilter(value: string) { this.filter.set(value); }
   readonly loading = signal(true);
   readonly failed = signal(false);
   readonly statuses = ['REQUESTED', 'AWAITING_COLLECTION', 'RECEIVED', 'IN_PRODUCTION', 'QUALITY_CONTROL', 'READY_FOR_DELIVERY', 'OUT_FOR_DELIVERY', 'DELIVERED', 'REJECTED', 'CANCELED'];
