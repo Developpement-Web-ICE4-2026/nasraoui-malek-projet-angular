@@ -1,4 +1,8 @@
-param([switch]$Apply)
+param(
+  [switch]$Apply,
+  [ValidateSet('maleknas/SelmiDental', 'Developpement-Web-ICE4-2026/nasraoui-malek-projet-angular')]
+  [string]$Repository = 'maleknas/SelmiDental'
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -18,30 +22,33 @@ $headers = @{
   'User-Agent' = 'SelmiDental-backlog-sync'
   'X-GitHub-Api-Version' = '2022-11-28'
 }
-$base = 'https://api.github.com/repos/maleknas/SelmiDental'
+$base = "https://api.github.com/repos/$Repository"
 
 function Invoke-GitHub([string]$method, [string]$path, $data = $null) {
   $params = @{ Uri = "$base$path"; Method = $method; Headers = $headers; TimeoutSec = 30 }
   if ($null -ne $data) {
-    $params.ContentType = 'application/json'
-    $params.Body = ConvertTo-Json -InputObject $data -Depth 12 -Compress
+    $params.ContentType = 'application/json; charset=utf-8'
+    $params.Body = [System.Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject $data -Depth 12 -Compress))
   }
   return Invoke-RestMethod @params
 }
 
 try {
   $repo = Invoke-GitHub GET ''
-  if ($repo.full_name -ne 'maleknas/SelmiDental' -or -not $repo.permissions.admin) {
+  if ($repo.full_name -ne $Repository -or -not $repo.permissions.admin) {
     throw 'Authenticated account lacks repository administration permission.'
   }
-  $existingIssues = @(Invoke-GitHub GET '/issues?state=all&per_page=100' | Where-Object { $null -ne $_ -and -not $_.pull_request })
+  $issueResponse = Invoke-GitHub GET '/issues?state=all&per_page=100'
+  $existingIssues = @($issueResponse) | Where-Object { $null -ne $_ -and -not $_.pull_request }
   $issuesById = @{}
   foreach ($issue in $existingIssues) {
     if ($issue.title -and $issue.title -match '^(SD-\d{3})\b') { $issuesById[$Matches[1]] = $issue }
   }
-  $existingLabels = @(Invoke-GitHub GET '/labels?per_page=100' | Where-Object { $null -ne $_ })
+  $labelResponse = Invoke-GitHub GET '/labels?per_page=100'
+  $existingLabels = @($labelResponse) | Where-Object { $null -ne $_ }
   $labelNames = @{}; foreach ($label in $existingLabels) { if ($label.name) { $labelNames[$label.name] = $true } }
-  $existingMilestones = @(Invoke-GitHub GET '/milestones?state=all&per_page=100' | Where-Object { $null -ne $_ })
+  $milestoneResponse = Invoke-GitHub GET '/milestones?state=all&per_page=100'
+  $existingMilestones = @($milestoneResponse) | Where-Object { $null -ne $_ }
   $milestones = @{}; foreach ($milestone in $existingMilestones) { if ($milestone.title) { $milestones[$milestone.title] = $milestone.number } }
 
   $desiredLabels = @{}

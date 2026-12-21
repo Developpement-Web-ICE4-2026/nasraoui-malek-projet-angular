@@ -1,5 +1,11 @@
 # GitHub publication status
 
+## Official academic repository — 21 December 2026
+
+The authorized course repository is [Developpement-Web-ICE4-2026/nasraoui-malek-projet-angular](https://github.com/Developpement-Web-ICE4-2026/nasraoui-malek-projet-angular). GitHub verifies `maleknas` as an active organization member with admin permission on this public repository. `academic` is the second remote; `origin` remains the personal repository. All 25 genuine branch tips and `main` were published without a history rewrite; both repositories had the same `main` commit (`ba93f2c`) before this documentation update. GitHub reports `main` as the academic default branch. All 44 SD issues were synchronized with assignee, priority/epic labels, Sprint milestones, evidence-based status in the body, and no invented due dates. The genuine merged PRs [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) remain in the personal repository and are referenced in the academic source. No academic PR was fabricated.
+
+The required Project is still blocked: GraphQL reports `INSUFFICIENT_SCOPES` for Projects v2 with the existing `repo`-scoped Git Credential Manager login. A credential with `project` scope and organization permission is needed to create or link the five-status board and 44 issues. The professor's specific GitHub identity and Project access remain unverified.
+
 ## 20 December checkpoint
 
 The authenticated GitHub API confirms that the repository is public, `main` is the default branch, and 44 SD issues exist. PRs [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) merged genuine commits. The reviewed issue distribution is 12 Backlog, 8 En cours, 24 En revue, 0 Terminé. All due dates remain unset because none were confirmed. The existing Git Credential Manager token has `repo` but lacks Projects v2 scope (`INSUFFICIENT_SCOPES`); no GitHub Project exists yet. Professor access has not been verified.
