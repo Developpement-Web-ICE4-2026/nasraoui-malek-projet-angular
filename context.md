@@ -4,6 +4,8 @@ Updated 20 December 2026. This is the current handoff; historical milestone deta
 
 ## Current checkpoint
 
+- On 21 December, `academic` was added for `Developpement-Web-ICE4-2026/nasraoui-malek-projet-angular` while `origin` was preserved. GitHub verified active organization membership, admin repository permission, default `main`, 25 branch tips and 44 SD issues. Academic and personal `main` matched at `ba93f2c` before this documentation update. Projects v2 still rejects the existing credential for insufficient scope; specific professor access is unverified. No academic PRs were fabricated.
+
 - The authenticated GitHub API confirms the public repository and `main` as default. All 44 reviewed SD issues were created with assignee `maleknas`, priority/epic labels and Sprint milestones; unconfirmed due dates remain unset. Genuine PRs [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) merged the reviewed work. The GitHub Project remains blocked because the current token lacks Projects v2 scope; professor access is unverified.
 
 - Active working branch: `fix/academic-swagger-assets`. `origin` is `https://github.com/maleknas/SelmiDental.git`; all 25 local branches are published. Local `main` tracks remote `main`. The preexisting untracked `.playwright-mcp/` directory is excluded from publication.

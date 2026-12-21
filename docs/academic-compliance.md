@@ -1,5 +1,9 @@
 # Academic compliance audit
 
+## Official course repository — 21 December 2026
+
+The GitHub API verified that `maleknas` is an active member of `Developpement-Web-ICE4-2026` with admin permission on [the official academic repository](https://github.com/Developpement-Web-ICE4-2026/nasraoui-malek-projet-angular). Its default branch is `main`; all 25 sanitized branch tips and the complete application source were published without changing the personal repository or Vercel integration. Academic and personal `main` matched at `ba93f2cb8d29ba6748ed79281c6adb672868054a` before this documentation update. The 44 SD issues were created in the academic repository with evidence-based statuses, assignee, labels and Sprint milestones; unconfirmed due dates remain unset. The two genuine merged PRs remain [#45](https://github.com/maleknas/SelmiDental/pull/45) and [#46](https://github.com/maleknas/SelmiDental/pull/46) in the personal repository; no academic PR history was invented. Projects v2 returns `INSUFFICIENT_SCOPES` for the existing credential, so the required Kanban Project remains blocked. Specific professor access is unverified. The prior 23/26 score remains unchanged pending those checks and hosted Swagger.
+
 ## Current addendum — 20 December 2026
 
 The 17 December 23/26 checkpoint below is retained as historical evidence. The new two-way binding commit is `65b1f81`; GitHub tracking work was merged through PRs #45 and #46. `frontend/src/app/case-board.ts:37,60-62` now implements `[(ngModel)]` through a property backed by a Signal. `npm.cmd --prefix frontend run build` passed on 20 December and `npm.cmd --prefix frontend test` passed 28/28. A focused test command failed because no `case-board.spec.ts` exists; it is not counted as a passing check. A fresh browser check of this UI change is still pending because the local Docker engine could not be inspected with current permissions.
